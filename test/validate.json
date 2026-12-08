@@ -1,0 +1,10 @@
+{
+  "description": "The package on its own, in a floating instance: its program pre-releasing stand-in packages, and its info, its code, its mrepo side and its structure check without problems.",
+  "tests": [
+    "pre-release",
+    "info",
+    "code",
+    "mrepo",
+    "package"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "base-engineering-platform",
+  "version": "0.1.0",
+  "description": "Module: the SPLectrum engineering platform as data, its organisations, packages and modules and their state, and the Platform State Report over them.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "brittle-bare test/*.test.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "brittle": "4.5.0"
+  }
+}
