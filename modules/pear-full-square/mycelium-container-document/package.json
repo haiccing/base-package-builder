@@ -10,5 +10,9 @@
   "license": "MIT",
   "devDependencies": {
     "brittle": "4.5.0"
-  }
+  },
+  "status": "active",
+  "pending": [
+    "Renamed into mycelium-container when the request history moves to AVRO containers."
+  ]
 }

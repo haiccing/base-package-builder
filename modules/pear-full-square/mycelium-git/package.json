@@ -25,5 +25,7 @@
     "brittle": "4.5.0",
     "corestore": "7.16.1",
     "hyperdrive": "13.3.4"
-  }
+  },
+  "status": "active",
+  "pending": []
 }

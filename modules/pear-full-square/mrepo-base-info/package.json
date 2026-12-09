@@ -10,5 +10,9 @@
   "license": "MIT",
   "devDependencies": {
     "brittle": "4.5.0"
-  }
+  },
+  "status": "active",
+  "pending": [
+    "A component's info is to be extracted from its list's bundles in its own test."
+  ]
 }

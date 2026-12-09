@@ -1,8 +1,8 @@
 {
   "package": "haiccing/base-package-builder",
-  "content": "28143c9ab033c0a109a11a7805bf3b1c3074c0ee51e82d533eff8c0bf17b600e",
+  "content": "6f32410edab03723d17f979c1dab472db8aa05da6c88b087d897eebb334a22bb",
   "bare": "v1.36.0",
-  "date": "2026-12-07T20:23:51.757Z",
+  "date": "2026-12-09T07:08:18.473Z",
   "set": "full",
   "ok": true,
   "units": [
@@ -88,12 +88,12 @@
       "unit": "/test/modules/pear-full-square/base-package-builder",
       "ok": true,
       "tests": {
-        "passed": 15,
-        "total": 15
+        "passed": 17,
+        "total": 17
       },
       "asserts": {
-        "passed": 69,
-        "total": 69
+        "passed": 78,
+        "total": 78
       },
       "failures": []
     },
@@ -105,8 +105,8 @@
         "total": 11
       },
       "asserts": {
-        "passed": 92,
-        "total": 92
+        "passed": 77,
+        "total": 77
       },
       "failures": []
     },

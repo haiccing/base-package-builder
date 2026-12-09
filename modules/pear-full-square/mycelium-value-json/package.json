@@ -10,5 +10,9 @@
   "license": "MIT",
   "devDependencies": {
     "brittle": "4.5.0"
-  }
+  },
+  "status": "active",
+  "pending": [
+    "Folded into mycelium-value."
+  ]
 }
