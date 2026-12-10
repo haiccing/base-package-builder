@@ -1,0 +1,10 @@
+{
+  "protocol": "bundle",
+  "action": "compare",
+  "handler": "pear-full-square/base-package-builder/compare",
+  "input": "bundles",
+  "output": "message",
+  "description": "Two bundles compared file by file: what the second adds, removes and changes against the first.",
+  "build": true,
+  "runtime": false
+}

@@ -1,0 +1,10 @@
+{
+  "protocol": "bundle",
+  "action": "validate",
+  "handler": "pear-full-square/base-package-builder/validate",
+  "input": "bundle",
+  "output": "message",
+  "description": "A bundle checked against what it was built from, a root's folders: our modules, the third-party code, their licences.",
+  "build": true,
+  "runtime": false
+}

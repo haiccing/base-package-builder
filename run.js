@@ -1,6 +1,7 @@
 // The one-package tools, as a program: run with Bare from its bundle
-// (bare base-package-builder.bundle /run <tool> ...) or from the package's
-// folder (bare run.js <tool> ...), the tool's name first:
+// (bare base-package-builder.bundle bundle/run <tool> ..., meanwhile
+// /run) or from the package's folder (bare run.js <tool> ...), the
+// tool's name first:
 //   pre-release     <package folder>... [--out=<folder>] [--force] [--root=<folder>] [--hosts=<platform>,...]
 //   assemble        <package folder> [--root=<folder>]
 //   bundle          <package folder> [--out=<folder>] [--org=haiccing] [--root=<folder>] [--hosts=<platform>,...]
@@ -15,12 +16,10 @@ import { preRelease, assemble, bundle, genericTests } from './modules/pear-full-
 
 const TOOLS = { 'pre-release': preRelease, assemble, bundle, 'generic-tests': genericTests }
 
-// The arguments: after the script. Started through the dispatcher (bare
-// <bundle> /run ..., bare main.js /run ...), the entry's own name comes
-// first and is not one of them; only that one is taken off.
+// The arguments: after the script; started through the dispatcher, its
+// target already taken off.
 const script = process.argv[1] ?? ''
 const args = process.argv.slice(/\.(js|bundle)$/.test(script) ? 2 : 1)
-if (!/(^|\/)run\.js$/.test(script) && args[0] === '/run') args.shift()
 const [name, ...rest] = args
 const tool = Object.hasOwn(TOOLS, name ?? '') ? TOOLS[name] : null
 // console: the program's output: the tool's lines on stdout; its refusals, and an unknown tool, on stderr

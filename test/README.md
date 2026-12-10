@@ -1,10 +1,11 @@
 # test/
 
-The one-package tools' tests: one of its own, `pre-release`, and the generic ones, a folder each.
+The one-package tools' tests: two of its own, `pre-release` and `handlers`, and the generic ones, a folder each.
 
 ## Links
 
 - [pre-release](pre-release/)
+- [handlers](handlers/)
 - [info](info/)
 - [code](code/)
 - [mrepo](mrepo/)
@@ -17,6 +18,6 @@ The one-package tools' tests: one of its own, `pre-release`, and the generic one
 
 | set | tests |
 |---|---|
-| `validate` | `pre-release`, `info`, `code`, `mrepo`, `package` |
+| `validate` | `pre-release`, `handlers`, `info`, `code`, `mrepo`, `package` |
 | `validate-in-situ` | `info-in-situ`, `mrepo-in-situ`: run in a running mrepo with `runtime run` |
-| `full` | `pre-release`, `info`, `code`, `mrepo`, `package`, `modules` |
+| `full` | `pre-release`, `handlers`, `info`, `code`, `mrepo`, `package`, `modules` |

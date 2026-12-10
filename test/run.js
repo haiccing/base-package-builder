@@ -1,14 +1,17 @@
 // The package's test runner (generated: base-package-builder's lib/dispatcher.js; docs:
 // haiccing/base-docs-package, test/README.md). A test set, from this
-// point the whole lifecycle, through the package's dispatcher (main.js:
-// each unit its own process, its results read from brittle's summary).
-//   bare test/run.js [<set>]   a set (validate by default): each unit's report
-//       shown, the result last (one line), exit 0 passed, 1 failed, 2 no such set
+// point the whole lifecycle, through the package's dispatcher (main.js,
+// bundle/test/<set>, a standalone run: HAICC_BUILD set; each unit its own
+// process, its results read from brittle's summary).
+//   bare test/run.js [<set>]   a set (validate by default): each unit's lines
+//       on standard error, the answer last (one line, { target, ok, message,
+//       attachments }, the result its report), exit 0 passed, 1 failed, 2 refused
+import os from '../modules/node_modules/bare-os/index.js'
 import process from '../modules/node_modules/bare-process/index.js'
 import { run } from '../main.js'
 
+if (!os.hasEnv('HAICC_BUILD')) os.setEnv('HAICC_BUILD', '1')
 const set = process.argv.slice(2).find(a => !a.startsWith('-')) ?? 'validate'
-let r
-try { r = await run(`/test/${set}`, { print: line => console.log(line) }) } catch (err) { console.error(err.message); process.exit(2) }
+const r = await run(`bundle/test/${set}`)
 console.log(JSON.stringify(r))
-process.exit(r.ok ? 0 : 1)
+process.exit(r.refused ? 2 : r.ok ? 0 : 1)

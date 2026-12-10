@@ -1,6 +1,6 @@
 {
   "name": "base-package-builder",
-  "description": "The one-package tools, run with Bare: a package assembled, bundled, brought to its template and pre-released.",
+  "description": "The one-package tools, run with Bare: a package assembled, bundled, brought to its template and pre-released; its actions on bundles, validate, diff and compare.",
   "private": true,
   "license": "MIT",
   "type": "module",

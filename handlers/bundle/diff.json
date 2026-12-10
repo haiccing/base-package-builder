@@ -1,0 +1,10 @@
+{
+  "protocol": "bundle",
+  "action": "diff",
+  "handler": "pear-full-square/base-package-builder/diff",
+  "input": "package",
+  "output": "message",
+  "description": "A package's build against its release: the same, what differs, new, or not built.",
+  "build": true,
+  "runtime": false
+}

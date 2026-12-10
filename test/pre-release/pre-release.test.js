@@ -25,6 +25,11 @@ for (const [name, assert] of [['ok', 't.pass()'], ['fails', "t.fail('it fails')"
   put(`haiccing/${name}/test/full.json`, { description: 'its own test', tests: ['own'] })
   put(`haiccing/${name}/test/own/run.js`, `import test from '../../modules/node_modules/brittle/index.js'\ntest('its own', (t) => { ${assert} })\n`)
 }
+// haiccing/no-full: no full set, its bundle/test/full refused.
+put('haiccing/no-full/package.json', { name: 'no-full', type: 'module', modules: [] })
+// haiccing/bad-record: a record with none of its fields.
+put('haiccing/bad-record/package.json', { name: 'bad-record', type: 'module', modules: [] })
+put('haiccing/bad-record/handlers/bundle/x.json', {})
 
 // The program through the dispatcher: bare main.js /run <argument>...; what
 // it printed, what it said on stderr, its exit code.
@@ -49,7 +54,7 @@ test('pre-release: built, its full set run from its bundle, the report written a
   t.alike([line.package, line.report, line.ok], ['haiccing/ok', 'written', true], 'written, ok')
   const report = JSON.parse(readFileSync(join(root, 'haiccing', 'ok', 'test-reports', 'full.json'), 'utf8'))
   t.ok(report.ok, 'the report: passed')
-  t.alike(report.units.map(u => u.unit), ['/test/own'], 'its units, the set\'s')
+  t.alike(report.units.map(u => u.unit), ['bundle/test/own'], 'its units, the set\'s, named as called: bundle/test/...')
   t.is(report.content, entryOf('ok').content, 'its content the manifest entry\'s')
   t.is(line.content, report.content, 'the line\'s content the report\'s')
   t.ok(existsSync(join(root, 'haiccing', 'ok', 'test-reports', 'full.md')), 'the report to read beside it')
@@ -69,7 +74,23 @@ test('a failing unit: the report written, not ok, the unit said on stderr, exit 
   t.is(r.code, 1, 'exit 1')
   const line = JSON.parse(r.lines[0])
   t.alike([line.package, line.report, line.ok], ['haiccing/fails', 'written', false], 'written, not ok')
-  t.ok(r.err.includes('haiccing/fails: /test/own: its own'), 'the failing unit and its test, on stderr')
+  t.ok(r.err.includes('haiccing/fails: bundle/test/own: its own'), 'the failing unit and its test, on stderr')
+})
+
+test('its full set refused: the report written, not ok, the refusal said on stderr, exit 1', async (t) => {
+  const r = await preRelease('no-full')
+  t.is(r.code, 1, 'exit 1')
+  const line = JSON.parse(r.lines[0])
+  t.alike([line.package, line.report, line.ok], ['haiccing/no-full', 'written', false], 'written, not ok')
+  t.ok(r.err.includes('haiccing/no-full: bundle/test/full: Refused: no such record, bundle/test/full'), 'why, on stderr')
+})
+
+test('a malformed record: refused by its assembly, named on stderr, no stack, nothing written, exit 2', async (t) => {
+  const r = await preRelease('bad-record')
+  t.is(r.code, 2, 'exit 2')
+  t.is(r.lines.length, 0, 'nothing printed')
+  t.is(r.err.trim(), 'the handler mapping refused: handlers/bundle/x.json: no protocol, action, handler, input, output, description, build, runtime', 'one line, the record and what is wrong')
+  t.absent(existsSync(join(root, 'haiccing', 'bad-record', 'modules')), 'its modules/ not written')
 })
 
 test('no tool, or one not its own: refused on stderr, exit 2', async (t) => {

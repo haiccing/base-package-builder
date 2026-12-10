@@ -17,6 +17,10 @@ host.
 - **Again**: current, nothing run; `--force`, run again.
 - **A failing unit**: the report written, not passed, the unit said on
   stderr, exit 1.
+- **Its full set refused**: the report written, not passed, the
+  refusal said on stderr, exit 1.
+- **A malformed record**: refused by its assembly, the record and what
+  is wrong a line on stderr, nothing written, exit 2.
 - **No tool, or one not its own**: refused on stderr, exit 2.
 
 ## Not here
