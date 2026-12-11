@@ -1,23 +1,20 @@
 # test/
 
-The one-package tools' tests: two of its own, `pre-release` and `handlers`, and the generic ones, a folder each.
+The package's tests, a folder each: the generic ones, every package's, and its own.
+
+The generic tests and the sets are the generic layer's, the same in
+every package; the tests of its own are the package's specific layer's,
+in `specific/`, named in no set: the dispatcher finds them there.
 
 ## Links
 
-- [pre-release](pre-release/)
-- [handlers](handlers/)
-- [info](info/)
-- [code](code/)
-- [mrepo](mrepo/)
-- [package](package/)
-- [modules](modules/)
-- [info-in-situ](info-in-situ/)
-- [mrepo-in-situ](mrepo-in-situ/)
+- [generic](generic/)
+- [specific](specific/)
 
 ## Sets
 
 | set | tests |
 |---|---|
-| `validate` | `pre-release`, `handlers`, `info`, `code`, `mrepo`, `package` |
-| `validate-in-situ` | `info-in-situ`, `mrepo-in-situ`: run in a running mrepo with `runtime run` |
-| `full` | `pre-release`, `handlers`, `info`, `code`, `mrepo`, `package`, `modules` |
+| `validate` | `info`, `code`, `mrepo`, `package`, and every test in `specific/` but the in-situ ones |
+| `validate-in-situ` | `info-in-situ`, `mrepo-in-situ`, and every test in `specific/` named `<name>-in-situ`: run in a running mrepo with `runtime run` |
+| `full` | `validate`'s, and `modules` |

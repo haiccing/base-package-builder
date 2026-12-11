@@ -1,8 +1,6 @@
 {
-  "description": "The package on its own, in a floating instance: its program pre-releasing stand-in packages, its handlers run through its dispatcher, and its info, its code, its mrepo side and its structure check without problems.",
+  "description": "The package on its own, in a floating instance: its info, its code, its mrepo side and its structure check without problems; and every test of its own, found in test/specific/.",
   "tests": [
-    "pre-release",
-    "handlers",
     "info",
     "code",
     "mrepo",

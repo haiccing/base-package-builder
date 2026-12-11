@@ -1,24 +1,11 @@
 {
   "package": "haiccing/base-package-builder",
-  "content": "65cbe10ba5401121ed1a17a7ad44a4a7e56d26d4c109c73c7a614bb32a4504eb",
+  "content": "d3f937d930dc7c5d25b669a52cb80dfa38f24bb60a19db30251a7c82d6b3fedb",
   "bare": "v1.36.0",
-  "date": "2026-12-10T12:40:55.335Z",
+  "date": "2026-12-11T19:53:28.755Z",
   "set": "full",
   "ok": true,
   "units": [
-    {
-      "unit": "bundle/test/pre-release",
-      "ok": true,
-      "tests": {
-        "passed": 7,
-        "total": 7
-      },
-      "asserts": {
-        "passed": 28,
-        "total": 28
-      },
-      "failures": []
-    },
     {
       "unit": "bundle/test/handlers",
       "ok": true,
@@ -29,6 +16,19 @@
       "asserts": {
         "passed": 18,
         "total": 18
+      },
+      "failures": []
+    },
+    {
+      "unit": "bundle/test/pre-release",
+      "ok": true,
+      "tests": {
+        "passed": 7,
+        "total": 7
+      },
+      "asserts": {
+        "passed": 28,
+        "total": 28
       },
       "failures": []
     },
@@ -101,12 +101,12 @@
       "unit": "bundle/test/modules/pear-full-square/base-package-builder",
       "ok": true,
       "tests": {
-        "passed": 49,
-        "total": 49
+        "passed": 52,
+        "total": 52
       },
       "asserts": {
-        "passed": 323,
-        "total": 323
+        "passed": 320,
+        "total": 320
       },
       "failures": []
     },
@@ -231,12 +231,12 @@
       "unit": "bundle/test/modules/pear-full-square/pkgm-base-check",
       "ok": true,
       "tests": {
-        "passed": 30,
-        "total": 30
+        "passed": 33,
+        "total": 33
       },
       "asserts": {
-        "passed": 116,
-        "total": 116
+        "passed": 129,
+        "total": 129
       },
       "failures": []
     }

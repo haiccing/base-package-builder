@@ -1,15 +1,14 @@
 # base-package-builder
 
-The one-package tools: a package assembled, bundled, brought to its template and pre-released; its actions on bundles.
+The one-package tools: a package assembled, bundled and pre-released; its actions on bundles.
 
 A package's `modules/` assembled from a root's modules and its
 dispatcher written; its bundle written into a sources folder with its
-manifest entry; its generic tests copied from its organisation's
-template and pinned; and its pre-release, its `full` set run from its
-bundle and the report that proves it written into the package. Its
-program takes the tool's name first; its actions, `bundle/validate`,
-`bundle/diff`, `bundle/compare`, work on bundles; its module holds
-each as a function.
+manifest entry; and its pre-release, its `full` set run from its bundle
+and the report that proves it written into the package. The base
+package: every package a clone of it. Its program takes the tool's name
+first; its actions, `bundle/validate`, `bundle/diff`, `bundle/compare`,
+work on bundles; its module holds each as a function.
 
 ## Links
 
@@ -24,7 +23,6 @@ each as a function.
 bare base-package-builder.bundle bundle/run pre-release <package folder>... [--out=<folder>] [--force] [--root=<folder>] [--hosts=<platform>,...]
 bare base-package-builder.bundle bundle/run assemble <package folder> [--root=<folder>]
 bare base-package-builder.bundle bundle/run bundle <package folder> [--out=<folder>] [--org=haiccing] [--root=<folder>] [--hosts=<platform>,...]
-bare base-package-builder.bundle bundle/run generic-tests <org>/<package>... [--root=<folder>] [--packages=<folder>]
 bare base-package-builder.bundle bundle/validate <bundle> --root=<folder>
 bare base-package-builder.bundle bundle/diff <org>/<package> --build=<folder> --release=<folder>
 bare base-package-builder.bundle bundle/compare <bundle> <bundle>
@@ -46,13 +44,20 @@ does and answers: `base-package-builder`, its README.
 
 - `run.js`: the program. It takes the tool's name, hands the rest of the
   arguments and the console to the module's function of that name
-  (`preRelease`, `assemble`, `bundle`, `genericTests`), and exits with
+  (`preRelease`, `assemble`, `bundle`), and exits with
   what it returns.
 - `main.js`: the dispatcher, the bundle's main, generated from the
   handler mapping. The program is `bundle/run`, meanwhile `/run`.
 - `handlers/`: its handler mapping, the protocol `bundle`'s actions, a
   record each.
 - **What it carries**: its module, `base-engineering-platform` that it
-  imports, and the template's test modules, `mrepo-base-info` and
-  `pkgm-base-check`, as every package carries them, for its tests.
+  imports, and the test modules, `mrepo-base-info` and
+  `pkgm-base-check`, as every package carries them, for its tests; the
+  principal of its module and of `pkgm-base-check`.
+- **Two layers** (`base-package-builder`, "Builder and package"): the
+  generic layer, which every package, a clone of this one, holds as it
+  is here (`LICENSE`, `test/`'s pages, runner, sets and
+  `test/generic/`, `test-reports/README.md`, the carried modules); and
+  its specific layer, apart: `package.json`, this README, `run.js`,
+  `handlers/`, its own tests in `test/specific/`.
 - No mrepo side: an app is not linked into an mrepo.

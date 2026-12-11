@@ -23,16 +23,16 @@ const ENTRIES = {
 // The test units, each run in one process: the package's tests, each
 // carried module's unit tests.
 const UNITS = {
-  "/test/code": () => Promise.all([import("./test/code/run.js")]),
-  "/test/handlers": () => Promise.all([import("./test/handlers/run.js")]),
-  "/test/info": () => Promise.all([import("./test/info/run.js")]),
-  "/test/info-in-situ": () => Promise.all([import("./test/info-in-situ/run.js")]),
-  "/test/mrepo": () => Promise.all([import("./test/mrepo/run.js")]),
-  "/test/mrepo-in-situ": () => Promise.all([import("./test/mrepo-in-situ/run.js")]),
-  "/test/package": () => Promise.all([import("./test/package/run.js")]),
-  "/test/pre-release": () => Promise.all([import("./test/pre-release/run.js")]),
+  "/test/code": () => Promise.all([import("./test/generic/code/run.js")]),
+  "/test/info": () => Promise.all([import("./test/generic/info/run.js")]),
+  "/test/info-in-situ": () => Promise.all([import("./test/generic/info-in-situ/run.js")]),
+  "/test/mrepo": () => Promise.all([import("./test/generic/mrepo/run.js")]),
+  "/test/mrepo-in-situ": () => Promise.all([import("./test/generic/mrepo-in-situ/run.js")]),
+  "/test/package": () => Promise.all([import("./test/generic/package/run.js")]),
+  "/test/handlers": () => Promise.all([import("./test/specific/handlers/run.js")]),
+  "/test/pre-release": () => Promise.all([import("./test/specific/pre-release/run.js")]),
   "/test/modules/pear-full-square/base-engineering-platform": () => Promise.all([import("./modules/pear-full-square/base-engineering-platform/test/closure.test.js"), import("./modules/pear-full-square/base-engineering-platform/test/orgs.test.js"), import("./modules/pear-full-square/base-engineering-platform/test/platform-state.test.js")]),
-  "/test/modules/pear-full-square/base-package-builder": () => Promise.all([import("./modules/pear-full-square/base-package-builder/test/assemble.test.js"), import("./modules/pear-full-square/base-package-builder/test/compare.test.js"), import("./modules/pear-full-square/base-package-builder/test/diff.test.js"), import("./modules/pear-full-square/base-package-builder/test/dispatcher.test.js"), import("./modules/pear-full-square/base-package-builder/test/generic-tests.test.js"), import("./modules/pear-full-square/base-package-builder/test/licences.test.js"), import("./modules/pear-full-square/base-package-builder/test/summary.test.js"), import("./modules/pear-full-square/base-package-builder/test/validate.test.js")]),
+  "/test/modules/pear-full-square/base-package-builder": () => Promise.all([import("./modules/pear-full-square/base-package-builder/test/assemble.test.js"), import("./modules/pear-full-square/base-package-builder/test/compare.test.js"), import("./modules/pear-full-square/base-package-builder/test/diff.test.js"), import("./modules/pear-full-square/base-package-builder/test/dispatcher.test.js"), import("./modules/pear-full-square/base-package-builder/test/generic.test.js"), import("./modules/pear-full-square/base-package-builder/test/licences.test.js"), import("./modules/pear-full-square/base-package-builder/test/summary.test.js"), import("./modules/pear-full-square/base-package-builder/test/validate.test.js")]),
   "/test/modules/pear-full-square/mrepo-base-info": () => Promise.all([import("./modules/pear-full-square/mrepo-base-info/test/info.test.js")]),
   "/test/modules/pear-full-square/mrepo-base-request": () => Promise.all([import("./modules/pear-full-square/mrepo-base-request/test/boxes.test.js"), import("./modules/pear-full-square/mrepo-base-request/test/check.test.js"), import("./modules/pear-full-square/mrepo-base-request/test/latest.test.js"), import("./modules/pear-full-square/mrepo-base-request/test/pass.test.js"), import("./modules/pear-full-square/mrepo-base-request/test/printed.test.js"), import("./modules/pear-full-square/mrepo-base-request/test/request.test.js"), import("./modules/pear-full-square/mrepo-base-request/test/sources.test.js")]),
   "/test/modules/pear-full-square/mycelium-avro": () => Promise.all([import("./modules/pear-full-square/mycelium-avro/test/avro.test.js")]),
@@ -45,7 +45,7 @@ const UNITS = {
   "/test/modules/pear-full-square/pkgm-base-check": () => Promise.all([import("./modules/pear-full-square/pkgm-base-check/test/mrepo.test.js"), import("./modules/pear-full-square/pkgm-base-check/test/package.test.js"), import("./modules/pear-full-square/pkgm-base-check/test/patterns.test.js"), import("./modules/pear-full-square/pkgm-base-check/test/rules.test.js"), import("./modules/pear-full-square/pkgm-base-check/test/tests.test.js")]),
 }
 // The test sets: their tests by name (modules: every module's unit tests).
-const SETS = {"/test/full":["pre-release","handlers","info","code","mrepo","package","modules"],"/test/validate-in-situ":["info-in-situ","mrepo-in-situ"],"/test/validate":["pre-release","handlers","info","code","mrepo","package"]}
+const SETS = {"/test/full":["handlers","pre-release","info","code","mrepo","package","modules"],"/test/validate-in-situ":["info-in-situ","mrepo-in-situ"],"/test/validate":["handlers","pre-release","info","code","mrepo","package"]}
 // The handler mapping, each record by its protocol/action: the package's
 // declared (handlers/<protocol>/<action>.json), then the generated (bundle/run,
 // bundle/deploy, bundle/test/...), each build true, runtime false.
@@ -55,14 +55,14 @@ const RECORDS = {
   "bundle/validate": {"protocol":"bundle","action":"validate","handler":"pear-full-square/base-package-builder/validate","input":"bundle","output":"message","description":"A bundle checked against what it was built from, a root's folders: our modules, the third-party code, their licences.","build":true,"runtime":false},
   "bundle/run": {"protocol":"bundle","action":"run","handler":null,"input":"args","output":"exit code","description":"The package's program, its run.js: its arguments as given, its own output and exit code.","build":true,"runtime":false},
   "bundle/deploy": {"protocol":"bundle","action":"deploy","handler":null,"input":"folder","output":"deployed","description":"The package unpacked into a folder by its deploy.js; reserved, refused without one.","build":true,"runtime":false},
-  "bundle/test/full": {"protocol":"bundle","action":"test/full","handler":null,"input":"none","output":"report","description":"The test set full: pre-release, handlers, info, code, mrepo, package, modules.","build":true,"runtime":false},
-  "bundle/test/validate": {"protocol":"bundle","action":"test/validate","handler":null,"input":"none","output":"report","description":"The test set validate: pre-release, handlers, info, code, mrepo, package.","build":true,"runtime":false},
+  "bundle/test/full": {"protocol":"bundle","action":"test/full","handler":null,"input":"none","output":"report","description":"The test set full: handlers, pre-release, info, code, mrepo, package, modules.","build":true,"runtime":false},
+  "bundle/test/validate": {"protocol":"bundle","action":"test/validate","handler":null,"input":"none","output":"report","description":"The test set validate: handlers, pre-release, info, code, mrepo, package.","build":true,"runtime":false},
   "bundle/test/modules": {"protocol":"bundle","action":"test/modules","handler":null,"input":"none","output":"report","description":"Every carried module's own tests.","build":true,"runtime":false},
   "bundle/test/code": {"protocol":"bundle","action":"test/code","handler":null,"input":"none","output":"report","description":"The test code.","build":true,"runtime":false},
-  "bundle/test/handlers": {"protocol":"bundle","action":"test/handlers","handler":null,"input":"none","output":"report","description":"The test handlers.","build":true,"runtime":false},
   "bundle/test/info": {"protocol":"bundle","action":"test/info","handler":null,"input":"none","output":"report","description":"The test info.","build":true,"runtime":false},
   "bundle/test/mrepo": {"protocol":"bundle","action":"test/mrepo","handler":null,"input":"none","output":"report","description":"The test mrepo.","build":true,"runtime":false},
   "bundle/test/package": {"protocol":"bundle","action":"test/package","handler":null,"input":"none","output":"report","description":"The test package.","build":true,"runtime":false},
+  "bundle/test/handlers": {"protocol":"bundle","action":"test/handlers","handler":null,"input":"none","output":"report","description":"The test handlers.","build":true,"runtime":false},
   "bundle/test/pre-release": {"protocol":"bundle","action":"test/pre-release","handler":null,"input":"none","output":"report","description":"The test pre-release.","build":true,"runtime":false},
   "bundle/test/modules/pear-full-square/base-engineering-platform": {"protocol":"bundle","action":"test/modules/pear-full-square/base-engineering-platform","handler":null,"input":"none","output":"report","description":"The module pear-full-square/base-engineering-platform: its own tests.","build":true,"runtime":false},
   "bundle/test/modules/pear-full-square/base-package-builder": {"protocol":"bundle","action":"test/modules/pear-full-square/base-package-builder","handler":null,"input":"none","output":"report","description":"The module pear-full-square/base-package-builder: its own tests.","build":true,"runtime":false},

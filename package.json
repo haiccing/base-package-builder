@@ -1,6 +1,6 @@
 {
   "name": "base-package-builder",
-  "description": "The one-package tools, run with Bare: a package assembled, bundled, brought to its template and pre-released; its actions on bundles, validate, diff and compare.",
+  "description": "The one-package tools, run with Bare: a package assembled, bundled and pre-released; its actions on bundles, validate, diff and compare.",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -12,12 +12,9 @@
     "pear-full-square/pkgm-base-check"
   ],
   "principal": [
-    "pear-full-square/base-package-builder"
+    "pear-full-square/base-package-builder",
+    "pear-full-square/pkgm-base-check"
   ],
-  "template": {
-    "repository": "haiccing/base-docs-package",
-    "commit": "430f43b5d535e0649fe693aef504b4b97a14a283"
-  },
   "scripts": {
     "test": "bare test/run.js"
   },
