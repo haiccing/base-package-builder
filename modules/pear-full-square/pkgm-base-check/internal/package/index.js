@@ -79,7 +79,7 @@ export function checkFiles (pkg) {
   if (!pj.description) at('package.json: no description')
   if (!pj.license) at('package.json: no license')
   if (pj.type !== 'module') at(`package.json: type ${pj.type} (module)`)
-  if (!Array.isArray(pj.modules)) at('package.json: modules, the list of our modules it starts from')
+  if (!Array.isArray(pj.modules)) at('package.json: modules, the list of the modules the unit starts from')
   // the modules it is the principal of (the one package each is
   // implemented for, its tests the change's: base-docs-package, "The
   // rules"), each one it carries

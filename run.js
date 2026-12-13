@@ -4,12 +4,12 @@
 // tool's name first:
 //   pre-release     <package folder>... [--out=<folder>] [--force] [--root=<folder>] [--hosts=<platform>,...]
 //   assemble        <package folder> [--root=<folder>]
-//   bundle          <package folder> [--out=<folder>] [--org=haiccing] [--root=<folder>] [--hosts=<platform>,...]
+//   bundle          <package folder> [--out=<folder>] [--org=<org>] [--root=<folder>] [--hosts=<platform>,...]
 // Each handed to base-package-builder's function of that name with the
 // arguments after it (preRelease, assemble, bundle); its
 // exit code the function's answer. A missing or unknown tool name refused
 // on stderr, exit 2.
-// Our modules from the package's own modules/ (no node_modules above them here).
+// The modules from the package's own modules/ (no node_modules above them here).
 import process from './modules/node_modules/bare-process/index.js'
 import { preRelease, assemble, bundle } from './modules/pear-full-square/base-package-builder/index.js'
 

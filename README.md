@@ -22,17 +22,18 @@ work on bundles; its module holds each as a function.
 ```sh
 bare base-package-builder.bundle bundle/run pre-release <package folder>... [--out=<folder>] [--force] [--root=<folder>] [--hosts=<platform>,...]
 bare base-package-builder.bundle bundle/run assemble <package folder> [--root=<folder>]
-bare base-package-builder.bundle bundle/run bundle <package folder> [--out=<folder>] [--org=haiccing] [--root=<folder>] [--hosts=<platform>,...]
+bare base-package-builder.bundle bundle/run bundle <package folder> [--out=<folder>] [--org=<org>] [--root=<folder>] [--hosts=<platform>,...]
 bare base-package-builder.bundle bundle/validate <bundle> --root=<folder>
 bare base-package-builder.bundle bundle/diff <org>/<package> --build=<folder> --release=<folder>
 bare base-package-builder.bundle bundle/compare <bundle> <bundle>
 ```
 
 The program, `bundle/run` (meanwhile `/run`): `--root=<folder>` the root
-the packages are built from, its `package.json`'s workspaces, its
-`node_modules`, its lockfile, its `sources/` the default out; the
-current folder by default. `--hosts`: the platforms a bundle's addons
-are resolved for, every platform of the release by default. Each tool
+the packages are built from, its `package.json`'s workspaces and
+platforms (`assemble.platforms`), its `node_modules`, its lockfile, its
+`sources/` the default out; the current folder by default. `--hosts`:
+the platforms a bundle's addons are resolved for, the root's by default.
+`--org`: a bundle's organisation, the package's folder's by default. Each tool
 prints one line of JSON a package; a missing or unknown tool name is
 refused on stderr, exit 2. Its actions, `bundle/validate`, `bundle/diff`,
 `bundle/compare` (`handlers/`): the one answer; with `HAICC_BUILD` set,

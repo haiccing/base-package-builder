@@ -1,4 +1,4 @@
-// rules: the code rules on a module of ours, or on a package's own code
+// rules: the code rules on a module, or on a package's own code
 // (README.md beside it). Mechanical: structure, imports, references; and,
 // in a module's own code (its tests aside), how it logs and how it handles
 // what goes wrong: read from the code, not run.
@@ -130,9 +130,9 @@ export function jsFiles (dir) {
   return out
 }
 
-// The rules on one module of ours, its folder: [{ file, check, detail }].
-//   ours   our modules' names (imported by name, never into their files)
-export function checkModule (dir, { ours = [] } = {}) {
+// The rules on one module, its folder: [{ file, check, detail }].
+//   modules   the modules' names (imported by name, never into their files)
+export function checkModule (dir, { modules = [] } = {}) {
   const problems = []
   const at = (file, check, detail) => problems.push({ file: relative(dir, file).split(sep).join('/') || '.', check, detail })
   // structure: a method directory, its code and its README
@@ -157,7 +157,7 @@ export function checkModule (dir, { ours = [] } = {}) {
       const name = first.startsWith('@') ? `${first}/${second}` : first
       // a test may share another module's test helpers, by name: <module>/test/...
       const sharing = relative(dir, file).split(sep)[0] === 'test' && spec.startsWith(`${name}/test/`)
-      if (ours.includes(name) && spec !== name && !sharing) at(file, 'imports', `${spec}: into another module's files (import ${name})`)
+      if (modules.includes(name) && spec !== name && !sharing) at(file, 'imports', `${spec}: into another module's files (import ${name})`)
     }
     const refs = [...new Set(text.match(TRANSIENT) ?? [])]
     if (refs.length) at(file, 'transient', refs.join(', '))

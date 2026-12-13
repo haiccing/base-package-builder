@@ -122,7 +122,7 @@ test('a package that breaks each: its files, its sets, a test that is not a unit
     t.alike(await details(d), [
       'LICENSE: not there',
       'README.md: not there',
-      'package.json: modules, the list of our modules it starts from',
+      'package.json: modules, the list of the modules the unit starts from',
       'package.json: no description',
       'package.json: no license',
       'package.json: type commonjs (module)',

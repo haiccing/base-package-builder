@@ -233,7 +233,7 @@ export function checkCarried (pkg) {
   const names = readdirSync(nm).sort().flatMap(n => n.startsWith('@') ? readdirSync(join(nm, n)).sort().map(x => `${n}/${x}`) : [n])
   for (const name of names) {
     const dir = join(nm, name)
-    if (name.startsWith('.') || lstatSync(dir).isSymbolicLink()) continue // a link to one of ours
+    if (name.startsWith('.') || lstatSync(dir).isSymbolicLink()) continue // a link to one of the modules
     const f = join(dir, 'package.json')
     if (!existsSync(f)) continue // code without its package.json: a bundle's
     const version = json(f).version

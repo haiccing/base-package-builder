@@ -19,7 +19,7 @@ The code rules:
 
 - **Structure**: a method directory, `external/<name>/` or
   `internal/<name>/`, has its `index.js` and its `README.md`.
-- **Imports**: a relative import stays inside its module; another of our
+- **Imports**: a relative import stays inside its module; another of the
   modules is imported by its name, never into its files. A test may share
   another module's test helpers by name, `<module>/test/<file>`.
 - **No transient references**: nothing points at the development

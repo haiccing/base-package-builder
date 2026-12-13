@@ -26,7 +26,7 @@ not be loaded), the others whether it is the package template, a
 documentation package, has a
 `run.js`, has a `deploy.js` (it provides `deploy`, unpacking itself),
 brings hooks, lists the packages of an mrepo of its own, and carries
-modules of ours.
+modules.
 
 ## Rules
 

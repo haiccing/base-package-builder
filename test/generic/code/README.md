@@ -2,7 +2,7 @@
 
 The generic code test: the package's code checked against the code rules.
 
-Each module of ours the package carries, and the package's own entry
+Each module the package carries, and the package's own entry
 points: a method folder with its `index.js` and README, imports that stay
 in their module, nothing of where it was made.
 

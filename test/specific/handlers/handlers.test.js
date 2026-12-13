@@ -3,7 +3,7 @@
 // (README.md beside it), imported inside each test's body (this unit is
 // itself run by that main.js, still evaluating), on fixture bundles written
 // with the module's bundlePackage: a stand-in package in a stand-in root
-// made here, assembled from it (its module of ours, fixture-mod), bundled
+// made here, assembled from it (its module, fixture-mod), bundled
 // as its release, a file of its own changed, bundled again as its build.
 import test, { hook } from '../../../modules/node_modules/brittle/index.js'
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync, symlinkSync } from '../../../modules/node_modules/bare-fs/index.js'
@@ -24,7 +24,7 @@ put('package.json', { workspaces: ['pear-full-square/fixture-mod'] })
 symlinkSync(join(pkg, 'modules', 'node_modules'), join(root, 'node_modules'))
 put('pear-full-square/fixture-mod/package.json', { name: 'fixture-mod', type: 'module', main: 'index.js' })
 put('pear-full-square/fixture-mod/index.js', 'export const fixture = 1\n')
-put('pear-full-square/fixture-mod/README.md', '# fixture-mod\n\nA module of ours for the test.\n')
+put('pear-full-square/fixture-mod/README.md', '# fixture-mod\n\nA module for the test.\n')
 const folder = join(root, 'haiccing', 'fixture')
 put('haiccing/fixture/package.json', { name: 'fixture', type: 'module', modules: ['pear-full-square/fixture-mod'] })
 put('haiccing/fixture/notes.md', 'as released\n')
@@ -84,7 +84,7 @@ test('bundle/validate through the package\'s main.js: valid against its root; a 
   let r = await request('bundle/validate', { args: [b], flags: { root } })
   t.is(r.answer.ok, true, 'ok')
   t.ok(r.answer.message.startsWith(`Valid: ${b}`), 'valid, said')
-  t.ok(r.answer.message.includes('Our modules: 1,'), 'its module of ours, counted')
+  t.ok(r.answer.message.includes('Modules: 1,'), 'its module, counted')
   put('pear-full-square/fixture-mod/index.js', 'export const fixture = 2\n')
   r = await request('bundle/validate', { args: [b], flags: { root } })
   t.is(r.answer.ok, false, 'a difference: not ok')

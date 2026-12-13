@@ -12,7 +12,7 @@ import { spawn } from '../../../modules/node_modules/bare-subprocess/index.js'
 const pkg = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
 const platform = `${os.platform()}-${os.arch()}`
 
-// A stand-in root: its package.json, workspaces none of ours; its
+// A stand-in root: its package.json, workspaces no modules; its
 // node_modules a link to the package's own; haiccing/ok, its full set one
 // test that passes, and haiccing/fails, one that fails; a sources folder.
 const root = mkdtempSync(join(os.tmpdir(), 'package-builder-pre-release-'))

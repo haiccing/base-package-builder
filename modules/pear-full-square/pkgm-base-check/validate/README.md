@@ -4,7 +4,7 @@ The tests every package carrying pkgm-base-check runs on itself.
 
 ## `code.test.js`
 
-The package's code against the code rules: each module of ours it carries,
+The package's code against the code rules: each of the modules it carries,
 and its own entry points. Run in a floating instance, as `/test/code`.
 
 ## `mrepo.test.js`

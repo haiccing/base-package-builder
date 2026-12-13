@@ -1,11 +1,11 @@
 # rules
 
-Checks a module of ours, or a package's own code, against the code rules.
+Checks a module, or a package's own code, against the code rules.
 
 ## Signature
 
-- `checkModule(dir, { ours })`: a module's folder; `ours`, our modules'
-  names.
+- `checkModule(dir, { modules })`: a module's folder; `modules`, the
+  modules' names.
 - `checkPackage(dir)`: a package's own files, its `modules/` and
   `test-reports/` aside (its code, its READMEs, its scripts, its
   config): the references only, as it reaches its modules by path.
