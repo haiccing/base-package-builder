@@ -7,7 +7,6 @@
   "main": "main.js",
   "modules": [
     "pear-full-square/base-package-builder",
-    "pear-full-square/base-engineering-platform",
     "pear-full-square/mrepo-base-info",
     "pear-full-square/pkgm-base-check"
   ],

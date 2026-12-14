@@ -15,12 +15,13 @@ import { assemble, bundlePackage } from '../../../modules/pear-full-square/base-
 const pkg = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
 const platform = `${os.platform()}-${os.arch()}`
 
-// A stand-in root: its package.json, its one workspace, fixture-mod; its
-// node_modules a link to the package's own; haiccing/fixture, carrying
-// fixture-mod; a sources folder each, its release and its build.
+// A stand-in root: its package.json, its one workspace, fixture-mod, its
+// assemble.platforms the running platform; its node_modules a link to the
+// package's own; haiccing/fixture, carrying fixture-mod; a sources folder
+// each, its release and its build.
 const root = mkdtempSync(join(os.tmpdir(), 'package-builder-handlers-'))
 const put = (f, v) => { mkdirSync(dirname(join(root, f)), { recursive: true }); writeFileSync(join(root, f), typeof v === 'string' ? v : JSON.stringify(v, null, 2) + '\n') }
-put('package.json', { workspaces: ['pear-full-square/fixture-mod'] })
+put('package.json', { workspaces: ['pear-full-square/fixture-mod'], assemble: { platforms: [platform] } })
 symlinkSync(join(pkg, 'modules', 'node_modules'), join(root, 'node_modules'))
 put('pear-full-square/fixture-mod/package.json', { name: 'fixture-mod', type: 'module', main: 'index.js' })
 put('pear-full-square/fixture-mod/index.js', 'export const fixture = 1\n')

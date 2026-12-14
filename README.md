@@ -51,10 +51,10 @@ does and answers: `base-package-builder`, its README.
   handler mapping. The program is `bundle/run`, meanwhile `/run`.
 - `handlers/`: its handler mapping, the protocol `bundle`'s actions, a
   record each.
-- **What it carries**: its module, `base-engineering-platform` that it
-  imports, and the test modules, `mrepo-base-info` and
-  `pkgm-base-check`, as every package carries them, for its tests; the
-  principal of its module and of `pkgm-base-check`.
+- **What it carries**: its module and the test modules,
+  `mrepo-base-info` and `pkgm-base-check`, as every package carries
+  them, for its tests; the principal of its module and of
+  `pkgm-base-check`.
 - **Two layers** (`base-package-builder`, "Builder and package"): the
   generic layer, which every package, a clone of this one, holds as it
   is here (`LICENSE`, `test/`'s pages, runner, sets and

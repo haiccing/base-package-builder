@@ -11,7 +11,6 @@ modules for linux-x64, linux-arm64, each with its version, licence and source in
 
 ## Links
 
-- [base-engineering-platform](pear-full-square/base-engineering-platform/)
 - [base-package-builder](pear-full-square/base-package-builder/)
 - [mrepo-base-info](pear-full-square/mrepo-base-info/)
 - [mrepo-base-request](pear-full-square/mrepo-base-request/)
