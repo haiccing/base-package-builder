@@ -20,7 +20,7 @@
   "status": "active",
   "pending": [],
   "signoff": {
-    "package": { "date": "2026-12-13", "commit": "368cbb45add27ff6fdfc2a4a26b69cf41aa6614d" },
+    "package": { "date": "2026-12-14", "commit": "6b77a43b54035c94d2a505b469b96c5d552fe68a" },
     "integration": { "date": "2026-12-13", "commit": "368cbb45add27ff6fdfc2a4a26b69cf41aa6614d" },
     "regression": null
   }
