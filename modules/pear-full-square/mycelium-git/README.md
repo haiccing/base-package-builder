@@ -167,7 +167,7 @@ Adapters, one per engine, each run against the same contract suite
   isomorphic-git stripped to plumbing (loose objects only, no working
   tree, pluggable fs, for Bare with bare-fs or Hyperdrive). It keeps
   isomorphic-git's API, so it shares that adapter (`isoStyleBackend`).
-  p2p-git (`pear-full-square/p2p-git`, at `d7d154d`) brings its own
+  p2p-git (`pear-full-square/p2p-git`) brings its own
   Hyperdrive adapter, so a repository on a Hyperdrive is
   `p2pgitBackend('/', { fs: createFs(drive) })`, with `createFs` from
   `p2p-git/hyperdrive-fs`. Opening the drive (its Corestore, its keys) is
@@ -178,7 +178,7 @@ Adapters, one per engine, each run against the same contract suite
   compared as if it ended in `/`, as native git stores them): the
   isomorphic-git-style adapter sorts them so, since isomorphic-git gives
   plain name order.
-- `isogitBackend(gitdir, { fs })`: isomorphic-git (1.44.8) over a
+- `isogitBackend(gitdir, { fs })`: isomorphic-git over a
   filesystem, node's by default. For compatibility: the same repository,
   read and written by an engine that also runs where native git does not.
   It has no atomic compare-and-swap, so `updateBranch` compares, then

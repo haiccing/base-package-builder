@@ -27,5 +27,7 @@
     "hyperdrive": "13.3.4"
   },
   "status": "active",
-  "pending": []
+  "pending": [
+    "Its isomorphic-git (1.44.8) and unpinned p2p-git are to be brought to what the packages carrying it build: isomorphic-git 1.45.6, p2p-git at 2b4dea0."
+  ]
 }

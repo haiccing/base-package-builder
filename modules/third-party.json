@@ -15,13 +15,6 @@
       "integrity": "sha512-BE6tC6QxN6JBxUSsEbdr5Clo0MidouzLIywDNOGaaACsogJAGjRetJtJ7gjG7KXGXTBDybByArMAMHZ7ftjNSA=="
     },
     {
-      "name": "abort-controller",
-      "version": "3.0.0",
-      "license": "MIT",
-      "resolved": "https://registry.npmjs.org/abort-controller/-/abort-controller-3.0.0.tgz",
-      "integrity": "sha512-h8lQ8tacZYnR3vNQTgibj+tODHI5/+l06Au2Pcriv/Gmet0eaj4TwWH41sO9wnHDiQsEj19q0drzdWdeAHtweg=="
-    },
-    {
       "name": "async-lock",
       "version": "1.4.1",
       "license": "MIT",
@@ -512,20 +505,6 @@
       "integrity": "sha512-HWcBoN6NileqtSydK2FqHbS/LoDd2pqrnQHLyJzBj4kOp/ky2MWMN694xOfkK8/SnUsW2DH7EfyVlydKCsm1Zw=="
     },
     {
-      "name": "event-target-shim",
-      "version": "5.0.1",
-      "license": "MIT",
-      "resolved": "https://registry.npmjs.org/event-target-shim/-/event-target-shim-5.0.1.tgz",
-      "integrity": "sha512-i/2XbnSz/uxRCU6+NdVJgKWDTM427+MqYbkQzD321DuCQJUqOuJKIA0IM2+W2xtYHdKOmZ4dR6fExsd4SXL+WQ=="
-    },
-    {
-      "name": "events",
-      "version": "3.3.0",
-      "license": "MIT",
-      "resolved": "https://registry.npmjs.org/events/-/events-3.3.0.tgz",
-      "integrity": "sha512-mQw+2fkQbALzQ7V0MY0IqdnXNOeTtP4r0lN9z7AAawCXgqea7bDii20AYrIBrFd/Hx0M2Ocz6S111CaFkUcb0Q=="
-    },
-    {
       "name": "events-universal",
       "version": "1.0.1",
       "license": "Apache-2.0",
@@ -779,10 +758,10 @@
     },
     {
       "name": "isomorphic-git",
-      "version": "1.44.8",
+      "version": "1.45.6",
       "license": "MIT",
-      "resolved": "https://registry.npmjs.org/isomorphic-git/-/isomorphic-git-1.44.8.tgz",
-      "integrity": "sha512-E4MJXejXlCIIast2TWYc3vt3mu+GaU6MNnOS689UpuotqsM6jgK9v9ubnG9yPExNWXO5QvOmoDfYdZwRhR4OQg=="
+      "resolved": "https://registry.npmjs.org/isomorphic-git/-/isomorphic-git-1.45.6.tgz",
+      "integrity": "sha512-yBXQhYinG0BQ04KuGl4wTQ6fZKjFQ4prVmpHJeIXyfZlTl1Y3KMjqFyMOuxnmSGak0/OCWXRZi4P0OyGQPCQ5Q=="
     },
     {
       "name": "math-intrinsics",
@@ -865,8 +844,8 @@
       "name": "p2p-git",
       "version": "0.0.0-development",
       "license": "MIT",
-      "resolved": "git+ssh://git@github.com/pear-full-square/p2p-git.git#d7d154d043dbc293eacde2b6bb1feba1e8ca9588",
-      "integrity": "sha512-1u3rgG/lpYEVCiB8oCYh6GDT0oHeUprxH3l5oi3Co/JJLaYCdy2feh5SbZbtB5HoT0N/NlNFd+jjNPQs95/p+w=="
+      "resolved": "git+ssh://git@github.com/pear-full-square/p2p-git.git#2b4dea06a9165c8f76e53940cc40286f4b1f4ec5",
+      "integrity": null
     },
     {
       "name": "pako",
@@ -986,13 +965,6 @@
       "license": "MIT",
       "resolved": "https://registry.npmjs.org/random-array-iterator/-/random-array-iterator-1.0.0.tgz",
       "integrity": "sha512-u7xCM93XqKEvPTP6xZp2ehttcAemKnh73oKNf1FvzuVCfpt6dILDt1Kxl1LeBjm2iNIeR49VGFhy4Iz3yOun+Q=="
-    },
-    {
-      "name": "readable-stream",
-      "version": "4.8.0",
-      "license": "MIT",
-      "resolved": "https://registry.npmjs.org/readable-stream/-/readable-stream-4.8.0.tgz",
-      "integrity": "sha512-2jhTTU3Eilp/2DMT71gbcoqC35eQHasMJH0RHkYxwlxIv3+FR6Y5xAFZIwEGLxKkjZYEFlsiMNIdwUqjK2lLHQ=="
     },
     {
       "name": "ready-resource",
@@ -1168,13 +1140,6 @@
       "license": "MIT",
       "resolved": "https://registry.npmjs.org/streamx/-/streamx-2.28.1.tgz",
       "integrity": "sha512-zEzXb0s5Cds7tqMH6rhZ05lcJydCWiQPEwiNngVqzsxCc962vLY4Uw+mW7od8kDH258k2Uz/JrOkdIAAhSh9VA=="
-    },
-    {
-      "name": "string_decoder",
-      "version": "1.3.0",
-      "license": "MIT",
-      "resolved": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.3.0.tgz",
-      "integrity": "sha512-hkRX8U1WjJFd8LsDJ2yQ/wWWxaopEsABU1XfkM8A+j0+85JAGppt16cr1Whg6KIbb4okU6Mql6BOj+uup/wKeA=="
     },
     {
       "name": "sub-encoder",
