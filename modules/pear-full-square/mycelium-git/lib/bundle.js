@@ -7,7 +7,7 @@
 // object as a loose object.
 
 import { createHash } from 'bare-crypto'
-import pako from 'pako'
+import * as pako from 'pako'
 
 const TYPES = { commit: 1, tree: 2, blob: 3, tag: 4 }
 const NAMES = { 1: 'commit', 2: 'tree', 3: 'blob', 4: 'tag' }

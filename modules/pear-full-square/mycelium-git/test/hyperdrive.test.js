@@ -4,20 +4,19 @@
 // other engine. Corestore and Hyperdrive are development dependencies, for
 // this test only: storage on Hypercore belongs below mycelium.
 
-import test from 'brittle'
-import { existsSync, mkdtempSync } from 'bare-fs'
+import test, { hook } from 'brittle'
+import { existsSync } from 'bare-fs'
 import { join } from 'bare-path'
-import { tmpdir } from 'bare-os'
 import Corestore from 'corestore'
 import Hyperdrive from 'hyperdrive'
 import { createFs } from 'p2p-git/hyperdrive-fs'
-import { contract } from './contract.js'
+import { contract, scratch, removeScratch } from './contract.js'
 import { nativeBackend, p2pgitBackend, transfer } from '../index.js'
 
 const open = []
 
 async function onHyperdrive (dir) {
-  const store = new Corestore(mkdtempSync(join(tmpdir(), 'corestore-')))
+  const store = new Corestore(scratch('corestore-'))
   open.push(store)
   const drive = new Hyperdrive(store)
   await drive.ready()
@@ -38,3 +37,6 @@ contract('p2p-git on Hyperdrive', onHyperdrive)
 
 // Last, the stores this file opened, closed.
 test('its stores closed', async (t) => { for (const s of open) await s.close(); t.pass() })
+
+// Last, the scratch folders this file made, removed.
+hook('its scratch folders removed', removeScratch)

@@ -63,7 +63,7 @@ const protocol = {
     [`${MOD}/README.md`]: B(page('mod-base-x', 'The x module.', [['external', 'external/']])),
     [`${MOD}/external/README.md`]: B(page('external/', 'Its actions.', [['run', 'run/']])),
     [`${MOD}/external/run/README.md`]: B(page('run', 'Runs x.', [], '\n## Signature\n\n`run(exec, form)`.\n')),
-    '/modules/third-party.json': B(JSON.stringify({ modules: [{ name: 'brittle', version: '3.0.0', license: 'Apache-2.0' }] })),
+    '/modules/third-party.json': B(JSON.stringify({ modules: [{ name: 'brittle', license: 'Apache-2.0' }] })),
     '/schemas/answer.json': B(JSON.stringify({ type: 'record', name: 'org.basePackageX.answer', fields: [{ name: 'said', type: 'string' }] })),
     [`${MOD}/schemas/thing.json`]: B(JSON.stringify({ type: 'record', name: 'org.modBaseX.thing', fields: [{ name: 'n', type: 'long' }, { name: 'j', type: 'pearFullSquare.myceliumValueAvro.json' }] }))
   }
@@ -75,7 +75,7 @@ const component = (included = '- [base-package-x](../base-package-x/)\n- [packag
     '/README.md': B(page('base-component-y', 'The y component.', [['mrepo', 'mrepo/'], ['gone', 'gone/']], `\n## Included packages\n\n${included}\n`)),
     '/mrepo/README.md': B(page('mrepo/', 'Its list.')),
     '/mrepo/packages/.layer.json': B(JSON.stringify({ packages: ['org/base-package-x', 'org/package-docs-mrepo', 'org/base-component-y'] })),
-    '/modules/third-party.json': B(JSON.stringify({ modules: [{ name: 'brittle', version: '3.0.0', license: 'Apache-2.0' }] }))
+    '/modules/third-party.json': B(JSON.stringify({ modules: [{ name: 'brittle', license: 'Apache-2.0' }] }))
   }
 })
 const mrepo = (top = component()) => [protocol, docs, top]
@@ -104,9 +104,21 @@ test('extract: the keywords from the top down, split on package; a jump, a categ
   t.ok(index['modules/mod-base-x/external/run'], 'the module once, under modules, whole')
   t.ok(out['/modules/org/mod-base-x/external/run/README.md'] && !Object.keys(out).some(p => p.startsWith('/packages/org/base-package-x/modules/org')), 'its pages written once, at the module\'s place')
   t.ok(out['/modules/README.md'].toString().includes('- [mod-base-x](mod-base-x/)'), 'modules: a page made here')
-  t.ok(out['/third-party/README.md'].toString().includes('| [brittle]() | 3.0.0 | Apache-2.0 | 2 packages |'), 'third-party: a page made here, each module once')
+  t.ok(out['/third-party/README.md'].toString().includes('| module | licence | carried by |\n|---|---|---|\n| [brittle]() | Apache-2.0 | 2 packages |'), 'third-party: a page made here, each module once, no version')
   t.ok(!Object.keys(out).some(k => k.startsWith('/schemas/')), 'a package\'s schemas/ not read: no page made of them')
   t.ok(index.modules[0].generated && index['third-party'][0].generated && !index.schemas, 'both marked as made here; no schemas page (types are the schema registry\'s: avro-registry/types)')
+})
+
+test('extract: the third-party page links each module to its source, from where from', (t) => {
+  const top = component()
+  top.files['/modules/third-party.json'] = B(JSON.stringify({ modules: [{ name: 'pako', license: 'MIT', resolved: 'npm' }, { name: 'os', license: 'Apache-2.0', resolved: 'bare-node-os' }, { name: 'avsc', license: 'MIT', resolved: 'github:bare-for-pear/avsc' }] }))
+  const p = extract(mrepo(top))['/third-party/README.md'].toString()
+  t.ok(p.includes('| [pako](https://www.npmjs.com/package/pako) | MIT | 1 packages |'), 'npm: its npm page')
+  t.ok(p.includes('| [os](https://www.npmjs.com/package/bare-node-os) | Apache-2.0 | 1 packages |'), 'an alias: its real package\'s npm page')
+  t.ok(p.includes('| [avsc](https://github.com/bare-for-pear/avsc) | MIT | 1 packages |'), 'github:<org>/<repo>: its repository')
+  const old = component()
+  old.files['/modules/third-party.json'] = B(JSON.stringify({ modules: [{ name: 'pako', version: '1.0.11', license: 'MIT', resolved: 'https://registry.npmjs.org/pako/-/pako-1.0.11.tgz' }] }))
+  t.ok(extract(mrepo(old))['/third-party/README.md'].toString().includes('| [pako](https://registry.npmjs.org/pako/-/pako-1.0.11.tgz) | MIT | 1 packages |'), 'an older record: its resolved a URL, linked as it is')
 })
 
 test('extract: what does not fit is a problem, never resolved silently', (t) => {

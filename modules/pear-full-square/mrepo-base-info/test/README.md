@@ -10,6 +10,7 @@ A README's menus and the old form; the rules; the keywords' form; an mrepo of th
 - the rules: the README rules, and the menu's form
 - keywords: a word, a section's title, a package by its name without the prefix; in full form, its name fully qualified
 - extract: the keywords from the top down, split on package; a jump, a category, sections; a module once
+- extract: the third-party page links each module to its source, from where from
 - extract: what does not fit is a problem, never resolved silently
 - extract: a package documented beyond the list, below its organisation; the mrepo's own still the last of its list
 - a how-to's page with its steps: its ## Steps filled from the script beside it, a fact once

@@ -1,8 +1,8 @@
 {
   "package": "haiccing/base-package-builder",
-  "content": "db63f6a3825c74aeeb645c8adf4af6520758c92195bfba3c64f6facd72d2f7be",
+  "content": "39f9f8b670d602f160718e26a355de8de77ee2204da58850f6a05d4f1ed4f5bb",
   "bare": "v1.40.0",
-  "date": "2026-12-16T07:11:26.699Z",
+  "date": "2026-12-16T18:15:16.820Z",
   "set": "full",
   "ok": true,
   "units": [
@@ -88,12 +88,12 @@
       "unit": "bundle/test/modules/pear-full-square/base-package-builder",
       "ok": true,
       "tests": {
-        "passed": 71,
-        "total": 71
+        "passed": 73,
+        "total": 73
       },
       "asserts": {
-        "passed": 387,
-        "total": 387
+        "passed": 416,
+        "total": 416
       },
       "failures": []
     },
@@ -101,12 +101,12 @@
       "unit": "bundle/test/modules/pear-full-square/mrepo-base-info",
       "ok": true,
       "tests": {
-        "passed": 11,
-        "total": 11
+        "passed": 12,
+        "total": 12
       },
       "asserts": {
-        "passed": 77,
-        "total": 77
+        "passed": 81,
+        "total": 81
       },
       "failures": []
     },
@@ -153,12 +153,12 @@
       "unit": "bundle/test/modules/pear-full-square/mycelium-git",
       "ok": true,
       "tests": {
-        "passed": 154,
-        "total": 154
+        "passed": 163,
+        "total": 163
       },
       "asserts": {
-        "passed": 844,
-        "total": 844
+        "passed": 898,
+        "total": 898
       },
       "failures": []
     },

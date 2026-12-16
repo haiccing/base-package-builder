@@ -1,8 +1,8 @@
 // Compatibility: the same writes give the same objects on every engine, so
 // a repository written by one is the same repository for the other.
 
-import test from 'brittle'
-import { fixture } from './contract.js'
+import test, { hook } from 'brittle'
+import { fixture, removeScratch } from './contract.js'
 import { isogitBackend, nativeBackend, p2pgitBackend, transfer, writer, openRepo } from '../index.js'
 
 const author = { name: 'a', email: 'a@b' }
@@ -75,3 +75,6 @@ test('transfer and importLayer between every pair of engines', async (t) => {
     }
   }
 })
+
+// Last, the scratch folders this file made, removed.
+hook('its scratch folders removed', removeScratch)

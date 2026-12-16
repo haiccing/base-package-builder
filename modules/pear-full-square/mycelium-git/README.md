@@ -201,7 +201,7 @@ Both run on Node and on Bare. On Bare the Node built-ins they use come from
 the `bare-node-*` aliases, which are dependencies of this package; Node
 ignores them, since its own built-ins come first. The Bare runtime itself
 is the environment, like Node and git: installed where the module runs
-(`npm install -g bare@1.36.0`), not with the module.
+(`npm install -g bare`), not with the module.
 
 A commit message always ends with a newline, as git's own commits do, so
 the same writes give the same oids on every engine (`test/engines.test.js`).

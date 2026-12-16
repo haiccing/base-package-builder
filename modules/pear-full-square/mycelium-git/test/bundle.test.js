@@ -1,12 +1,13 @@
 // Bundles against native git: ours verify and clone with native git, and
-// native bundles (with delta-compressed objects) read into every engine.
+// native bundles (with delta-compressed objects) read into every engine;
+// ours read back by our own reader, object for object (pako's deflate and
+// inflate).
 
-import test from 'brittle'
+import test, { hook } from 'brittle'
 import { spawnSync } from 'bare-subprocess'
-import { mkdtempSync, writeFileSync } from 'bare-fs'
+import { writeFileSync } from 'bare-fs'
 import { join } from 'bare-path'
-import { tmpdir } from 'bare-os'
-import { fixture } from './contract.js'
+import { fixture, scratch, removeScratch } from './contract.js'
 import { nativeBackend, isogitBackend, p2pgitBackend, writeBundle, readBundle, openRepo } from '../index.js'
 
 // A command run to its end (Bare's bare-subprocess has no execFileSync): its
@@ -14,7 +15,7 @@ import { nativeBackend, isogitBackend, p2pgitBackend, writeBundle, readBundle, o
 const execFileSync = (cmd, args) => { const r = spawnSync(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'] }); if (r.status !== 0) throw new Error(`${cmd} ${args.join(' ')}: exit ${r.status}: ${String(r.stderr)}`); return r.stdout }
 
 const engines = { native: nativeBackend, isogit: isogitBackend, p2pgit: p2pgitBackend }
-const tmp = name => join(mkdtempSync(join(tmpdir(), 'bundle-')), name)
+const tmp = name => join(scratch('bundle-'), name)
 const git = (...args) => execFileSync('git', args).toString().trim()
 
 test('writeBundle: native git verifies, clones and fscks it, on every engine', async (t) => {
@@ -77,3 +78,22 @@ test('readBundle: a corrupted bundle and missing prerequisites are refused', asy
     bytes.subarray(bytes.indexOf('\n') + 1, end), bytes.subarray(end)])
   await t.exception(readBundle(target, prereq), /prerequisite missing/)
 })
+
+test('writeBundle and readBundle: deflate and inflate round trip, every object as it was, on every engine', async (t) => {
+  for (const [name, make] of Object.entries(engines)) {
+    const source = make(fixture())
+    const branches = Object.fromEntries(await source.listBranches())
+    const bytes = await writeBundle(source, branches)
+    const dir = tmp('to')
+    const target = make(dir)
+    await target.init()
+    const read = await readBundle(target, bytes)
+    t.alike(read.branches, branches, name)
+    const oids = git('-C', dir, 'cat-file', '--batch-all-objects', '--batch-check=%(objectname)').split('\n')
+    t.is(read.objects, oids.length, name)
+    for (const oid of oids) t.alike(await target.readObject(oid), await source.readObject(oid), `${name} ${oid}`)
+  }
+})
+
+// Last, the scratch folders this file made, removed.
+hook('its scratch folders removed', removeScratch)

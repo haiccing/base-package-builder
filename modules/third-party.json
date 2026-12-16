@@ -113,6 +113,11 @@
       "resolved": "npm"
     },
     {
+      "name": "bare-host-parser",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
       "name": "bare-hrtime",
       "license": "Apache-2.0",
       "resolved": "npm"
@@ -528,11 +533,6 @@
       "resolved": "npm"
     },
     {
-      "name": "is-property",
-      "license": "MIT",
-      "resolved": "npm"
-    },
-    {
       "name": "is-typed-array",
       "license": "MIT",
       "resolved": "npm"
@@ -641,11 +641,6 @@
       "name": "process",
       "license": "Apache-2.0",
       "resolved": "bare-node-process"
-    },
-    {
-      "name": "promaphore",
-      "license": "MIT",
-      "resolved": "npm"
     },
     {
       "name": "protocol-buffers-encodings",

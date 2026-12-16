@@ -131,6 +131,11 @@ export function check (text) {
 const moduleOf = path => { const m = path.match(/^\/modules\/([^/]+)\/([^/]+)(\/.*)$/); return m && m[1] !== 'node_modules' ? { module: `${m[1]}/${m[2]}`, rest: m[3] } : null }
 const family = name => name.split('-').slice(0, name.startsWith('mrepo-') || name.startsWith('pkgm-') ? 2 : 1).join('-')
 
+// A third-party module's link, from its record's where from (resolved):
+// npm its npm page, an alias's real package that package's, a GitHub
+// entry its repository; a link of an older record (a URL) as it is.
+const whereFrom = ({ name, resolved }) => !resolved ? '' : resolved === 'npm' ? `https://www.npmjs.com/package/${name}` : resolved.startsWith('github:') ? `https://github.com/${resolved.slice(7)}` : /^[a-z+]+:/.test(resolved) ? resolved : `https://www.npmjs.com/package/${resolved}`
+
 // The info layer from an mrepo's packages, in deploy order, the mrepo's
 // own last: each { pkg, files: { path: bytes } (its READMEs, its
 // package.json, its list, its third-party.json), paths: [its bundle's
@@ -284,14 +289,12 @@ export function extract (packages, { alone = false } = {}) {
     let t
     try { t = JSON.parse(b.toString()) } catch (err) { problems.push({ page: `packages/${p.pkg}/modules/third-party.json`, check: 'third-party', detail: err.message }); continue }
     for (const m of t.modules ?? []) {
-      const e = third[m.name] ??= { name: m.name, versions: new Set(), license: m.license, resolved: m.resolved, packages: [] }
-      e.versions.add(m.version)
+      const e = third[m.name] ??= { name: m.name, license: m.license, resolved: m.resolved, packages: [] }
       e.packages.push(p.pkg.split('/').pop())
     }
   }
   const rows = Object.values(third).sort((a, b) => a.name < b.name ? -1 : 1)
-  for (const e of rows) if (e.versions.size > 1) problems.push({ keyword: 'third-party', check: 'third-party', detail: `${e.name}: ${[...e.versions].join(', ')}` })
-  out['/third-party/README.md'] = Buffer.from(`# third-party\n\nThe third-party code in this mrepo's packages, each module once.\n\nGenerated at extraction from the packages' \`modules/third-party.json\`.\n\n## Modules\n\n| module | version | licence | carried by |\n|---|---|---|---|\n${rows.map(e => `| [${e.name}](${e.resolved ?? ''}) | ${[...e.versions].join(', ')} | ${e.license ?? ''} | ${e.packages.length} packages |`).join('\n')}\n`)
+  out['/third-party/README.md'] = Buffer.from(`# third-party\n\nThe third-party code in this mrepo's packages, each module once.\n\nGenerated at extraction from the packages' \`modules/third-party.json\`.\n\n## Modules\n\n| module | licence | carried by |\n|---|---|---|\n${rows.map(e => `| [${e.name}](${whereFrom(e)}) | ${e.license ?? ''} | ${e.packages.length} packages |`).join('\n')}\n`)
   if (head) {
     below(head, 'third-party')
     choose('third-party', { page: 'third-party/README.md', oneliner: 'The third-party code in this mrepo\'s packages, each module once.', below: [], generated: true })

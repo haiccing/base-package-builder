@@ -10,6 +10,8 @@
 // bundle/run and /run its program, the target taken off; a known path,
 // /deploy <folder> its unpacking; anything else, none among it, /run, every
 // argument run.js's, as before the handler mapping: the fallback).
+// A handler: fn(exec, form), exec.run(words) the bundle's own dispatch; a
+// record declaring dryRun its handler's dry run (--dry-run, form.dryRun).
 // Imported: nothing runs, no handler loaded. Docs:
 // haiccing/base-docs-package, test/README.md.
 import os from './modules/node_modules/bare-os/index.js'
@@ -166,20 +168,56 @@ function execOf (protocol, action, level = 'info') {
   return new Proxy({ log, step }, {
     get (given, k) {
       if (typeof k !== 'string' || k === 'then' || k in given) return given[k]
-      throw new Error(`exec.${k}: not given here, a standalone run's exec has log and step only`)
+      throw new Error(`exec.${k}: not given here, a standalone run's exec has log, step and run only`)
     }
   })
+}
+
+// A request made inside another (exec.run): its exec the outer one's, its
+// entries under the outer target's protocol and action, its own target
+// inside the event (<protocol>.<action>.<target>.<event>); the rest the
+// outer exec's.
+// log: its entries the outer exec's, its target inside the event
+const nested = (exec, target) => new Proxy({
+  log: (lvl, event, line) => exec.log(lvl, `${target}.${event}`, line),
+  step: (event, line, fn, lvl) => exec.step(`${target}.${event}`, line, fn, lvl)
+}, { get: (own, k) => k in own ? own[k] : exec[k] })
+// A handler's exec: the one given (the caller's, else the command line's),
+// wrapped, its members its own (log, step, kept), run(words) added: the
+// bundle's own dispatch of <protocol>/<action> <args> [--x=y], its words
+// as on the command line, a record only (a / form, a line: thrown); --log
+// refused, the level the outer exec's; the outer request's dryRun carried
+// into it (a record declaring dryRun given it, any other the record said,
+// nothing run); what it says returned, { message, attachments }, a
+// refusal or a failure thrown, its message the answer's.
+// log: its entries the given exec's, a request inside it through nested
+function withRun (exec, dryRun = false) {
+  const run = async words => {
+    if (!Array.isArray(words)) throw new Error('exec.run(words): its words an array, <protocol>/<action> [args] [--x=y]')
+    const [target, ...rest] = words
+    if (!isRecord(target)) throw new Error(`exec.run: ${target ?? 'no target'}, not a record: a request reaches a record only, <protocol>/<action>`)
+    if (rest.some(w => w === '--log' || w.startsWith('--log='))) throw new Error(`exec.run: ${target}, --log refused: a request inside another logs at the outer exec\'s level`)
+    const p = parsed(rest)
+    const a = await answerFor(target, { ...p, dryRun: dryRun || p.dryRun, exec: nested(wrapped, target), imported: true })
+    if (!a.ok) throw new Error(a.message)
+    return { message: a.message, attachments: a.attachments }
+  }
+  const wrapped = new Proxy({}, { get: (none, k) => k === 'run' ? run : exec[k] })
+  return wrapped
 }
 
 // A target in the protocol/action form answered: refused (an unknown --log
 // level, bundle/ not a dry run, no such record, not build under HAICC_BUILD, bundle/deploy without
 // deploy.js or a folder, bundle/run imported), a dry run (the targets
 // attached: bundle/ every record, its flags, then the / forms; a test its
-// units; else the record), or run: a test its units, each its own process
+// units; a record declaring dryRun its handler's; else the record), or
+// run: a test its units, each its own process
 // (its unit lines through print), its result attached as report, its names
 // in the form called; bundle/deploy the package unpacked (its steps through
-// print); a declared handler, fn(exec, form), its message and attachments
-// (a text: its message), a throw not ok, its message the error's.
+// print); a declared handler, fn(exec, form), exec wrapped (withRun), form
+// { protocol, action, uri, args, flags }, dryRun in it where its record
+// declares it (a dry run of such a record its handler's), its message and
+// attachments (a text: its message), a throw not ok, its message the error's.
 async function answerFor (target, { args = [], flags = {}, exec = null, dryRun = false, print = null, env = null, level = 'info', imported = false }) {
   if (!LEVELS.includes(level)) return refusal(target, `Refused: --log=${level}, not a level: ${LEVELS.join(', ')}.`)
   if (target === 'bundle/') {
@@ -207,7 +245,8 @@ async function answerFor (target, { args = [], flags = {}, exec = null, dryRun =
     const message = failed.length ? [`Failed: ${target}, ${failed.length} of ${counted}.`, ...failed.map(u => `${u.unit}: ${u.failures.map(failureLine).join('; ') || 'failed'}`)].join('\n') : `Passed: ${target}, ${counted}.`
     return answer(target, report.ok, message, [{ name: 'report', type: 'report', value: report }])
   }
-  if (dryRun) return answer(target, true, `Dry run: ${target}, nothing run.`, [{ name: 'targets', type: 'targets', value: [r] }])
+  // a dry run: a record declaring dryRun its handler's, the others the record said
+  if (dryRun && !r.dryRun) return answer(target, true, `Dry run: ${target}, nothing run.`, [{ name: 'targets', type: 'targets', value: [r] }])
   if (target === 'bundle/run' && imported) return refusal(target, 'Refused: bundle/run is a program, run from the command line, not imported.')
   if (target === 'bundle/deploy') {
     const [folder] = args
@@ -223,7 +262,7 @@ async function answerFor (target, { args = [], flags = {}, exec = null, dryRun =
   try {
     const m = await HANDLERS[target]()
     const fn = m[r.handler.slice(r.handler.lastIndexOf('/') + 1)]
-    const a = await fn(exec ?? execOf(r.protocol, r.action, level), { protocol: r.protocol, action: r.action, uri: ['.'], args, flags })
+    const a = await fn(withRun(exec ?? execOf(r.protocol, r.action, level), dryRun), { protocol: r.protocol, action: r.action, uri: ['.'], args, flags, ...(r.dryRun ? { dryRun } : {}) })
     return typeof a === 'string' ? answer(target, true, a) : answer(target, true, a?.message ?? '', a?.attachments ?? [])
   } catch (err) {
     // catch: what the handler threw, or its module failing to load: not ok, its message the answer's

@@ -1,10 +1,12 @@
 // The contract suite: the same tests, run against every backend.
 //   contract(name, makeBackend), makeBackend(gitdir) → backend (or a promise)
-// Each run builds the fixture repository (test/fixture.sh).
+// Each run builds the fixture repository (test/fixture.sh). The scratch
+// folders the tests make (scratch(prefix)) removed by removeScratch, in a
+// hook each test file declares after its tests.
 
 import test, { hook } from 'brittle'
 import { spawnSync } from 'bare-subprocess'
-import { mkdtempSync, existsSync } from 'bare-fs'
+import { mkdtempSync, existsSync, rmSync } from 'bare-fs'
 import { join } from 'bare-path'
 import { tmpdir } from 'bare-os'
 import { openRepo, pinned, writer } from '../index.js'
@@ -14,8 +16,22 @@ import { sameName } from 'mycelium-uri'
 // output; a failure throws, with what it said.
 const execFileSync = (cmd, args) => { const r = spawnSync(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'] }); if (r.status !== 0) throw new Error(`${cmd} ${args.join(' ')}: exit ${r.status}: ${String(r.stderr)}`); return r.stdout }
 
+const made = []
+
+// A scratch folder in the temporary folder, kept until removeScratch.
+export function scratch (prefix) {
+  const dir = mkdtempSync(join(tmpdir(), prefix))
+  made.push(dir)
+  return dir
+}
+
+// The scratch folders made so far, removed.
+export function removeScratch () {
+  for (const dir of made.splice(0)) rmSync(dir, { recursive: true, force: true })
+}
+
 export function fixture () {
-  const dir = join(mkdtempSync(join(tmpdir(), 'mycelium-git-')), 'repo')
+  const dir = join(scratch('mycelium-git-'), 'repo')
   execFileSync('sh', [new URL('./fixture.sh', import.meta.url).pathname, dir])
   return dir
 }
@@ -271,7 +287,7 @@ export function contract (name, makeBackend) {
   })
 
   test(`${name}: init: a new, empty, bare repository`, async (t) => {
-    const dir = join(mkdtempSync(join(tmpdir(), 'init-')), 'new')
+    const dir = join(scratch('init-'), 'new')
     const b = await makeBackend(dir)
     await b.init()
     t.alike(await b.listBranches(), [])

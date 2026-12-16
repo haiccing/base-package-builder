@@ -2,12 +2,10 @@
 // a folder changed on both sides of a merge and commits that don't touch it.
 // Every engine gives native's split commits.
 
-import test from 'brittle'
+import test, { hook } from 'brittle'
 import { spawnSync } from 'bare-subprocess'
-import { mkdtempSync } from 'bare-fs'
 import { join } from 'bare-path'
-import { tmpdir } from 'bare-os'
-import { fixture } from './contract.js'
+import { fixture, scratch, removeScratch } from './contract.js'
 import { nativeBackend, isogitBackend, p2pgitBackend, writer, split, openRepo } from '../index.js'
 
 // A command run to its end (Bare's bare-subprocess has no execFileSync): its
@@ -39,7 +37,7 @@ async function history (dir) {
 test('split: the same commits as git subtree split, on every engine', async (t) => {
   const dir = fixture()
   const main = await history(dir)
-  const work = join(mkdtempSync(join(tmpdir(), 'split-')), 'work')
+  const work = join(scratch('split-'), 'work')
   execFileSync('git', ['clone', '-q', '-b', 'main', dir, work])
   const reference = execFileSync('git', ['-C', work, 'subtree', 'split', '-q', '--prefix=pkg', 'main'])
     .toString().trim()
@@ -54,3 +52,6 @@ test('split: the same commits as git subtree split, on every engine', async (t) 
   t.is((await b.readCommit(reference)).parents.length, 2)
   t.is(await split(b, main, 'nope'), null)
 })
+
+// Last, the scratch folders this file made, removed.
+hook('its scratch folders removed', removeScratch)

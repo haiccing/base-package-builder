@@ -9,10 +9,10 @@
   },
   "license": "MIT",
   "dependencies": {
-    "avsc": "github:bare-for-pear/avsc#27bebb2c7ffa2ee891a726b7315bd28dea58dafc"
+    "avsc": "github:bare-for-pear/avsc"
   },
   "devDependencies": {
-    "brittle": "4.5.0"
+    "brittle": "latest"
   },
   "status": "active",
   "pending": []

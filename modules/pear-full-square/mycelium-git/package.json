@@ -12,22 +12,20 @@
   },
   "license": "MIT",
   "dependencies": {
-    "child_process": "npm:bare-node-child-process@1.0.1",
-    "crypto": "npm:bare-node-crypto@1.0.0",
-    "fs": "npm:bare-node-fs@1.0.2",
-    "isomorphic-git": "1.44.8",
+    "child_process": "npm:bare-node-child-process@latest",
+    "crypto": "npm:bare-node-crypto@latest",
+    "fs": "npm:bare-node-fs@latest",
+    "isomorphic-git": "latest",
     "p2p-git": "github:pear-full-square/p2p-git",
-    "pako": "1.0.11",
-    "path": "npm:bare-node-path@1.0.1",
-    "process": "npm:bare-node-process@1.0.1"
+    "pako": "latest",
+    "path": "npm:bare-node-path@latest",
+    "process": "npm:bare-node-process@latest"
   },
   "devDependencies": {
-    "brittle": "4.5.0",
-    "corestore": "7.16.1",
-    "hyperdrive": "13.3.4"
+    "brittle": "latest",
+    "corestore": "latest",
+    "hyperdrive": "latest"
   },
   "status": "active",
-  "pending": [
-    "Its isomorphic-git (1.44.8) and unpinned p2p-git are to be brought to what the packages carrying it build: isomorphic-git 1.45.6, p2p-git at 2b4dea0."
-  ]
+  "pending": []
 }

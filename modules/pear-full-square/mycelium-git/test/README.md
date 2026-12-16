@@ -1,18 +1,19 @@
 # test/
 
-The tests of mycelium-git, a section per file, each test by its name.
+The tests of mycelium-git, a section per file, each test by its name. Each file's scratch folders (`contract.js`'s `scratch`) removed after its tests, in a hook declared last: a run leaves nothing in the temporary folder.
 
 ## `bundle.test.js`
 
-Bundles against native git: ours verify and clone with native git, and native bundles (with delta-compressed objects) read into every engine.
+Bundles against native git: ours verify and clone with native git, and native bundles (with delta-compressed objects) read into every engine; ours read back by our own reader, object for object (pako's deflate and inflate).
 
 - writeBundle: native git verifies, clones and fscks it, on every engine
 - readBundle: a native bundle with deltas, into every engine
 - readBundle: a corrupted bundle and missing prerequisites are refused
+- writeBundle and readBundle: deflate and inflate round trip, every object as it was, on every engine
 
 ## `contract.js`
 
-Shared by the tests, not a test itself. The contract suite: the same tests, run against every backend (by `native.test.js`, `isogit.test.js`, `p2pgit.test.js`, `hyperdrive.test.js`, and p2p-mrepo's `contract.test.js`), each named with its engine:
+Shared by the tests, not a test itself. The scratch folders (`scratch`, `removeScratch`). The contract suite: the same tests, run against every backend (by `native.test.js`, `isogit.test.js`, `p2pgit.test.js`, `hyperdrive.test.js`, and p2p-mrepo's `contract.test.js`), each named with its engine:
 
 - above the branches: name segments
 - into a branch

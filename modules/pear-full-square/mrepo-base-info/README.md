@@ -62,8 +62,7 @@ haicc docs info/clear
   at `modules/<org>/<module>/`; a package's link to it points there.
 - **What does not fit is a problem**, never resolved silently: a link to
   nothing, a README no menu leads to, the old form, the included
-  packages against the list, a module's copies that differ, two versions
-  of a third-party module.
+  packages against the list, a module's copies that differ.
 
 ## Tests
 

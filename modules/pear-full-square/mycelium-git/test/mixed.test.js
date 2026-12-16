@@ -1,4 +1,4 @@
-import test from 'brittle'
+import test, { hook } from 'brittle'
 import fs, { mkdtempSync, rmSync, mkdirSync } from 'bare-fs'
 import { join } from 'bare-path'
 import { tmpdir } from 'bare-os'
@@ -53,11 +53,11 @@ test('mixed: each branch in its store; an atomic branch complete in its own stor
 
 // The backend contract, on a mixed backend: the fixture split by layer (its
 // execute/main on disk, the rest atomic).
-import { contract } from './contract.js'
+import { contract, scratch, removeScratch } from './contract.js'
 import { transfer } from '../index.js'
 contract('mixed', async gitdir => {
   const atomic = p2pgitBackend(gitdir, { fs })
-  const local = await store(mkdtempSync(join(tmpdir(), 'mixed-local-')))
+  const local = await store(scratch('mixed-local-'))
   for (const [name, oid] of await atomic.listBranches()) {
     if (!isLocal(name)) continue
     await transfer(atomic, local, oid)
@@ -65,3 +65,6 @@ contract('mixed', async gitdir => {
   }
   return mixedBackend({ atomic, local })
 })
+
+// Last, the scratch folders this file made, removed.
+hook('its scratch folders removed', removeScratch)
