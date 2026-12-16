@@ -216,7 +216,7 @@ export async function checkProtocol (pkg) {
 }
 
 // What it carries: its package.json's main there; no third-party module
-// carried that its record does not name, each at its recorded version; an
+// carried that its record does not name (a record names no version); an
 // omitted one, where present, its stub. (A bundle holds only the code that
 // is reached: less than the record, never more.)
 export function checkCarried (pkg) {
@@ -229,17 +229,15 @@ export function checkCarried (pkg) {
   const nm = join(pkg, 'modules', 'node_modules')
   if (!existsSync(rec) || !existsSync(nm)) return out
   const { modules = [], omitted = [] } = json(rec)
-  const recorded = new Map(modules.map(m => [m.name, m.version]))
+  const recorded = new Set(modules.map(m => m.name))
   const names = readdirSync(nm).sort().flatMap(n => n.startsWith('@') ? readdirSync(join(nm, n)).sort().map(x => `${n}/${x}`) : [n])
   for (const name of names) {
     const dir = join(nm, name)
     if (name.startsWith('.') || lstatSync(dir).isSymbolicLink()) continue // a link to one of the modules
     const f = join(dir, 'package.json')
     if (!existsSync(f)) continue // code without its package.json: a bundle's
-    const version = json(f).version
-    if (omitted.includes(name)) { if (version !== '0.0.0-omitted') at(`${name}: omitted, yet carried (${version})`); continue }
+    if (omitted.includes(name)) { const version = json(f).version; if (version !== '0.0.0-omitted') at(`${name}: omitted, yet carried (${version})`); continue }
     if (!recorded.has(name)) at(`${name}: carried, not recorded`)
-    else if (recorded.get(name) !== version) at(`${name}: ${version} carried, ${recorded.get(name)} recorded`)
   }
   return out
 }

@@ -5,7 +5,7 @@ The package's code: its modules and the third-party code they use.
 Assembled from the modules `package.json` names, all the way down; never
 edited by hand. Each module carries its own tests, run by the package's
 modules test, `bundle/test/modules`. The third-party code: `node_modules/`, 180
-modules for linux-x64, linux-arm64, each with its version, licence and source in
+modules for linux-x64, linux-arm64, each with its licence and where from in
 `third-party.json`. The modules find each other by name through
 `node_modules/`, links.
 

@@ -45,7 +45,8 @@ The mrepo side:
   its signature, what it returns, its errors, and its arguments where the
   config names any.
 - **Carried**: no third-party module is carried that its record does not
-  name, each at its recorded version; an omitted one is only its stub.
+  name (a name, a licence, where from; no version); an omitted one is
+  only its stub.
 - **In situ**: the package is in the mrepo's packages manifest, its bundle
   there is the one the manifest names, and the layers it brings or
   contributes to exist.

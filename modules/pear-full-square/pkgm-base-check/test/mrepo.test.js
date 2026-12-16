@@ -18,7 +18,7 @@ const good = {
   'modules/org/m/external/a/index.js': 'export function a () {}\n',
   'modules/org/m/external/a/README.md': '# a\n\nDoes a.\n\n## Signature\n\n## Arguments\n\n## Returns\n\n## Errors\n',
   'protocol.js': 'import { a } from "./modules/org/m/external/a/index.js"\nexport const protocols = { p: { package: "org/p", description: "P.", actions: { a: { uris: ["/"], args: ["x"], description: "A." } } } }\nexport const actions = { p: { a } }\n',
-  'modules/third-party.json': { modules: [{ name: 'x', version: '1.0.0' }], omitted: ['y'] },
+  'modules/third-party.json': { modules: [{ name: 'x', license: 'MIT', resolved: 'npm' }], omitted: ['y'] },
   'modules/node_modules/x/package.json': { name: 'x', version: '1.0.0' },
   'modules/node_modules/y/package.json': { name: 'y', version: '0.0.0-omitted' }
 }
@@ -56,7 +56,7 @@ test('a package that breaks each', async (t) => {
     t.alike(s.filter(x => x.startsWith('mrepo/runtime/')), ['mrepo/runtime/identity: a package lays no identity (made at deploy, the mrepo\'s own unique URI)', 'mrepo/runtime/service-state/first.json: not a laid record (a JSON object: its topic a string, its offset null, its value\'s type in headers.valueType, a value)', 'mrepo/runtime/service-state/notes.txt: not a laid record (a JSON object: its topic a string, its offset null, its value\'s type in headers.valueType, a value)'], 'the runtime topics: a record laid with an offset, no value\'s type, a file no record; an identity laid: each said')
     const p = (await checkProtocol(d)).map(p => p.detail).sort()
     t.alike(p, ['p a: no uris', 'p a: the function mounted is not its method\'s (external/a/ in org/m)', 'p b: configured, no function', 'p c: a function, not configured', 'p: no description', 'p: no package'].sort(), 'protocol')
-    t.alike(checkCarried(d).map(p => p.detail).sort(), ['package.json: main gone.js not there', 'x: 2.0.0 carried, 1.0.0 recorded', 'y: omitted, yet carried (1.0.0)', 'z: carried, not recorded'].sort(), 'carried')
+    t.alike(checkCarried(d).map(p => p.detail).sort(), ['package.json: main gone.js not there', 'y: omitted, yet carried (1.0.0)', 'z: carried, not recorded'].sort(), 'carried: x at another version than before, the record naming none, not said')
   } finally { rmSync(d, { recursive: true, force: true }) }
 })
 
