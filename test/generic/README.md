@@ -1,10 +1,6 @@
 # test/generic/
 
-The generic tests, a folder each, the same in every package: the generic layer's, never edited.
-
-Each runs a test its module carries: `info` and `info-in-situ`
-`mrepo-base-info`'s, `code`, `mrepo`, `mrepo-in-situ` and `package`
-`pkgm-base-check`'s; `modules` every carried module's own tests.
+The generic tests, a folder each, the same in every package.
 
 ## Links
 
@@ -15,3 +11,9 @@ Each runs a test its module carries: `info` and `info-in-situ`
 - [modules](modules/)
 - [info-in-situ](info-in-situ/)
 - [mrepo-in-situ](mrepo-in-situ/)
+
+## Tests
+
+- **Never edited**: they are the generic layer's, the same in every package.
+- **Their code**: each runs a test a carried module holds, `mrepo-base-info`'s or `pkgm-base-check`'s.
+- **modules**: runs every carried module's own tests.

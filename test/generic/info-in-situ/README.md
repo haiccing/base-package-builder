@@ -2,10 +2,8 @@
 
 The generic info test where the package is deployed: its pages in a running mrepo's info.
 
-Run by `runtime run`, which names the mrepo and the package and hands
-over the info its runtime extracted: the package's README reached from
-the top, no problem in its pages.
+## Checks
 
-Its code is in the module the package carries, at
-`modules/pear-full-square/mrepo-base-info/validate/info-in-situ.test.js`;
-`run.js` here runs it. A generic test: the same folder in every package.
+- **Deployed**: run by `runtime run` in a running mrepo, with the info its runtime extracted.
+- **Reached**: the package's README is reached from the top, with no problem in its pages.
+- **Its code**: `mrepo-base-info`'s `validate/info-in-situ.test.js`, run by `run.js` here.

@@ -2,9 +2,10 @@
 
 The generic package test: the package checked against the structure every package has.
 
-Its files, its sets, a folder for every test, and that it tests what it
-provides.
+## Checks
 
-Its code is in the module the package carries, at
-`modules/pear-full-square/pkgm-base-check/validate/package.test.js`;
-`run.js` here runs it. A generic test: the same folder in every package.
+- **Its files**: the files every package has are there.
+- **Its sets**: its test sets name existing tests.
+- **A folder a test**: every test is a folder of its own.
+- **Tests what it provides**: each thing the package provides is tested.
+- **Its code**: `pkgm-base-check`'s `validate/package.test.js`, run by `run.js` here.

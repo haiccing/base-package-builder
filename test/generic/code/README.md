@@ -2,10 +2,9 @@
 
 The generic code test: the package's code checked against the code rules.
 
-Each module the package carries, and the package's own entry
-points: a method folder with its `index.js` and README, imports that stay
-in their module, nothing of where it was made.
+## Checks
 
-Its code is in the module the package carries, at
-`modules/pear-full-square/pkgm-base-check/validate/code.test.js`; `run.js` here runs
-it. A generic test: the same folder in every package.
+- **Method folders**: each module's methods are folders with an `index.js` and a README.
+- **Imports**: a module's imports stay within the module.
+- **Clean**: nothing of where the code was made remains in it.
+- **Its code**: `pkgm-base-check`'s `validate/code.test.js`, run by `run.js` here.

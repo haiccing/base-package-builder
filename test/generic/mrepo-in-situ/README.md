@@ -2,10 +2,9 @@
 
 The generic mrepo test where the package is deployed: the package as a running mrepo holds it.
 
-Run in a running mrepo with `runtime run`: the package is in the mrepo's
-manifest, its bundle is the one named there, its layers exist; skipped
-without the mrepo.
+## Checks
 
-Its code is in the module the package carries, at
-`modules/pear-full-square/pkgm-base-check/validate/mrepo-in-situ.test.js`; `run.js` here runs
-it. A generic test: the same folder in every package.
+- **In the manifest**: the package is in the mrepo's manifest, its bundle the one named there.
+- **Its layers**: the package's layers exist in the mrepo.
+- **Skipped**: without a running mrepo.
+- **Its code**: `pkgm-base-check`'s `validate/mrepo-in-situ.test.js`, run by `run.js` here.
