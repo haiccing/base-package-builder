@@ -1,0 +1,8 @@
+# step: a component deployed: its mrepo made of its list, the docs component's, itself last
+. boot/deploy docs haiccing/base-component-docs
+# expect: Deployed docs as local/docs, from haiccing/base-component-docs.
+# expect: 7 packages placed.
+# step: its hooks at work: its protocols active, its info built as it was commissioned
+docs info/get
+# expect: .: The docs component
+# expect: Attached: base-component-docs (avro/string)

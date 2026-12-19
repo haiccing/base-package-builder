@@ -1,0 +1,6 @@
+# step: a documentation package, in the docs mrepo: its pages at its keyword
+. boot/deploy docs haiccing/base-component-docs
+# expect: Deployed docs as local/docs
+docs info/get haiccing/base-docs-uri
+# expect: haiccing/base-docs-uri: How a URI is written
+# expect: Attached: base-docs-uri (avro/string)

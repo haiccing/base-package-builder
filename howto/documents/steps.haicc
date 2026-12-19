@@ -1,0 +1,12 @@
+# step: deployed, initialised: the sources' packages documented
+. boot/deploy docs haiccing/base-component-docs
+# expect: Deployed docs as local/docs
+# step: their pages in their contexts: an organisation, a package, a keyword (two pages named read: each apart)
+docs info/get haiccing
+# expect: haiccing: The haiccing packages of this mrepo
+docs info/get haiccing/base-package-crud/read
+# expect: haiccing/base-package-crud/read: Reads what a URI selects
+docs info/get read
+# expect: read: 2 choices, each apart.
+# expect: == haiccing/base-package-crud/read (haiccing/base-package-crud): Reads what a URI selects
+# expect: == haiccing/base-package-haici/read (haiccing/base-package-haici): The feedback recorded

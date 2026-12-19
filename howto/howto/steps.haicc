@@ -1,0 +1,15 @@
+# scene: a runner, inside this scene: its how-tos' packages in the install's sources
+. boot/deploy runner haiccing/base-package-howto
+# expect: Deployed runner as local/runner
+# step: a how-to run through in a scene of its own: its scene, its steps, every check
+runner howto/run . haiccing/base-package-runtime/own-install
+# expect: haiccing/base-package-runtime/own-install: passed, 5 steps.
+# step: its page, the script in it, read with info (its package in the runner's list)
+runner info/get haiccing/base-package-runtime/howto/own-install
+# expect: haiccing/base-package-runtime/howto/own-install
+# expect: # step: the package deployed on its own
+# step: the runner torn down, its scene first
+runner howto/reset .
+# expect: runner-scene torn down
+. boot/teardown runner
+# expect: Torn down runner

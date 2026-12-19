@@ -1,0 +1,7 @@
+# step: deployed as the target: its mrepo made of the list
+. boot/deploy docs haiccing/base-component-docs
+# expect: Deployed docs as local/docs, from haiccing/base-component-docs.
+# expect: 7 packages placed.
+# step: the mrepo, as the install's registry records it
+. haicc/mrepos local/docs
+# expect: local/docs at docs, from haiccing/base-component-docs
