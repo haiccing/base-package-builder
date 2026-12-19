@@ -14,6 +14,6 @@ The generic tests, a folder each, the same in every package.
 
 ## Tests
 
-- **Never edited**: they are the generic layer's, the same in every package.
+- **Never edited**: they are the builder's, the same in every package.
 - **Their code**: each runs a test a carried module holds, `mrepo-base-info`'s or `pkgm-base-check`'s.
 - **modules**: runs every carried module's own tests.

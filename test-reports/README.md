@@ -1,13 +1,20 @@
 # test-reports/
 
-The proof that the package's tests were run and passed: the report of its last pre-release.
+A structural component, the builder's: the proof that the package's tests were run and passed.
 
-| file | holds |
-|---|---|
-| `full.md` | the report to read: a sentence, an overview, a table of the units |
-| `full.json` | the same as data: every unit, its tests, its asserts, its failures |
+## Links
 
-## The report
+- [full](full/): the report of the `full` set's last run.
+
+## Reports
+
+- **A folder per set**: `test-reports/<set>/` holds the report of the set's last run, a folder the package declares owned.
+- **To read**: `<set>.md`, a sentence, an overview and a table of the units, written from the data, never by hand.
+- **As data**: `<set>.json`, every unit with its tests, asserts and failures.
+- **Its content**: `content`, a hash of everything in the package's bundle but its test reports, what the report certifies.
+- **Inside its bundle**: the content is the same before and after the report is added, so the report travels inside the bundle it proves.
+
+## The data
 
 ```json
 {
@@ -18,7 +25,7 @@ The proof that the package's tests were run and passed: the report of its last p
   "set": "full",
   "ok": true,
   "units": [
-    { "unit": "/test/code", "ok": true,
+    { "unit": "bundle/test code", "ok": true,
       "tests": { "passed": 1, "total": 1 },
       "asserts": { "passed": 2, "total": 2 },
       "failures": [] }
@@ -26,26 +33,10 @@ The proof that the package's tests were run and passed: the report of its last p
 }
 ```
 
-`full.md` is written from it, never by hand.
-
-`content` is what the report certifies: a hash of everything in the
-package's bundle but its test reports. It is the same before and after
-the report is added, so the report can travel inside the bundle it
-proves.
-
 ## Pre-release
 
-The report is written by the package's pre-release, before any release:
-the package is bundled, its `full` set run from the bundle, the report
-written and the package bundled again with it. A release holds the report
-of its own pre-release.
-
-When nothing in the package changed, its content is the same and its
-report is current: nothing is run again, and the same release comes out.
-A report that names another content is stale: the package changed since
-it was tested.
-
-A report stays the record of the content it was run on: the package's
-information (its `package.json`'s `status`, `pending`, `signoff`) is
-updated at any time without a rebuild, leaving the report stale; the
-report must be current only when the package is released.
+- **Written by the pre-release**: the package bundled, its `full` set run from the bundle, the report written and the package bundled again with it.
+- **A release holds its report**: the report of its own pre-release.
+- **Current**: nothing in the package changed, its content the same, nothing run again, the same release out.
+- **Stale**: a report naming another content; the package changed since it was tested.
+- **Information without a rebuild**: `package.json`'s `status`, `pending` and `signoff` updated at any time, the report then stale, required current only at release.
