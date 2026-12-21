@@ -1,19 +1,13 @@
 # test/
 
-The tests of mycelium-topic-folder, a section per file, each test by its name.
+The tests of mycelium-topic-folder, a folder each, its test and its README.
 
-## `record.test.js`
+## Links
 
-- a record: a data container, its value's type in its headers; stamped with its offset as it arrives
-- the writing process's clock: now, or the last plus one; the next of a topic by it, any number of records between commits
-- latest: the highest offset, parsed; none: null; a hidden file not a record
-- update: a document topic changed by an array of changes, the latest read, a key set, a value null deleted; the new record returned
-- merged: the change apart from the read, from a latest record the caller read: none, a record, a tombstone
+- [record](record/)
+- [stream](stream/)
 
-## `stream.test.js`
+## Tests
 
-- stream: a record's name is its offset, the time it arrived, in milliseconds
-- stream: offsets only grow, never two the same: an offset taken, the next one
-- stream: kept in buckets, two levels, each folder a prefix of the offset
-- stream: listed in the natural order, the newest first; after, before, limit
-- stream: senders in parallel, each its own process: every record its own offset, none lost
+- **A sender**: `fixtures/writer.js`, not a test, creates records in a streaming folder and prints each offset, run as its own process by `stream`'s test.
+- **Run**: `brittle-bare test/*/*.test.js`, Bare installed.

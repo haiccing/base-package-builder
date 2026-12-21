@@ -8,7 +8,7 @@
     "./test/*": "./test/*"
   },
   "scripts": {
-    "test": "brittle-bare test/*.test.js"
+    "test": "brittle-bare test/*/*.test.js"
   },
   "license": "MIT",
   "dependencies": {

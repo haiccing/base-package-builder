@@ -2,13 +2,10 @@
 
 A structural component, the builder's: the proof that the package's tests were run and passed.
 
-## Links
-
-- [full](full/): the report of the `full` set's last run.
-
 ## Reports
 
 - **A folder per set**: `test-reports/<set>/` holds the report of the set's last run, a folder the package declares owned.
+- **None in development**: the pre-release writes the folders, so none is there in development.
 - **To read**: `<set>.md`, a sentence, an overview and a table of the units, written from the data, never by hand.
 - **As data**: `<set>.json`, every unit with its tests, asserts and failures.
 - **Its content**: `content`, a hash of everything in the package's bundle but its test reports, what the report certifies.

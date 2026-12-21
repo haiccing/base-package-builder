@@ -1,7 +1,11 @@
 # test/
 
-The tests of mycelium-container-document, a section per file, each test by its name.
+The tests of mycelium-container-document, a folder each, its test and its README.
 
-## `documents.test.js`
+## Links
 
-- documents: written, listed in order, read, removed
+- [documents](documents/)
+
+## Tests
+
+- **Run**: `brittle-bare test/*/*.test.js`, Bare installed.

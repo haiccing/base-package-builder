@@ -1,7 +1,11 @@
 # test/
 
-The tests of mycelium-value-json, a section per file, each test by its name.
+The tests of mycelium-value-json, a folder each, its test and its README.
 
-## `json.test.js`
+## Links
 
-- a value to bytes and back
+- [json](json/)
+
+## Tests
+
+- **Run**: `brittle-bare test/*/*.test.js`, Bare installed.
