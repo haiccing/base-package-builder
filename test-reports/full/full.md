@@ -1,6 +1,6 @@
 # Test report: haiccing/base-package-builder
 
-The package passed its `full` set: all 17 units, 421 of 421 tests and 2467 of 2467 asserts.
+The package passed its `full` set: all 17 units, 430 of 430 tests and 2515 of 2515 asserts.
 
 | | |
 |---|---|
@@ -8,11 +8,11 @@ The package passed its `full` set: all 17 units, 421 of 421 tests and 2467 of 24
 | Set | `full` |
 | Result | passed |
 | Units | 17 of 17 passed |
-| Tests | 421 of 421 passed |
-| Asserts | 2467 of 2467 passed |
-| Run | 2026-12-21 19:06 UTC |
+| Tests | 430 of 430 passed |
+| Asserts | 2515 of 2515 passed |
+| Run | 2026-12-22 04:14 UTC |
 | Bare | v1.40.2 |
-| Content | `4bedf55822ac2242627269033de9cc051a2a6171623a318070c74be4fba650e2` |
+| Content | `f8fc90f6111c90be5d5af6ee6cab7ac424a8e2e5ae8a5023f7bd20baa1470b81` |
 
 ## Units
 
@@ -24,7 +24,7 @@ The package passed its `full` set: all 17 units, 421 of 421 tests and 2467 of 24
 | `bundle/test code` | passed | 1 of 1 | 2 of 2 |
 | `bundle/test mrepo` | passed | 1 of 1 | 1 of 1 |
 | `bundle/test package` | passed | 1 of 1 | 1 of 1 |
-| `bundle/test modules/pear-full-square/base-package-builder` | passed | 100 of 100 | 498 of 498 |
+| `bundle/test modules/pear-full-square/base-package-builder` | passed | 109 of 109 | 546 of 546 |
 | `bundle/test modules/pear-full-square/mrepo-base-info` | passed | 12 of 12 | 81 of 81 |
 | `bundle/test modules/pear-full-square/mrepo-base-request` | passed | 48 of 48 | 422 of 422 |
 | `bundle/test modules/pear-full-square/mycelium-avro` | passed | 12 of 12 | 91 of 91 |

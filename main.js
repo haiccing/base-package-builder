@@ -17,6 +17,7 @@
 // README.md, "The dispatcher".
 import os from './modules/node_modules/bare-os/index.js'
 import { URL, fileURLToPath } from './modules/node_modules/bare-url/index.js'
+import path from './modules/node_modules/bare-path/index.js'
 import { spawn } from './modules/node_modules/bare-subprocess/index.js'
 
 // The entry points.
@@ -90,6 +91,92 @@ export function expand (target) {
 const bundle = import.meta.url.includes('.bundle/') ? import.meta.url.slice(0, import.meta.url.indexOf('.bundle/') + '.bundle'.length) : null
 export const self = new URL(bundle ?? import.meta.url).pathname
 
+// The test run's report, its one writer: the top-level run of a set
+// (bundle/test <unit>, /test/<set>), the units never. From the package,
+// development: into its folder, only on failure, without content. From
+// the bundle, the pre-release: into the folder told (HAICC_REPORT_FOLDER),
+// always, with the content told (HAICC_REPORT_CONTENT); not told, nothing.
+// test-reports/<set>/<set>.json and <set>.md (render, lib/report.js's,
+// written in below), the set's report removed before the run.
+const PACKAGE = "haiccing/base-package-builder"
+const reportFolder = () => bundle ? (os.hasEnv('HAICC_REPORT_FOLDER') ? os.getEnv('HAICC_REPORT_FOLDER') : null) : fileURLToPath(new URL('.', import.meta.url))
+// A set's report, as data and to read, by set (lib/report.js's, written in).
+const { join, dirname } = path
+const reportPath = (set = 'full') => join('test-reports', set, `${set}.json`)
+const readablePath = (set = 'full') => join('test-reports', set, `${set}.md`)
+// The run's report written: from the package only on failure.
+async function writeReport (set, result) {
+  const folder = reportFolder()
+  if (!folder || (!bundle && result.ok)) return
+  const fs = await import('./modules/node_modules/bare-fs/index.js')
+  const content = bundle && os.hasEnv('HAICC_REPORT_CONTENT') ? { content: os.getEnv('HAICC_REPORT_CONTENT') } : {}
+  // time: the report's date, its run's end
+  const r = { package: PACKAGE, ...content, bare: Bare.version, date: new Date().toISOString(), set, ok: result.ok, units: result.units }
+  fs.mkdirSync(join(folder, dirname(reportPath(set))), { recursive: true })
+  fs.writeFileSync(join(folder, reportPath(set)), JSON.stringify(r, null, 2) + '\n')
+  fs.writeFileSync(join(folder, readablePath(set)), render(r))
+}
+// A set run, its report around it: removed first, written after; a throw
+// written as a failure, then thrown on. fn: the run, -> { ok, units }.
+async function reported (set, fn) {
+  const folder = reportFolder()
+  if (folder) (await import('./modules/node_modules/bare-fs/index.js')).rmSync(join(folder, dirname(reportPath(set))), { recursive: true, force: true })
+  let result
+  // catch: a throw written as a failure, thrown on
+  try { result = await fn() } catch (err) {
+    await writeReport(set, { ok: false, units: [] })
+    throw err
+  }
+  await writeReport(set, result)
+  return result
+}
+// A set refused: its report, a failure with no units (a name a set could have).
+const refusedReport = name => /^[\w-]+$/.test(name ?? '') ? reported(name, async () => ({ ok: false, units: [] })) : null
+// The report to read, from the report (lib/report.js's, written in).
+function render (r) {
+  const units = r.units ?? []
+  const sum = k => units.reduce((a, u) => [a[0] + (u[k]?.passed ?? 0), a[1] + (u[k]?.total ?? 0)], [0, 0])
+  const [tp, tt] = sum('tests')
+  const [ap, at] = sum('asserts')
+  const passed = units.filter(u => u.ok).length
+  const of = c => c ? `${c.passed} of ${c.total}` : 'none reported'
+  const when = `${r.date.slice(0, 10)} ${r.date.slice(11, 16)} UTC`
+  const failures = units.filter(u => !u.ok)
+  const L = [
+    `# Test report: ${r.package}`,
+    '',
+    r.ok
+      ? `The package passed its \`${r.set}\` set: all ${units.length} units, ${tp} of ${tt} tests and ${ap} of ${at} asserts.`
+      : `The package did not pass its \`${r.set}\` set: ${passed} of ${units.length} units passed, ${tp} of ${tt} tests and ${ap} of ${at} asserts.`,
+    '',
+    '| | |',
+    '|---|---|',
+    `| Package | \`${r.package}\` |`,
+    `| Set | \`${r.set}\` |`,
+    `| Result | ${r.ok ? 'passed' : 'failed'} |`,
+    `| Units | ${passed} of ${units.length} passed |`,
+    `| Tests | ${tp} of ${tt} passed |`,
+    `| Asserts | ${ap} of ${at} passed |`,
+    `| Run | ${when} |`,
+    `| Bare | ${r.bare} |`,
+    ...(r.content ? [`| Content | \`${r.content}\` |`] : []),
+    '',
+    '## Units',
+    '',
+    '| Unit | Result | Tests | Asserts |',
+    '|---|---|---|---|',
+    ...units.map(u => `| \`${u.unit}\` | ${u.ok ? 'passed' : 'failed'} | ${of(u.tests)} | ${of(u.asserts)} |`)
+  ]
+  if (failures.length) {
+    L.push('', '## Failures', '')
+    for (const u of failures) for (const f of (u.failures?.length ? u.failures : ['failed, no test named'])) L.push(`- \`${u.unit}\`: ${failureLine(f)}`)
+  }
+  L.push('', r.content
+    ? `Written by the package's pre-release from \`${r.set}.json\`, beside it. The content is the hash of the bundle that was tested, its test reports left out.`
+    : `Written by a development run from \`${r.set}.json\`, beside it: a run from the package, no bundle, so no content.`, '')
+  return L.join('\n')
+}
+
 // Every target in the / form: the entries, the sets, the modules, the units.
 const slashForms = () => [...Object.keys(ENTRIES), ...Object.keys(SETS), ...(Object.keys(UNITS).some(u => u.startsWith('/test/modules/')) ? ['/test/modules'] : []), ...Object.keys(UNITS)]
 
@@ -120,6 +207,7 @@ export async function run (target = '/run', { args = [], flags = {}, exec = null
   const units = expand(target)
   if (!units) throw new Error(`no such entry: ${target}`)
   if (dryRun) return units
+  if (SETS[target]) return reported(target.slice('/test/'.length), () => runUnits(target, units, { print, env }))
   return runUnits(target, units, { print, env })
 }
 
@@ -197,17 +285,25 @@ async function answerFor (target, { args = [], flags = {}, exec = null, dryRun =
   const out = print ?? (line => console.error(line))
   if (target === 'bundle/test') {
     const [name] = args
-    if (!TESTS.includes(name)) return refusal(target, name ? `Refused: bundle/test ${name}, no such unit (bundle/test takes ${TESTS.join(', ')}).` : `Refused: bundle/test needs a unit, bundle/test <unit>: ${TESTS.join(', ')}.`)
+    if (!TESTS.includes(name)) {
+      if (!dryRun) await refusedReport(name)
+      return refusal(target, name ? `Refused: bundle/test ${name}, no such unit (bundle/test takes ${TESTS.join(', ')}).` : `Refused: bundle/test needs a unit, bundle/test <unit>: ${TESTS.join(', ')}.`)
+    }
     const asked = `bundle/test ${name}`
     const units = expand(`/test/${name}`)
     const counted = `${units.length} ${units.length === 1 ? 'unit' : 'units'}`
     if (dryRun) return answer(target, true, `Dry run: ${asked}, ${counted}, nothing run.`, [{ name: 'targets', type: 'targets', value: units.map(called) }])
     let result
-    try { result = await runUnits(`/test/${name}`, units, { print: out, env, name: called }) } catch (err) {
+    try {
+      result = await reported(name, async () => {
+        const r = await runUnits(`/test/${name}`, units, { print: out, env, name: called })
+        return { ...r, units: r.units.map(u => ({ ...u, unit: called(u.unit) })) }
+      })
+    } catch (err) {
       // catch: its units not run (the instance not made, a unit not started): not ok, the error's text
       return answer(target, false, `Failed: ${asked}, ${err?.message ?? String(err)}`)
     }
-    const report = { target: asked, ok: result.ok, units: result.units.map(u => ({ ...u, unit: called(u.unit) })) }
+    const report = { target: asked, ok: result.ok, units: result.units }
     const failed = report.units.filter(u => !u.ok)
     const message = failed.length ? [`Failed: ${asked}, ${failed.length} of ${counted}.`, ...failed.map(u => `${u.unit}: ${u.failures.map(failureLine).join('; ') || 'failed'}`)].join('\n') : `Passed: ${asked}, ${counted}.`
     return answer(target, report.ok, message, [{ name: 'report', type: 'report', value: report }])
@@ -298,9 +394,9 @@ export function summary (tap) {
   close(true)
   return { tests: count(/^# tests = (\d+)\/(\d+)/m), asserts: count(/^# asserts = (\d+)\/(\d+)/m), failures }
 }
-// A failure said in a line: its test, then each failed assert with its
-// values; died said.
-export const failureLine = f => typeof f === 'string' ? f : [f.test, ...(f.died ? ['(ended with no result: a throw or a timeout)'] : []), ...f.asserts.map(a => `${a.message}${a.actual !== null || a.expected !== null ? ` (actual ${a.actual ?? '-'}, expected ${a.expected ?? '-'})` : ''}`)].join(' | ')
+// A failure said in a line (lib/report.js's, written in): its test, then
+// each failed assert with its values; died said.
+export const failureLine = f => typeof f === 'string' ? f : [f.test, ...(f.died ? ['(ended with no result: a throw or a timeout)'] : []), ...(f.asserts ?? []).map(a => `${a.message}${a.actual != null || a.expected != null ? ` (actual ${a.actual ?? '-'}, expected ${a.expected ?? '-'})` : ''}`)].join(' | ')
 
 // The units, each its own process (bare <program> <unit>), in order: the
 // result { target, ok, units: [{ unit, ok, tests, asserts, failures }] }.

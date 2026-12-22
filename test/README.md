@@ -11,7 +11,7 @@ A structural component, the builder's: the package's tests, a folder each.
 
 - **generic**: the tests every package has, the builder's.
 - **specific**: the package's own, a folder it declares owned.
-- **run.js**: the builder's generic runner, running a set through the package's `main.js`.
+- **run.js**: the builder's generic runner, running a set through the package's `main.js`, its report written only when the set fails.
 
 ## Sets
 
