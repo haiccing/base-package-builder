@@ -1,8 +1,9 @@
 # /haicc/outbox
 
-The records the mrepo sends, each around a request returned: the `haicc` plane's outbox. Non-atomic; its one writer, the runtime.
+The records the mrepo sends, each around a request returned: the
+`haicc` plane's outbox, non-atomic.
 
-Each is for where the request's `reply` says.
+Its one writer, the runtime. Each is for where the request's `reply` says.
 
 ## What goes out
 

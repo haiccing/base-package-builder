@@ -10,7 +10,7 @@
     "pear-full-square/mrepo-base-info",
     "pear-full-square/pkgm-base-check"
   ],
-  "owns": ["handlers/", "protocols/", "test/", "test-reports/", "howto/", "mrepo/", "example/", "name/"],
+  "owns": ["dispatcher/", "handlers/", "protocols/", "test/", "test-reports/", "howto/", "mrepo/", "example/", "name/"],
   "principal": [
     "pear-full-square/base-package-builder",
     "pear-full-square/pkgm-base-check"

@@ -1,0 +1,17 @@
+# package/test
+
+A package pre-released: its `full` set run from its bundle, its report written into the package.
+
+## Request
+
+- **Form**: `package/test <package folder>... [--out=<folder>] [--force] [--root=<folder>] [--hosts=<platform>,...]`.
+
+## Input
+
+- **package folder**: each package's repository copy, assembled and bundled by it first.
+- **force**: run even when its report is current.
+- **out**, **root**, **hosts**: as for `package/bundle`.
+
+## Output
+
+- **Current or written**: a line a package; its report `current` when it names the bundle's content and passed, `written` otherwise, the package bundled again with it; a failure the run's answer message, its failure lines in it.

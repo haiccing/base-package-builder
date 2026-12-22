@@ -4,7 +4,7 @@ A structural component, the builder's: a package's actions joined to their handl
 
 ## Links
 
-- [mapping](mapping/)
+- [mapping](mapping/): This package's handler mapping, owned by the package: its actions, each joined to its handler, in `mapping.json`.
 
 ## Mapping
 

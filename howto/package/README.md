@@ -16,17 +16,17 @@ cmp haiccing/base-package-builder/LICENSE <org>/<new>/LICENSE
 # its own files: package.json (name, description, base, owns, modules, principal; status active, pending [], signoff nulls), its README
 $EDITOR <org>/<new>/package.json <org>/<new>/README.md
 # its base folders taken from its base in sources
-bare base-package-builder.bundle bundle/base-update <org>/<new> --base=<base's repository>
+bare base-package-builder.bundle package/base-update <org>/<new> --base=<base's repository>
 # its principal module, in its repository beside its LICENSE, a workspace of the root
 $EDITOR pear-full-square/<module>/package.json pear-full-square/<module>/README.md pear-full-square/<module>/index.js package.json
 # its own tests: test/specific/, a folder it owns, a folder a test (README, run.js, a *.test.js)
 $EDITOR <org>/<new>/test/specific/README.md <org>/<new>/test/specific/<test>/README.md <org>/<new>/test/specific/<test>/run.js <org>/<new>/test/specific/<test>/<test>.test.js
 # its mapping: handlers/mapping/, a folder it owns
 $EDITOR <org>/<new>/handlers/mapping/mapping.json
-# assembled: modules/ and main.js
-bare base-package-builder.bundle bundle/run assemble <org>/<new>
+# assembled: modules/, main.js, include.js and the menus
+bare base-package-builder.bundle package/assemble <org>/<new>
 # the check: its pre-release, built, its full set run, its report written
-bare base-package-builder.bundle bundle/run pre-release <org>/<new>
+bare base-package-builder.bundle package/test <org>/<new>
 ```
 
 ## Notes

@@ -1,6 +1,7 @@
 # /haicc/inbox
 
-The records posted to the mrepo, as they came: the `haicc` plane's inbox. Non-atomic. Nothing removed.
+The records posted to the mrepo, as they came: the `haicc` plane's
+inbox, non-atomic, nothing removed.
 
 ## Its folder
 

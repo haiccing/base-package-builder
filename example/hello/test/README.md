@@ -9,4 +9,4 @@ The example's tests: `bare test/run.js [<set>]`.
 
 ## Links
 
-- [start](start/)
+- [start](start/): The package's entry runs and ends well.

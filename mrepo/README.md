@@ -10,17 +10,17 @@ folder documents a layer.
 
 ## Links
 
-- [main](main/)
-- [runtime](runtime/)
-- [packages](packages/)
-- [protocols](protocols/)
-- [info](info/)
-- [links](links/)
-- [haicc](haicc/)
-- [request](request/)
-- [execute](execute/)
-- [xpath](xpath/)
-- [avro](avro/)
+- [main](main/): The mrepo's data, what it is for: atomic, written by the runtime a commit at a time, only through a request's execution.
+- [runtime](runtime/): The runtime's data: the mrepo's identity, its hooks, and the service state where it has a service.
+- [packages](packages/): The code the mrepo runs, as bundles, linked from the work folder's store.
+- [protocols](protocols/): The mrepo's external API: the protocols that are active, one topic, the document of their configs by name.
+- [info](info/): The mrepo's pages, extracted from the packages it links: each page once, addressed by keywords from the top down.
+- [links](links/): Every link of this mrepo, one topic, the index: what this machine knows of each, atomic, for the mrepo's own use.
+- [haicc](haicc/): The `haicc` plane, the management plane: its inbox and its outbox, through which an mrepo is managed.
+- [request](request/): The requests as they move, non-atomic: a request one document, in one of the layers at a time, named by its offset.
+- [execute](execute/): Execution branches: a request's own, by its number, holding its work until it is squashed into its target.
+- [xpath](xpath/): The XPath machinery's own layers: what assists a query operationally, apart from the mrepo's data and its requests.
+- [avro](avro/): The mrepo's register of the types and variants it uses: a cache, this machine's.
 
 ## A package's part
 
@@ -368,5 +368,3 @@ of, in order.
    (`exec.runtime.link`); its link in the parent's links'
    index (`mrepo/links`). In fact first, committed, then completed as
    the deploy goes on.
-
-

@@ -6,10 +6,10 @@ Pattern: handler-mapping
 
 The entry joins the action to its handler, a function a carried module
 exports by its own name; its flags say where it runs: `build` from the
-bundle on its own, `runtime` in the runtime's mapping. The dispatcher is
-written from the entries; the bundle's own, `bundle/...`, come with it
+bundle on its own, `runtime` in the runtime's mapping. The dispatcher reads
+the entries at run time; its own, `bundle/run`, `bundle/deploy` and `bundle/test`, come with it
 (`pear-full-square/base-package-builder`, "Protocols and handlers"). First built in
-`haiccing/base-package-builder`: `bundle/validate`, `bundle/diff`,
+`haiccing/base-package-builder`: `bundle/validate`, `package/diff`,
 `bundle/compare`.
 
 ## Steps

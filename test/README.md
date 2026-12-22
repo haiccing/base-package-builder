@@ -4,8 +4,8 @@ A structural component, the builder's: the package's tests, a folder each.
 
 ## Links
 
-- [generic](generic/)
-- [specific](specific/)
+- [generic](generic/): The generic tests, a folder each, the same in every package.
+- [specific](specific/): The one-package tools' own tests: its program, its handlers and its dispatcher, run on stand-in packages.
 
 ## Tests
 

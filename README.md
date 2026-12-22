@@ -1,25 +1,26 @@
 # base-package-builder
 
-The one-package tools: a package assembled, bundled and pre-released; its actions on bundles; the base of every package.
+The one-package tools: a package assembled, bundled and pre-released, its actions; the base of every package.
 
 ## Links
 
-- [handlers](handlers/)
-- [protocols](protocols/)
-- [test](test/)
-- [test-reports](test-reports/)
-- [modules](modules/)
-- [howto](howto/)
-- [mrepo](mrepo/)
-- [example](example/)
-- [name](name/)
+- [dispatcher](dispatcher/): The dispatcher's code: a package's `main.js` and what it imports, the same in every package.
+- [handlers](handlers/): A structural component, the builder's: a package's actions joined to their handlers.
+- [protocols](protocols/): This package's protocols, one page per context, the key `<protocol>/<action>` the path of its action's page.
+- [test](test/): A structural component, the builder's: the package's tests, a folder each.
+- [test-reports](test-reports/): A structural component, the builder's: the proof that the package's tests were run and passed.
+- [modules](modules/): The package's code: its modules and the third-party code they use.
+- [howto](howto/): How each pattern of the base family is implemented: a how-to a pattern, its steps as typed commands.
+- [mrepo](mrepo/): The mrepo: what a package lays in, by layers, and what each layer holds and does when it runs.
+- [example](example/): Examples, a folder each, each a structure unit, the collection itself not a unit.
+- [name](name/): A further unit, named by its URI part name, with the same structure as the package.
 
 ## Usage
 
-- **Pre-release**: `bare base-package-builder.bundle bundle/run pre-release <package folder>... [--out=<folder>] [--force] [--root=<folder>] [--hosts=<platform>,...]`.
-- **Assemble**: `bare base-package-builder.bundle bundle/run assemble <package folder> [--root=<folder>]`.
-- **Bundle**: `bare base-package-builder.bundle bundle/run bundle <package folder> [--out=<folder>] [--org=<org>] [--root=<folder>] [--hosts=<platform>,...]`.
-- **An action**: `bare base-package-builder.bundle bundle/<action> <args>`, each action's page at `protocols/bundle/<action>/`.
+- **Assemble**: `bare base-package-builder.bundle package/assemble <package folder> [--root=<folder>]`.
+- **Bundle**: `bare base-package-builder.bundle package/bundle <package folder> [--out=<folder>] [--org=<org>] [--root=<folder>] [--hosts=<platform>,...]`.
+- **Pre-release**: `bare base-package-builder.bundle package/test <package folder>... [--out=<folder>] [--force] [--root=<folder>] [--hosts=<platform>,...]`.
+- **An action**: `bare base-package-builder.bundle <protocol>/<action> <args>`, each action's page at `protocols/<protocol>/<action>/`.
 - **The root**: `--root=<folder>`, the root the packages are built from, its workspaces, platforms, `node_modules` and lockfile, its `sources/` the default out; the current folder by default.
 - **The hosts**: `--hosts`, the platforms a bundle's addons are resolved for, the root's by default.
 - **The organisation**: `--org`, a bundle's organisation, the package's folder's by default.
@@ -31,12 +32,14 @@ The one-package tools: a package assembled, bundled and pre-released; its action
 ## Package
 
 - **run.js**: the program, taking the tool's name and handing the rest to the module's function of that name (`preRelease`, `assemble`, `bundle`).
-- **main.js**: the dispatcher, the bundle's main, generated from `handlers/mapping/mapping.json`.
+- **main.js**: the dispatcher, the bundle's main, the same in every package, copied from `dispatcher/main.js`.
+- **include.js**: every own `.js` file imported, written at assembly, the bundle packed from it.
 - **The program**: `bundle/run`, meanwhile `/run`.
 - **What it carries**: its module and the test modules, `mrepo-base-info` and `pkgm-base-check`, as every package carries them.
 - **Principal**: of its module and of `pkgm-base-check`.
 - **The base of all**: every package's base, down its chain; it names no base of its own.
-- **Its folders**: it declares its top folders owned, `handlers/`, `protocols/`, `test/`, `test-reports/`, `howto/`, `mrepo/`, `example/` and `name/`.
+- **Its folders**: it declares its top folders owned, `dispatcher/`, `handlers/`, `protocols/`, `test/`, `test-reports/`, `howto/`, `mrepo/`, `example/` and `name/`.
+- **dispatcher/**: the dispatcher's code, every package's copy by its base update.
 - **The rules**: how a package takes those folders and sends a change back, `base-package-builder`, its README.
 - **The tools**: what each tool does, `base-package-builder`, its README.
 - **No mrepo side**: an app is not linked into an mrepo.
@@ -58,8 +61,10 @@ is for.
 | part | the unit then |
 |---|---|
 | `run.js` | can be executed on its own: `bare run.js [arguments]` |
-| `main.js` | its dispatcher, the bundle's main (generated): its handler mapping requested, `<protocol>/<action>` (`pear-full-square/base-package-builder`, "Protocols and handlers"), and meanwhile the `/` forms as before (`/run`, `/protocol`, `/deploy <folder>`, the tests: [test/](test/)); imported, nothing runs |
+| `main.js` | its dispatcher, the bundle's main (the builder's, the same in every package): its handler mapping requested, `<protocol>/<action>` (`pear-full-square/base-package-builder`, "Protocols and handlers"), and meanwhile the `/` forms as before (`/run`, `/protocol`, `/deploy <folder>`, the tests: [test/](test/)); imported, nothing runs |
 | `deploy.js` | unpacks itself into a deployment: `bare <bundle> /deploy <folder>` (the minimal boot runs it in that folder) calls its `deploy({ dir, from, bare, print, printError })`: `dir` the folder, absolute; `from` the bundle it runs from, or the package's folder, a path; `bare` the Bare running; `print`, `printError` a line of stdout, of stderr. It says what it did a line a step and, on failure, why last on stderr (the boot's why); it answers 0 deployed, anything else is 1, a throw its message last on stderr and 1; what it leaves running, detached. Its own copy of `base-package-unpack` does it, every step a record in the runtime plane's done, the runtime started last (the how-to `unpack`); a package with one has a `deployed` test of its own ([test/](test/)) |
+| `include.js` | every own `.js` file imported, written at assembly: the bundle packed from it, never run |
+| `dispatcher/` | the dispatcher's code, `main.js`'s, from its base |
 | `handlers/` | its handler mapping, `mapping/mapping.json` (`pear-full-square/base-package-builder`, "Protocols and handlers") |
 | `protocol.js` | provides protocols: their configs and actions; linked into an mrepo, its protocols are loaded by the runtime; they are offered to the outside once activated; the handler mapping's to replace |
 | `modules/`, `package.json` | carries its own dependencies |
@@ -143,7 +148,7 @@ with `info/get` by its keywords. Its shape:
 
 ## Links
 
-<generated at build: a link a folder below, its title and summary>
+<generated at assembly: a link a folder below, its name and one-liner; jump links below them>
 
 ## Included packages
 
@@ -167,9 +172,10 @@ with `info/get` by its keywords. Its shape:
    "Design"), at most three words, or a file's name, so a section can be
    asked for by name.
 6. **The menu, `## Links`**, the first section: a list of links to the
-   folders below, one each, generated at build from each folder's page,
-   its title and summary (`pear-full-square/base-package-builder`,
-   "Links generated"). A README with no folder below has no menu.
+   folders below, one each, generated at assembly from each folder's
+   page, its name and one-liner, a jump link (rule 8) kept below them
+   (`pear-full-square/base-package-builder`, "Links generated"). A README
+   with no folder below has no menu.
 7. **Included packages, `## Included packages`**, after the menu, in the
    README of a package that defines an mrepo only: the packages of its
    list (`mrepo/packages/.layer.json`) but itself, in deploy order, each a
@@ -366,7 +372,7 @@ information state, not its release state.
 
 ### A new package
 
-- **Built on a base**: a new package names the builder, or another package, as its `base`, declares the folders it owns, and takes its base folders by its update (`bundle/base-update`); the `package` how-to.
+- **Built on a base**: a new package names the builder, or another package, as its `base`, declares the folders it owns, and takes its base folders by its update (`package/base-update`); the `package` how-to.
 
 ### Running
 

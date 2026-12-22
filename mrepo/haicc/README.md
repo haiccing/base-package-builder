@@ -10,8 +10,8 @@ the core, and the other platforms' planes, are not.
 
 ## Links
 
-- [inbox](inbox/)
-- [outbox](outbox/)
+- [inbox](inbox/): The records posted to the mrepo, as they came: the `haicc` plane's inbox, non-atomic, nothing removed.
+- [outbox](outbox/): The records the mrepo sends, each around a request returned: the `haicc` plane's outbox, non-atomic.
 
 ## Its layers
 

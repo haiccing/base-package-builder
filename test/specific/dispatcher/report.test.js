@@ -1,26 +1,35 @@
-// The pre-release report's reading of a test run (lib/dispatcher.js,
-// summary, generated into every package's main.js): the dispatcher written
-// into a stand-in package (its package.json a module's, its
-// modules/node_modules a link to the one the tests resolve from:
-// stand-in.js), its main.js imported. Removed after.
-import test, { hook } from 'brittle'
-import { mkdirSync, mkdtempSync, symlinkSync, rmSync, writeFileSync } from 'bare-fs'
-import { join } from 'bare-path'
-import { pathToFileURL } from 'bare-url'
-import os from 'bare-os'
-import { writeDispatcher } from '../../index.js'
-import { nodeModules } from '../stand-in.js'
+// The package's own test of the report's format and its reading: render
+// and failureLine (dispatcher/report.js, their one home) and summary (the
+// dispatcher's reading of brittle's output, main.js's), imported from the
+// package's own files (README.md beside it); main.js inside each test's
+// body (this unit is itself run by that main.js, still evaluating).
+import test from '../../../modules/node_modules/brittle/index.js'
+import { render, failureLine } from '../../../dispatcher/report.js'
 
-const top = mkdtempSync(join(os.tmpdir(), 'summary-'))
-writeFileSync(join(top, 'package.json'), JSON.stringify({ type: 'module' }) + '\n')
-mkdirSync(join(top, 'modules'), { recursive: true })
-symlinkSync(nodeModules(), join(top, 'modules', 'node_modules'))
-writeDispatcher(top)
-const { summary, failureLine } = await import(pathToFileURL(join(top, 'main.js')).href)
+// A report of a set, passed: with content (the pre-release's), or without
+// (a development run's).
+const reportFor = (set, content) => ({ package: 'org/pkg', ...(content ? { content } : {}), bare: 'v1.0.0', date: '2026-01-01T00:00:00.000Z', set, ok: true, units: [{ unit: `bundle/test ${set}`, ok: true, tests: { passed: 1, total: 1 }, asserts: { passed: 1, total: 1 }, failures: [] }] })
+const footer = text => text.split('\n').filter(Boolean).at(-1)
+
+test('render\'s footer read from content: with it the pre-release\'s, naming <set>.json; without it a development run\'s', (t) => {
+  const released = footer(render(reportFor('validate', 'c')))
+  t.ok(released.includes('validate.json'), 'with content: it names validate.json')
+  t.ok(released.includes('pre-release'), 'with content: the pre-release wrote it')
+  const developed = footer(render(reportFor('validate')))
+  t.ok(developed.includes('validate.json'), 'without content: it names validate.json')
+  t.ok(developed.includes('development run'), 'without content: a development run wrote it')
+  t.absent(developed.includes('pre-release'), 'without content: not the pre-release\'s')
+})
+
+test('render without content: no Content row', (t) => {
+  t.ok(render(reportFor('full', 'c')).includes('| Content | `c` |'), 'with content: its row')
+  t.absent(render(reportFor('full')).includes('| Content |'), 'without content: none')
+})
 
 const run = (...lines) => `TAP version 13\n\n${lines.join('\n')}\n`
 
-test('summary: each failure a record, its test and its failed asserts with their actual and expected', (t) => {
+test('summary: each failure a record, its test and its failed asserts with their actual and expected', async (t) => {
+  const { summary } = await import('../../../main.js')
   const s = summary(run(
     '# first', '    ok 1 - fine', 'ok 1 - first # time = 3ms', '',
     '# the boot: run again', '    ok 1 - a',
@@ -37,7 +46,8 @@ test('summary: each failure a record, its test and its failed asserts with their
   t.is(failureLine(s.failures[0]), 'the boot: run again | its runtime started (actual 0, expected 1) | its lines: as they were; nothing committed (actual - The sources - The work folder, expected - The work folder) | its page # with a hash (actual line one line two, expected x)', 'in a line')
 })
 
-test('summary: a test that died keeps its failed asserts; a passing test carries none on; a failed test with none of its own', (t) => {
+test('summary: a test that died keeps its failed asserts; a passing test carries none on; a failed test with none of its own', async (t) => {
+  const { summary } = await import('../../../main.js')
   const s = summary(run(
     '# dies', '    not ok 1 - before it died', '      ---', '      actual: 1', '      expected: 2', '      ...',
     '# next', '    ok 1 - fine', 'ok 1 - next',
@@ -48,5 +58,3 @@ test('summary: a test that died keeps its failed asserts; a passing test carries
   ], 'died: said, its asserts kept, not given to the next test; a failure with no assert of its own: its name')
   t.alike(summary(run('# a', '    ok 1 - x', 'ok 1 - a', '1..1', '# tests = 1/1 pass', '# asserts = 1/1 pass')).failures, [], 'all passed: none')
 })
-
-hook('the stand-in removed', () => { rmSync(top, { recursive: true, force: true }) })

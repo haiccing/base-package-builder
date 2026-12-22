@@ -1,6 +1,7 @@
 # /links
 
-Every link of this mrepo, one topic, the index: what this machine knows of each. Atomic. For the mrepo's own use.
+Every link of this mrepo, one topic, the index: what this machine knows
+of each, atomic, for the mrepo's own use.
 
 In every mrepo (`base-package-runtime` brings the layer and its index's
 type). Everything needed to manage a link is in the index, and stays

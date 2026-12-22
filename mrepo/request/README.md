@@ -1,12 +1,14 @@
 # /request
 
-The requests, as they move. Non-atomic. A request is one document,
-named by its offset (13 digits: the milliseconds when it arrived in its
-plane's inbox), in one of the layers at a time, the same name in each;
-each move a commit. As it is admitted into `pending/default` it is given
-its number, which names its execution branch (`mrepo/execute`).
-`done` only grows: its documents are kept in folders by the offset's
-digits, `done/17953/179531/<offset>.json`, its storage hardcoded.
+The requests as they move, non-atomic: a request one document, in one
+of the layers at a time, named by its offset.
+
+Its offset is 13 digits: the milliseconds when it arrived in its
+plane's inbox; the same name in each layer, each move a commit. As it
+is admitted into `pending/default` it is given its number, which names
+its execution branch (`mrepo/execute`). `done` only grows: its
+documents are kept in folders by the offset's digits,
+`done/17953/179531/<offset>.json`, its storage hardcoded.
 
 | layer | |
 |---|---|

@@ -1,10 +1,10 @@
-# bundle/module-update
+# package/module-update
 
 A package's modules brought up to their repositories, from sources.
 
 ## Request
 
-- **Form**: `bundle/module-update <package folder> --modules=<folder>`.
+- **Form**: `package/module-update <package folder> --modules=<folder>`.
 
 ## Input
 

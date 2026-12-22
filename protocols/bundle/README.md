@@ -1,17 +1,14 @@
 # bundle
 
-The builder's context: a package built and released, and what passes between it, its base and its modules.
+The context of a bundle: compared, validated, and what passes from it to its base and its modules.
 
 ## Links
 
 - [compare](compare/): Two bundles compared file by file.
-- [diff](diff/): A package's build against its release.
 - [validate](validate/): A bundle checked against the root it was built from.
 - [base-diff](base-diff/): A package's bundle against its base's repository, by the base folders.
 - [base-push](base-push/): A push request of a package's changes to its direct base, from its bundle.
-- [base-update](base-update/): A package brought up to its base, from sources.
 - [module-push](module-push/): A push request of a package's changed modules, from its bundle.
-- [module-update](module-update/): A package's modules brought up to their repositories, from sources.
 
 ## Concepts
 

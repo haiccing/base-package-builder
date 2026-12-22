@@ -8,6 +8,7 @@ import os from '../../../modules/node_modules/bare-os/index.js'
 import { join, dirname } from '../../../modules/node_modules/bare-path/index.js'
 import { fileURLToPath } from '../../../modules/node_modules/bare-url/index.js'
 import { spawn } from '../../../modules/node_modules/bare-subprocess/index.js'
+import { copy } from '../../../modules/pear-full-square/base-package-builder/index.js'
 
 const pkg = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
 const platform = `${os.platform()}-${os.arch()}`
@@ -15,7 +16,8 @@ const platform = `${os.platform()}-${os.arch()}`
 // A stand-in root: its package.json, workspaces no modules, its
 // assemble.platforms the running platform; its node_modules a link to the
 // package's own; haiccing/ok, its full set one test that passes, and
-// haiccing/fails, one that fails; a sources folder.
+// haiccing/fails, one that fails; a sources folder. Each stand-in package
+// its dispatcher/, the package's, as its base update gives it.
 const root = mkdtempSync(join(os.tmpdir(), 'package-builder-pre-release-'))
 const out = join(root, 'sources')
 const put = (f, v) => { mkdirSync(dirname(join(root, f)), { recursive: true }); writeFileSync(join(root, f), typeof v === 'string' ? v : JSON.stringify(v, null, 2) + '\n') }
@@ -31,6 +33,7 @@ put('haiccing/no-full/package.json', { name: 'no-full', type: 'module', modules:
 // haiccing/bad-record: its handler mapping, one entry with none of its fields.
 put('haiccing/bad-record/package.json', { name: 'bad-record', type: 'module', modules: [] })
 put('haiccing/bad-record/handlers/mapping/mapping.json', { 'bundle/x': {} })
+for (const name of ['ok', 'fails', 'no-full', 'bad-record']) copy(join(pkg, 'dispatcher'), join(root, 'haiccing', name, 'dispatcher'))
 
 // The program through the dispatcher: bare main.js /run <argument>...; what
 // it printed, what it said on stderr, its exit code.

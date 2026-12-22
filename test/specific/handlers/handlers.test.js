@@ -1,24 +1,26 @@
 // The package's own test of its handler mapping: bundle/compare,
-// bundle/diff and bundle/validate run through the package's own main.js
+// package/diff and bundle/validate run through the package's own main.js
 // (README.md beside it), imported inside each test's body (this unit is
 // itself run by that main.js, still evaluating), on fixture bundles written
 // with the module's bundlePackage: a stand-in package in a stand-in root
-// made here, assembled from it (its module, fixture-mod), bundled
-// as its release, a file of its own changed, bundled again as its build.
+// made here, assembled from it by the module's assemble (its module,
+// fixture-mod), bundled as its release, a file of its own changed, bundled
+// again as its build.
 import test, { hook } from '../../../modules/node_modules/brittle/index.js'
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync, symlinkSync } from '../../../modules/node_modules/bare-fs/index.js'
 import os from '../../../modules/node_modules/bare-os/index.js'
 import { join, dirname } from '../../../modules/node_modules/bare-path/index.js'
 import { fileURLToPath } from '../../../modules/node_modules/bare-url/index.js'
-import { assemble, bundlePackage } from '../../../modules/pear-full-square/base-package-builder/index.js'
+import { assemble, bundlePackage, copy } from '../../../modules/pear-full-square/base-package-builder/index.js'
 
 const pkg = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
 const platform = `${os.platform()}-${os.arch()}`
 
 // A stand-in root: its package.json, its one workspace, fixture-mod, its
 // assemble.platforms the running platform; its node_modules a link to the
-// package's own; haiccing/fixture, carrying fixture-mod; a sources folder
-// each, its release and its build.
+// package's own; haiccing/fixture, carrying fixture-mod, its dispatcher/
+// the package's, as its base update gives it; a sources folder each, its
+// release and its build.
 const root = mkdtempSync(join(os.tmpdir(), 'package-builder-handlers-'))
 const put = (f, v) => { mkdirSync(dirname(join(root, f)), { recursive: true }); writeFileSync(join(root, f), typeof v === 'string' ? v : JSON.stringify(v, null, 2) + '\n') }
 put('package.json', { workspaces: ['pear-full-square/fixture-mod'], assemble: { platforms: [platform] } })
@@ -29,8 +31,8 @@ put('pear-full-square/fixture-mod/README.md', '# fixture-mod\n\nA module for the
 const folder = join(root, 'haiccing', 'fixture')
 put('haiccing/fixture/package.json', { name: 'fixture', type: 'module', modules: ['pear-full-square/fixture-mod'] })
 put('haiccing/fixture/notes.md', 'as released\n')
-const quiet = () => {}
-const assembled = assemble({ args: [folder, `--root=${root}`], print: quiet, printError: quiet })
+copy(join(pkg, 'dispatcher'), join(folder, 'dispatcher'))
+const assembled = await assemble({ log: () => {}, step: (event, line, fn) => fn() }, { protocol: 'package', action: 'assemble', uri: ['.'], args: [folder], flags: { root } })
 const release = join(root, 'release')
 const build = join(root, 'build')
 const released = await bundlePackage({ folder, out: release, root, hosts: [platform] })
@@ -53,7 +55,7 @@ async function request (target, form) {
 }
 
 test('the fixture: assembled, bundled as its release and as its build', (t) => {
-  t.is(assembled, 0, 'assembled')
+  t.ok(assembled.startsWith('Assembled: '), 'assembled')
   t.not(released.content, built.content, 'a file of its own changed between the two')
 })
 
@@ -71,13 +73,13 @@ test('bundle/compare through the package\'s main.js: the same, and what differs'
   t.alike([r.answer.ok, r.answer.message], [false, 'usage: compare <bundle> <bundle>'], 'a bundle missing: thrown, not ok, its message')
 })
 
-test('bundle/diff through the package\'s main.js: its build against its release, and new', async (t) => {
-  let r = await request('bundle/diff', { args: ['haiccing/fixture'], flags: { build, release } })
+test('package/diff through the package\'s main.js: the package against its release bundle, and not released', async (t) => {
+  let r = await request('package/diff', { args: [folder], flags: { release } })
   t.is(r.answer.ok, true, 'ok')
-  t.ok(r.answer.message.startsWith('Differs: haiccing/fixture as built against its release'), 'differs, said')
-  t.ok(r.answer.message.split('\n').includes('Changed: /notes.md'), 'the file changed, named')
-  r = await request('bundle/diff', { args: ['haiccing/fixture'], flags: { build, release: join(root, 'none') } })
-  t.ok(r.answer.message.startsWith('New: haiccing/fixture'), 'not released: new')
+  t.ok(r.answer.message.startsWith('Differs: haiccing/fixture against its release'), 'differs, said')
+  t.alike(r.answer.message.split('\n').slice(1), ['Changed: /notes.md'], 'the file changed, named, alone')
+  r = await request('package/diff', { args: [folder], flags: { release: join(root, 'none') } })
+  t.ok(r.answer.message.startsWith('Not released: haiccing/fixture'), 'not released, said')
 })
 
 test('bundle/validate through the package\'s main.js: valid against its root; a difference thrown, not ok, named', async (t) => {

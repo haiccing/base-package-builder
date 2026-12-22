@@ -1,10 +1,10 @@
-# bundle/base-update
+# package/base-update
 
 A package brought up to its base, from sources.
 
 ## Request
 
-- **Form**: `bundle/base-update <package folder> --base=<folder>`.
+- **Form**: `package/base-update <package folder> --base=<folder>`.
 
 ## Input
 
