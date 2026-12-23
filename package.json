@@ -33,10 +33,7 @@
   "status": "active",
   "pending": [],
   "signoff": {
-    "package": {
-      "date": "2026-12-23",
-      "commit": "b9672a40f516f053bb1c01678bb15888ca214a8b"
-    },
+    "package": { "date": "2026-12-23", "commit": "5390edcee042b8b6932495843dcb75ba6bd7460c" },
     "integration": {
       "date": "2026-12-23",
       "commit": "b9672a40f516f053bb1c01678bb15888ca214a8b"
