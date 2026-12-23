@@ -1,18 +1,25 @@
 // The package's test runner, the builder's fixed runner, the same in every
-// package, not generated (docs: test/README.md). A name or a URI, from this
+// package, not generated (docs: test/README.md). A bag's name, from this
 // point the whole lifecycle, through the package's dispatcher (main.js,
-// bundle/test <name or URI>, a standalone run: HAICC_BUILD set; each unit
-// its own process, its results read from brittle's summary).
-//   bare test/run.js [<name or URI>]   a composite by its name (build by
-//       default), a bag or a test by its URI: each unit's lines on standard
-//       error, the answer last (one line, { target, ok, message,
-//       attachments }, the result its report), exit 0 passed, 1 failed, 2 refused
+// test/run-bag <name>, a standalone run: HAICC_BUILD set; each unit its own
+// process, its results read from brittle's summary).
+//   bare test/run.js [<name>] [--dry-run] [--x=y]   every bag of the name
+//       (build by default), its flags passed on to the request as the
+//       command line gives them (--dry-run: its units, nothing run): each
+//       unit's outcome on standard error, the answer last (one line, {
+//       target, ok, message, attachments }, the result its report), exit 0
+//       passed, 1 failed (a bag of no such name among them, its refusal
+//       thrown by test/run-bag), 2 refused by the dispatcher (no test/run-bag
+//       entry, an entry not run standalone)
 import os from '../modules/node_modules/bare-os/index.js'
 import process from '../modules/node_modules/bare-process/index.js'
 import { run } from '../main.js'
 
 if (!os.hasEnv('HAICC_BUILD')) os.setEnv('HAICC_BUILD', '1')
-const name = process.argv.slice(2).find(a => !a.startsWith('-')) ?? 'build'
-const r = await run('bundle/test', { args: [name] })
+const argv = process.argv.slice(2)
+const name = argv.find(a => !a.startsWith('-')) ?? 'build'
+const given = argv.filter(a => a.startsWith('--') && a !== '--dry-run')
+const flags = Object.fromEntries(given.map(a => a.includes('=') ? [a.slice(2, a.indexOf('=')), a.slice(a.indexOf('=') + 1)] : [a.slice(2), true]))
+const r = await run('test/run-bag', { args: [name], flags, dryRun: argv.includes('--dry-run') })
 console.log(JSON.stringify(r))
 process.exit(r.refused ? 2 : r.ok ? 0 : 1)

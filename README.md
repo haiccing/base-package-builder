@@ -4,9 +4,9 @@ The one-package tools: a package assembled, bundled and pre-released, its action
 
 ## Links
 
-- [dispatcher](dispatcher/): The dispatcher's code: a package's `main.js` and what it imports, the same in every package.
+- [dispatcher](dispatcher/): The dispatcher's code: a package's `main.js`, the same in every package.
 - [handlers](handlers/): A structural component, the builder's: a package's actions joined to their handlers.
-- [protocols](protocols/): This package's protocols, one page per context, the key `<protocol>/<action>` the path of its action's page.
+- [protocols](protocols/): This package's protocols, a folder per context, an action's folder its page and its record, `action.json`.
 - [test](test/): A structural component, the builder's: the package's tests, a folder per package, each its bags and its composites.
 - [test-reports](test-reports/): A structural component, the builder's: the proof that the package's tests were run and passed.
 - [modules](modules/): The package's code: its modules and the third-party code they use.
@@ -35,14 +35,15 @@ The one-package tools: a package assembled, bundled and pre-released, its action
 - **main.js**: the dispatcher, the bundle's main, the same in every package, copied from `dispatcher/main.js`.
 - **include.js**: every own `.js` file imported, written at assembly, the bundle packed from it.
 - **The program**: `bundle/run`, meanwhile `/run`.
-- **What it carries**: its module and the test modules, `mrepo-base-info` and `pkgm-base-check`, as every package carries them.
-- **Principal**: of its module and of `pkgm-base-check`.
+- **What it carries**: its module, `base-package-builder-test` (its module's own), and the test modules, `mrepo-base-info` and `pkgm-base-check`, as every package carrying its module carries them.
+- **Principal**: of its module, of `base-package-builder-test` and of `pkgm-base-check`.
 - **The base of all**: every package's base, down its chain; it names no base of its own.
 - **Its folders**: it declares its top folders owned, `dispatcher/`, `handlers/`, `protocols/`, `test/`, `test-reports/`, `howto/`, `mrepo/`, `example/` and `name/`.
 - **dispatcher/**: the dispatcher's code, every package's copy by its base update.
 - **The rules**: how a package takes those folders and sends a change back, `base-package-builder`, its README.
 - **The tools**: what each tool does, `base-package-builder`, its README.
 - **No mrepo side**: an app is not linked into an mrepo.
+- **Known issue**: a package that declares `handlers/mapping/` owned keeps its hand-written mapping, its bases' entries hidden, until it is brought to records.
 
 ## Package specification
 
@@ -61,11 +62,11 @@ is for.
 | part | the unit then |
 |---|---|
 | `run.js` | can be executed on its own: `bare run.js [arguments]` |
-| `main.js` | its dispatcher, the bundle's main (the builder's, the same in every package): its handler mapping requested, `<protocol>/<action>` (`pear-full-square/base-package-builder`, "Protocols and handlers"), and meanwhile the `/` forms as before (`/run`, `/protocol`, `/deploy <folder>`, the tests: [test/](test/)); imported, nothing runs |
+| `main.js` | its dispatcher, the bundle's main (the builder's, the same in every package): its handler mapping requested, `<protocol>/<action>` (`pear-full-square/base-package-builder`, "Protocols and handlers"), the tests by `test/run` and `test/run-bag` ([test/](test/)), and meanwhile the `/` forms as before (`/run`, `/protocol`, `/deploy <folder>`, `/test/<name>`); imported, nothing runs |
 | `deploy.js` | unpacks itself into a deployment: `bare <bundle> /deploy <folder>` (the minimal boot runs it in that folder) calls its `deploy({ dir, from, bare, print, printError })`: `dir` the folder, absolute; `from` the bundle it runs from, or the package's folder, a path; `bare` the Bare running; `print`, `printError` a line of stdout, of stderr. It says what it did a line a step and, on failure, why last on stderr (the boot's why); it answers 0 deployed, anything else is 1, a throw its message last on stderr and 1; what it leaves running, detached. Its own copy of `base-package-unpack` does it, every step a record in the runtime plane's done, the runtime started last (the how-to `unpack`); a package with one has a `deployed` test of its own ([test/](test/)) |
 | `include.js` | every own `.js` file imported, written at assembly: the bundle packed from it, never run |
 | `dispatcher/` | the dispatcher's code, `main.js`'s, from its base |
-| `handlers/` | its handler mapping, `mapping/mapping.json` (`pear-full-square/base-package-builder`, "Protocols and handlers") |
+| `handlers/` | its handler mapping, `mapping/mapping.json`, generated from its actions' records (`pear-full-square/base-package-builder`, "Protocols and handlers") |
 | `protocol.js` | provides protocols: their configs and actions; linked into an mrepo, its protocols are loaded by the runtime; they are offered to the outside once activated; the handler mapping's to replace |
 | `modules/`, `package.json` | carries its own dependencies |
 | `mrepo/` | comes with an mrepo, by layers |
@@ -73,7 +74,7 @@ is for.
 | `types/` | declares core types: AVRO, a file each (`<name>.avsc`, a declared variant at any depth below its base's folder, `<variant>/<name>.avsc`), the type's base schema, named by its URI, `<org>/<package>/<name>`, a `doc` on it and on every field; a `README.md` beside them, a line each; checked in a test of the package's own (`base-docs-avro`, "In a package"; the how-to `types`) |
 | `schemas/` | carries schemas: AVRO, a file each (`<name>.json`), named by its URI, `<org>/<package>/<name>`, its AVRO fullname by the data-name mapping; sealed in its bundle; the first build's form, no longer registered at deploy, a package brought to schemas declares `types/` (`base-docs-avro`, "In a package") |
 | `howto/` | has how-tos: what can be done with it, a folder each (`<name>/`): its README the how-to, what it does and why, and its script, `steps.haicc`, its steps as typed after `haicc` with what each answers (`# expect:`), run where it is installed (`howto/run`), shown in the page's `## Steps` at info extraction; one at the machine or in development an `sh` procedure instead, its page saying so; a pattern's how-to names it, `Pattern: <name>` (the how-to `howto`); pages of the package, read with `info` |
-| `test/` | has its tests: a folder per package, its bags and its composites |
+| `test/` | has its tests: a folder per package, its bags, atomic and composite |
 | `test-reports/` | holds the proof that its tests passed: a folder per name run, its last run's report |
 | `<name>/` | holds a further unit, by its URI part name |
 | `example/` | has examples |
@@ -89,7 +90,7 @@ is for.
   is built, tested and released on its own.
 - A documentation package is marked `"docs": true` in its `package.json`:
   it brings no structure at deploy; its READMEs are pages of the info. Its
-  dispatcher exposes its tests.
+  tests run through the `test` protocol, as any package's.
 - Entry points, each optional: `run.js` (executed on its own,
   `bundle/run`), `deploy.js` (the package unpacking itself,
   `bundle/deploy`), `handlers/` (its actions, by its mapping; `protocol.js`
@@ -127,7 +128,7 @@ is for.
   limit the testing surface.
 - **READMEs cascade**: a unit's README links to the README of each folder
   below it, in its menu ("READMEs"), and each of those to theirs, so from
-  the top every folder is reached. The exceptions: no README inside a layer of `mrepo/` in a package
+  the top every folder is reached. The exceptions: no README in a bag's `examples/` (its files examples, not pages); no README inside a layer of `mrepo/` in a package
   that brings structure (it would be committed into it; `mrepo/`'s own
   README covers its layers; here, the specification's `mrepo/`, each layer
   has its page), and
@@ -194,7 +195,7 @@ with `info/get` by its keywords. Its shape:
 10. **No link to a report file**: what is tested must not depend on a
     report (a package's content hash leaves its reports out).
 
-The info test, `package-builder/documentation/info`, checks them in every package
+The pages test, `documentation-pages`' `pages`, checks them in every package
 (`mrepo-base-info`).
 
 ### Schemas
@@ -224,6 +225,10 @@ any case).
 The unit's code reaches it by relative path:
 `./modules/<org>/<module>/index.js`. The modules find each other by name,
 through `modules/node_modules/`.
+
+All the way down: a module carried brings the modules it imports and
+those its `package.json` names in its dependencies, so a module named
+there by another is carried wherever that one is.
 
 A module in `modules/` is its repository as is: its code, its
 pages, its `LICENSE` and its state (`status`, `pending`); left out only
@@ -300,7 +305,7 @@ line or right above it: `// log: ...`, `// catch: ...`, `// console: ...`,
   "main": "run.js",
   "modules": ["<org>/<module>"],
   "base": "haiccing/base-package-builder",
-  "owns": ["handlers/mapping/", "test/package-example/"],
+  "owns": ["protocols/example/", "test/package-example/"],
   "principal": ["<org>/<module>"],
   "scripts": { "test": "bare test/run.js" },
   "status": "active",
@@ -362,13 +367,13 @@ information state, not its release state.
 
 ### Requests and answers
 
-- **Requested by `<protocol>/<action>`**: `bare <bundle> <protocol>/<action> [args] [--x=y]`, or imported, `run(target, { args, flags, exec, dryRun })`.
+- **Requested by `<protocol>/<action>`**: `bare <bundle> <protocol>/<action> [args] [--x=y]`, or imported, `run(target, { args, flags, exec, dryRun, env })`.
 - **One answer**: `{ target, ok, message, attachments }`, `refused: true` for a refusal; an attachment `{ name, type, value }`.
 - **Its streams**: one line on stdout, progress on stderr; exit 0 ok, 1 not, 2 refused; imported, returned, never thrown.
 - **The dispatcher's flags**: `--dry-run`; `--log=<level>`, an unknown level refused; `--x=y` a flag, `--x` true, the others arguments.
 - **A standalone run's context**: `exec.log` and `exec.step`, each event `<protocol>.<action>.<event>`, dotted and camelCase (`bundle.basePush.done`), a line on stderr, `<level> <event>: <line>`.
 - **`HAICC_BUILD` marks a standalone run**: an entry runs only if its `build` holds.
-- **The `/` forms meanwhile**: `/run`, `/deploy`, `/protocol`, `/test/...` as before, until every package has its mapping and its callers have moved.
+- **The `/` forms meanwhile**: `/run`, `/deploy`, `/protocol` as before, `/test/<name>` mapped onto `test/run-bag`, until every package has its mapping and its callers have moved.
 
 ### A new package
 
@@ -386,7 +391,7 @@ bare <package>.bundle [target] [arguments]
 The target first: an entry, `<protocol>/<action>` (`bare
 <package>.bundle bundle/test build`; `pear-full-square/base-package-builder`, "Protocols and handlers"), or meanwhile
 a `/` form (`/run`, `/deploy <folder>`, `/protocol` its module's
-exports, `/test/...`), anything else the program's, as before. From its
+exports, `/test/<name>`), anything else the program's, as before. From its
 folder, the same: `bare main.js [target] [arguments]`. Imported, a bundle runs nothing: a runtime takes
 its protocols (`run('/protocol')`), a deploy its structure (`mrepo/`,
 read from the bundle). A package with a `deploy.js` reads its own: its

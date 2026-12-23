@@ -1,0 +1,7 @@
+{
+  "handler": "pear-full-square/base-package-builder-test/runBag",
+  "build": true,
+  "runtime": false,
+  "input": "name",
+  "output": "report"
+}

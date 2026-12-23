@@ -4,43 +4,38 @@
 // dispatcher"). Nothing in it is the package's own: what it dispatches it
 // reads at run time, from the package's folder, or from the bundle's own
 // files when run from it: the mapping (handlers/mapping/mapping.json,
-// checked at assembly and at bundling, read here as it is), the handlers
-// (each imported by its entry's path), the tests (every
-// test/<family>/atomic/<subject>/<test>/run.js, each carried module's unit
-// tests) and the composites (every test/<family>/composite/<name>.json).
+// generated and checked at assembly, checked at bundling, read here as it
+// is) and the handlers (each imported by its entry's path). The tests by
+// the mapping: test/run and test/run-bag, bundle/test mapped onto
+// test/run-bag, their handlers the test module's, the run and its report
+// there.
 // run(target, { args, flags, exec, dryRun, print, env }), two forms.
 // <protocol>/<action>: an entry of its handler mapping (the package's and
-// the reserved bundle/run, bundle/deploy, bundle/test <name or URI>), answering one
-// structure, { target, ok, message, attachments }, a refusal with refused
-// true; HAICC_BUILD in the environment, a standalone run: an entry run only
-// if its build flag holds. /...: today's entries by path, the aliases
-// meanwhile, unchecked. Started as the program (bare <package>.bundle
-// [target] ..., or bare main.js from its folder): the target (an entry:
-// its answer the last line, exit 0 ok, 1 not, 2 refused; bundle/run and
-// /run its program, the target taken off; a known path, /deploy <folder>
-// its unpacking; anything else, none among it, /run, every argument
+// the reserved bundle/run, bundle/deploy), answering one structure, {
+// target, ok, message, attachments }, a refusal with refused true;
+// HAICC_BUILD in the environment, a standalone run: an entry run only if
+// its build flag holds. /...: today's entries by path, the aliases
+// meanwhile, unchecked; /test/<name> mapped onto test/run-bag. Started as
+// the program (bare <package>.bundle [target] ..., or bare main.js from its
+// folder): the target (an entry: its answer the last line, exit 0 ok, 1
+// not, 2 refused; bundle/run and /run its program, the target taken off; a
+// known path, /deploy <folder> its unpacking; /test/<record path>, a
+// record path holding /atomic/, a unit's own process, the test module's
+// unit called with it; anything else, none among it, /run, every argument
 // run.js's, as before the handler mapping: the fallback).
 // A handler: fn(exec, form), exec the caller's as given (else the command
-// line's), --dry-run passed on to it with the flags (form.flags['dry-run']).
-// Its test run the one writer of its report: the top-level run of a name
-// or a URI, its units never; from the package only on failure, from the
-// bundle always, into HAICC_REPORT_FOLDER and with HAICC_REPORT_CONTENT,
-// which package/test sets; its report removed before it runs; every
-// failure in it, a thrown error, no test ran, no assert and a refusal among
-// them, a skipped test not one.
+// line's), --dry-run passed on to it with the flags (form.flags['dry-run']);
+// its answer a text, or { ok, message, attachments }, ok false a failed
+// run's.
 // Imported: nothing runs, nothing read, no handler loaded.
 import os from './modules/node_modules/bare-os/index.js'
 import { URL, fileURLToPath } from './modules/node_modules/bare-url/index.js'
 import path from './modules/node_modules/bare-path/index.js'
-import { spawn } from './modules/node_modules/bare-subprocess/index.js'
-import { render, failureLine } from './dispatcher/report.js'
 
-const { join, dirname, basename, resolve } = path
+const { join, dirname, resolve } = path
 
 // Run from a bundle: the bundle, else null (run from the package's folder).
 const bundle = import.meta.url.includes('.bundle/') ? import.meta.url.slice(0, import.meta.url.indexOf('.bundle/') + '.bundle'.length) : null
-// The program to start a unit with: this bundle, else this main.js (its folder).
-export const self = new URL(bundle ?? import.meta.url).pathname
 
 // The package's files, where it runs from, read once: the bundle's own
 // (its file read with bare-bundle), else its folder. -> { has(p), read(p),
@@ -77,147 +72,52 @@ async function open () {
 // The entry points a package may have, each a file at its top.
 const ENTRY_POINTS = ['run', 'protocol', 'deploy']
 
-// The modules group: a test of the builder's, not a unit itself, its units
-// each carried module's unit tests, modules/<org>/<module>.
-const GROUP = 'package-builder/modules/modules'
-
-// The tests, by their / form (/test/<URI>), a folder per package,
-// test/<family>/: its bags in atomic/, a folder a subject, a folder a test
-// within it, its run.js (the group's apart); its composites in composite/,
-// <name>.json, { description, tests: [<URI>...] }, read as they are; and
-// each carried module's unit tests (modules/<org>/<module>/test/*/*.test.js:
-// any .test.js directly in a folder of its test/, not flat in test/, not
-// deeper). -> { units, bags, group, composites }: units each its files;
-// bags each its tests' URIs; group the modules' units, null without its
-// folder; composites by name, the union of every family's of that name.
-function testsOf (f) {
-  const units = {}
-  const bags = {}
-  const composites = {}
-  let group = null
-  for (const family of f.dirs('test')) {
-    for (const subject of f.dirs(`test/${family}/atomic`)) {
-      const at = `test/${family}/atomic/${subject}`
-      const tests = bags[`/test/${family}/${subject}`] = []
-      for (const t of f.dirs(at).filter(t => f.has(`${at}/${t}/run.js`))) {
-        const uri = `${family}/${subject}/${t}`
-        tests.push(uri)
-        if (uri === GROUP) group = []
-        else units[`/test/${uri}`] = [`./${at}/${t}/run.js`]
-      }
-    }
-    for (const n of f.files(`test/${family}/composite`).filter(n => n.endsWith('.json'))) {
-      const c = `/test/${n.slice(0, -'.json'.length)}`
-      composites[c] = [...new Set([...(composites[c] ?? []), ...JSON.parse(f.read(`test/${family}/composite/${n}`)).tests])]
-    }
-  }
-  for (const org of f.dirs('modules').filter(n => n !== 'node_modules')) {
-    for (const mod of f.dirs(`modules/${org}`)) {
-      const t = `modules/${org}/${mod}/test`
-      const files = f.dirs(t).flatMap(n => f.files(`${t}/${n}`).filter(x => x.endsWith('.test.js')).map(x => `./${t}/${n}/${x}`))
-      if (files.length) units[`/test/modules/${org}/${mod}`] = files
-    }
-  }
-  if (group) group = Object.keys(units).filter(u => u.startsWith('/test/modules/'))
-  return { units, bags, group, composites }
-}
-
-// Every test target by its / form: the composites, the bags, the group,
-// the units.
-const targetsOf = p => [...Object.keys(p.composites), ...Object.keys(p.bags), ...(p.group ? [`/test/${GROUP}`] : []), ...Object.keys(p.units)]
-
 // The handler mapping, each entry by its <protocol>/<action>: the package's
-// (handlers/mapping/mapping.json, read as it is: checked at assembly and
-// at bundling), then the reserved, bundle's, each build true, runtime
-// false: bundle/run (a run.js), bundle/deploy (always: reserved),
-// bundle/test (always, its name or URI an argument).
+// (handlers/mapping/mapping.json, read as it is: generated and checked at
+// assembly, checked at bundling), then the reserved, bundle's, each build
+// true, runtime false: bundle/run (a run.js), bundle/deploy (always:
+// reserved).
 const MAPPING = 'handlers/mapping/mapping.json'
 function mappingOf (f, entries) {
   const all = f.has(MAPPING) ? { ...JSON.parse(f.read(MAPPING)) } : {}
   const made = (action, input, output) => ({ protocol: 'bundle', action, input, output, handler: null, build: true, runtime: false })
   if (entries['/run']) all['bundle/run'] = made('run', 'args', 'exit code')
   all['bundle/deploy'] = made('deploy', 'folder', 'deployed')
-  all['bundle/test'] = made('test', 'name or URI', 'report')
   return all
 }
 
 // The package as it is read, once: its entry points (each loaded when
-// called), its tests (its units, bags, group and composites), the names
-// bundle/test takes, its mapping and the protocols it has (bundle always).
+// called), its mapping and the protocols it has (bundle always).
 let read = null
 const packageOf = () => (read ??= readPackage())
 async function readPackage () {
   const f = await filesOf()
   const entries = Object.fromEntries(ENTRY_POINTS.filter(e => f.has(`${e}.js`)).map(e => [`/${e}`, () => import(`./${e}.js`)]))
-  const tests = testsOf(f)
   const mapping = mappingOf(f, entries)
   const protocols = [...new Set(['bundle', ...Object.values(mapping).map(e => e.protocol)])]
-  return { entries, ...tests, names: targetsOf(tests).map(t => t.slice('/test/'.length)), mapping, protocols }
-}
-// A unit's tests loaded here, its files imported one after another, in
-// order: brittle's report, its exit code.
-async function load (files) {
-  for (const file of files) await import(file)
+  return { entries, mapping, protocols }
 }
 // A mapped entry's handler: its module's index.js, by the entry's path
 // (<org>/<module>/<function>), loaded when it is called.
-const handlerOf = e => import(`./modules/${e.handler.split('/').slice(0, 2).join('/')}/index.js`)
+const moduleOf = handler => import(`./modules/${handler.split('/').slice(0, 2).join('/')}/index.js`)
 
-// What a target runs: its units (a unit, the group, a bag, a composite,
-// each unit once, in order); null: none.
-function expandIn (p, target) {
-  if (p.units[target]) return [target]
-  if (target === `/test/${GROUP}` && p.group) return p.group
-  const uris = p.bags[target] ?? p.composites[target]
-  return uris ? [...new Set(uris.flatMap(u => expandIn(p, `/test/${u}`) ?? []))] : null
+// The tests' / forms, through test/run-bag's entry, while the package has
+// it: /test/<name> a bag run by its name (mapped onto test/run-bag),
+// /test/<record path> a unit (its path holds /atomic/). -> { name } or {
+// unit }, null: neither.
+const RUN_BAG = 'test/run-bag'
+function testForm (p, target) {
+  if (typeof target !== 'string' || !target.startsWith('/test/') || !p.mapping[RUN_BAG]?.handler) return null
+  const rest = target.slice('/test/'.length)
+  return rest.includes('/atomic/') ? { unit: rest } : { name: rest }
 }
-export const expand = async target => expandIn(await packageOf(), target)
+// A unit's own process: the test module's unit, test/run-bag's handler's
+// module's, called with its record path; its tests run here, brittle's
+// report, its exit code.
+const unitIn = async (p, unit) => (await moduleOf(p.mapping[RUN_BAG].handler)).unit(unit)
 
-// The test run's report, its one writer: the top-level run of a name or a
-// URI (bundle/test <name or URI>, /test/<name>), the units never. From the package,
-// development: into its folder, only on failure, without content. From
-// the bundle, the pre-release: into the folder told (HAICC_REPORT_FOLDER),
-// always, with the content told (HAICC_REPORT_CONTENT); not told, nothing.
-// test-reports/<name>/<name>.json and <name>.md (render,
-// dispatcher/report.js's; a URI's nested), its report removed before the
-// run; its package named by its folder, <organisation folder>/<package
-// folder>.
-const reportFolder = () => bundle ? (os.hasEnv('HAICC_REPORT_FOLDER') ? os.getEnv('HAICC_REPORT_FOLDER') : null) : fileURLToPath(new URL('.', import.meta.url))
-const packageNamed = folder => `${basename(dirname(resolve(folder)))}/${basename(resolve(folder))}`
-// A run's report, as data and to read, by its name or URI.
-const reportPath = name => join('test-reports', name, `${name}.json`)
-const readablePath = name => join('test-reports', name, `${name}.md`)
-// The run's report written: from the package only on failure.
-async function writeReport (name, result) {
-  const folder = reportFolder()
-  if (!folder || (!bundle && result.ok)) return
-  const fs = await import('./modules/node_modules/bare-fs/index.js')
-  const content = bundle && os.hasEnv('HAICC_REPORT_CONTENT') ? { content: os.getEnv('HAICC_REPORT_CONTENT') } : {}
-  // time: the report's date, its run's end
-  const r = { package: packageNamed(folder), ...content, bare: Bare.version, date: new Date().toISOString(), set: name, ok: result.ok, units: result.units }
-  fs.mkdirSync(join(folder, dirname(reportPath(name))), { recursive: true })
-  fs.writeFileSync(join(folder, reportPath(name)), JSON.stringify(r, null, 2) + '\n')
-  fs.writeFileSync(join(folder, readablePath(name)), render(r))
-}
-// A run of a name or a URI, its report around it: test-reports/<name>/
-// removed first, written after; a throw written as a failure, then thrown on. fn: the run, -> { ok, units }.
-async function reported (name, fn) {
-  const folder = reportFolder()
-  if (folder) (await import('./modules/node_modules/bare-fs/index.js')).rmSync(join(folder, 'test-reports', name), { recursive: true, force: true })
-  let result
-  // catch: a throw written as a failure, thrown on
-  try { result = await fn() } catch (err) {
-    await writeReport(name, { ok: false, units: [] })
-    throw err
-  }
-  await writeReport(name, result)
-  return result
-}
-// A name refused: its report, a failure with no units (a name a composite could have).
-const refusedReport = name => /^[\w-]+$/.test(name ?? '') ? reported(name, async () => ({ ok: false, units: [] })) : null
-
-// Every target in the / form: the entries, then the tests'.
-const slashForms = p => [...Object.keys(p.entries), ...targetsOf(p)]
+// Every target in the / form: the entry points.
+const slashForms = p => Object.keys(p.entries)
 
 // The <protocol>/<action> form: a target under a protocol the mapping has
 // (bundle always).
@@ -228,26 +128,35 @@ const isSlash = target => typeof target === 'string' && target.startsWith('/')
 // first argument, none): refused, the one structure, never thrown.
 const unknown = target => refusal(target || null, target ? `Refused: no such target, ${target}: neither an entry nor a / form (a dry run of bundle/ lists them).` : 'Refused: no target, name an entry or a / form (a dry run of bundle/ lists them).')
 
+// The environment given, added for a call: each key set, its value before
+// put back after. fn: the call.
+async function withEnv (env, fn) {
+  if (!env) return fn()
+  const before = Object.fromEntries(Object.keys(env).map(k => [k, os.hasEnv(k) ? os.getEnv(k) : null]))
+  for (const [k, v] of Object.entries(env)) os.setEnv(k, String(v))
+  try { return await fn() } finally { for (const [k, v] of Object.entries(before)) { if (v === null) os.unsetEnv(k); else os.setEnv(k, v) } }
+}
+
 // imported: a target in the <protocol>/<action> form answers the one
 // structure (a refusal returned, never thrown), one neither an entry nor a
-// / form refused alike; a / form as before (an unknown one thrown); args
-// and flags a handler's, dryRun passed on to it with the flags, exec the
-// caller's (else the command line's), print a test's unit lines and a
-// deploy's steps (else standard error), env added to each unit's environment.
+// / form refused alike; /test/<name> test/run-bag's answer, its target the
+// / form; another / form as before (an unknown one thrown); args and flags
+// a handler's, dryRun passed on to it with the flags, exec the caller's
+// (else the command line's), print a deploy's steps (else standard error),
+// env added to the environment for the call (the units started inherit it).
 export async function run (target = '/run', { args = [], flags = {}, exec = null, dryRun = false, print = null, env = null } = {}) {
   const p = await packageOf()
-  if (isEntry(p, target)) return answerFor(p, target, { args, flags, exec, dryRun, print, env, imported: true })
+  if (isEntry(p, target)) return withEnv(env, () => answerFor(p, target, { args, flags, exec, dryRun, print, imported: true }))
   if (!isSlash(target)) return unknown(target)
   if (target === '/') {
     if (dryRun) return slashForms(p)
     throw new Error('/ is not run: name an entry (a dry run lists them)')
   }
   if (p.entries[target]) return dryRun ? [target] : p.entries[target]()
-  const units = expandIn(p, target)
-  if (!units) throw new Error(`no such entry: ${target}`)
-  if (dryRun) return units
-  if (p.composites[target]) return reported(target.slice('/test/'.length), () => runUnits(target, units, { print, env }))
-  return runUnits(target, units, { print, env })
+  const t = testForm(p, target)
+  if (!t) throw new Error(`no such entry: ${target}`)
+  const a = await withEnv(env, () => answerFor(p, RUN_BAG, { args: [t.name ?? t.unit], flags, exec, dryRun, print, imported: true }))
+  return { ...a, target }
 }
 
 // A standalone run: HAICC_BUILD in the environment (set, any value), read
@@ -256,8 +165,6 @@ const standalone = () => os.hasEnv('HAICC_BUILD')
 // The one output structure; a refusal, the dispatcher's own, before anything runs.
 const answer = (target, ok, message, attachments = []) => ({ target, ok, message, attachments })
 const refusal = (target, message) => ({ target, ok: false, refused: true, message, attachments: [] })
-// A unit's name in the form called (/test/x: bundle/test x).
-const called = unit => `bundle/test ${unit.slice('/test/'.length)}`
 
 // The levels, the most kept first: error and warn always.
 const LEVELS = ['error', 'warn', 'info', 'verbose', 'debug']
@@ -300,18 +207,16 @@ function execOf (protocol, action, level = 'info') {
 
 // A target in the <protocol>/<action> form answered: refused (an unknown
 // --log level, bundle/ not a dry run, no such entry, not build under
-// HAICC_BUILD, bundle/deploy without deploy.js or a folder, bundle/test
-// without a name or URI it takes, bundle/run imported), a dry run (the targets
-// attached: bundle/ every entry, its flags, then the / forms; a test its
-// units; bundle/run and bundle/deploy the entry), or run: a test its units,
-// each its own process (its unit lines through print), its result attached
-// as report, its names in the form called; bundle/deploy the package
-// unpacked (its steps through print); a mapped handler, fn(exec, form),
-// exec the caller's as given, else the command line's, form { protocol,
-// action, uri, args, flags }, --dry-run among the flags on a dry run, its
-// message and attachments (a text: its message), a throw not ok, its
+// HAICC_BUILD, bundle/deploy without deploy.js or a folder, bundle/run
+// imported), a dry run (the targets attached: bundle/ every entry, its
+// flags, then the / forms; bundle/run and bundle/deploy the entry), or run:
+// bundle/deploy the package unpacked (its steps through print); a mapped
+// handler, fn(exec, form), exec the caller's as given, else the command
+// line's, form { protocol, action, uri, args, flags }, --dry-run among the
+// flags on a dry run, its message and attachments (a text: its message),
+// ok false where it answers so (a failed run's), a throw not ok, its
 // message the error's.
-async function answerFor (p, target, { args = [], flags = {}, exec = null, dryRun = false, print = null, env = null, level = 'info', imported = false }) {
+async function answerFor (p, target, { args = [], flags = {}, exec = null, dryRun = false, print = null, level = 'info', imported = false }) {
   if (!LEVELS.includes(level)) return refusal(target, `Refused: --log=${level}, not a level: ${LEVELS.join(', ')}.`)
   if (target === 'bundle/') {
     if (!dryRun) return refusal(target, 'Refused: bundle/ is not run, name an entry (a dry run lists them).')
@@ -322,39 +227,14 @@ async function answerFor (p, target, { args = [], flags = {}, exec = null, dryRu
   if (!e) return refusal(target, `Refused: no such entry, ${target} (a dry run of bundle/ lists them).`)
   if (!e.build && standalone()) return refusal(target, `Refused: ${target} is not run standalone, its build flag false (HAICC_BUILD set).`)
   if (target === 'bundle/deploy' && !p.entries['/deploy']) return refusal(target, 'Refused: bundle/deploy, no deploy.js: this package cannot unpack itself.')
-  // console: a test's unit lines, a deploy's steps, on standard error unless the caller takes them
-  const out = print ?? (line => console.error(line))
-  if (target === 'bundle/test') {
-    const [name] = args
-    if (!p.names.includes(name)) {
-      if (!dryRun) await refusedReport(name)
-      return refusal(target, name ? `Refused: bundle/test ${name}, no such name or URI (bundle/test takes ${p.names.join(', ')}).` : `Refused: bundle/test needs a name or a URI, bundle/test <name or URI>: ${p.names.join(', ')}.`)
-    }
-    const asked = `bundle/test ${name}`
-    const units = expandIn(p, `/test/${name}`)
-    const counted = `${units.length} ${units.length === 1 ? 'unit' : 'units'}`
-    if (dryRun) return answer(target, true, `Dry run: ${asked}, ${counted}, nothing run.`, [{ name: 'targets', type: 'targets', value: units.map(called) }])
-    let result
-    try {
-      result = await reported(name, async () => {
-        const r = await runUnits(`/test/${name}`, units, { print: out, env, name: called })
-        return { ...r, units: r.units.map(u => ({ ...u, unit: called(u.unit) })) }
-      })
-    } catch (err) {
-      // catch: its units not run (the instance not made, a unit not started): not ok, the error's text
-      return answer(target, false, `Failed: ${asked}, ${err?.message ?? String(err)}`)
-    }
-    const report = { target: asked, ok: result.ok, units: result.units }
-    const failed = report.units.filter(u => !u.ok)
-    const message = failed.length ? [`Failed: ${asked}, ${failed.length} of ${counted}.`, ...failed.map(u => `${u.unit}: ${u.failures.map(failureLine).join('; ') || 'failed'}`)].join('\n') : `Passed: ${asked}, ${counted}.`
-    return answer(target, report.ok, message, [{ name: 'report', type: 'report', value: report }])
-  }
   // a dry run of a reserved entry with no handler (bundle/run, bundle/deploy): the entry
   if (dryRun && !e.handler) return answer(target, true, `Dry run: ${target}, nothing run.`, [{ name: 'targets', type: 'targets', value: [e] }])
   if (target === 'bundle/run' && imported) return refusal(target, 'Refused: bundle/run is a program, run from the command line, not imported.')
   if (target === 'bundle/deploy') {
     const [folder] = args
     if (!folder) return refusal(target, 'Refused: bundle/deploy needs a folder, bundle/deploy <folder>.')
+    // console: a deploy's steps, on standard error unless the caller takes them
+    const out = print ?? (line => console.error(line))
     try {
       const { code, dir } = await deployWith(p, folder, out, out)
       return code === 0 ? answer(target, true, `Deployed: the package unpacked into ${dir}.`) : answer(target, false, `Not deployed: its deploy answered ${code} for ${dir}.`)
@@ -364,10 +244,10 @@ async function answerFor (p, target, { args = [], flags = {}, exec = null, dryRu
     }
   }
   try {
-    const m = await handlerOf(e)
+    const m = await moduleOf(e.handler)
     const fn = m[e.handler.slice(e.handler.lastIndexOf('/') + 1)]
     const a = await fn(exec ?? execOf(e.protocol, e.action, level), { protocol: e.protocol, action: e.action, uri: ['.'], args, flags: dryRun ? { ...flags, 'dry-run': true } : flags })
-    return typeof a === 'string' ? answer(target, true, a) : answer(target, true, a?.message ?? '', a?.attachments ?? [])
+    return typeof a === 'string' ? answer(target, true, a) : answer(target, a?.ok !== false, a?.message ?? '', a?.attachments ?? [])
   } catch (err) {
     // catch: what the handler threw, or its module failing to load: not ok, its message the answer's
     return answer(target, false, err?.message ?? String(err))
@@ -387,135 +267,6 @@ function parsed (argv) {
     else out.args.push(a)
   }
   return out
-}
-
-// brittle's summary: '# tests = a/b pass', '# asserts = c/d pass'. A
-// failed test: '# <name>' heading it, its failed asserts indented below
-// ('    not ok n - message', its YAML block after: actual, expected),
-// then 'not ok n - name' at the top level. Each failure a record, so its
-// reader acts on it exactly: { test, asserts: [{ message, actual,
-// expected }], died? }; died: the test ended with no result line (a
-// throw, a timeout), its failed asserts kept. A value on its key's line
-// or on the more indented lines after it (an array, an object, a text
-// block), joined, cut to 200 characters.
-export function summary (tap) {
-  const count = re => { const m = tap.match(re); return m ? { passed: Number(m[1]), total: Number(m[2]) } : null }
-  const lines = tap.split('\n')
-  const failures = []
-  let test = null
-  let failed = []
-  const close = died => { if (failed.length || died === false) failures.push({ test: test ?? '(a test not named)', asserts: failed, ...(died ? { died: true } : {}) }); failed = [] }
-  const stop = j => j >= lines.length || /^\s*(?:not )?ok \d+/.test(lines[j]) || /^\s*\.\.\.\s*$/.test(lines[j]) || /^# /.test(lines[j])
-  for (let i = 0; i < lines.length; i++) {
-    const l = lines[i]
-    const a = l.match(/^(\s+)not ok \d+ - (.*?)(?: # (?:time = .*|todo.*|skip.*))?$/i)
-    if (a) {
-      const assert = { message: a[2], actual: null, expected: null }
-      const indent = a[1].length + 2
-      for (let j = i + 1; !stop(j); j++) {
-        const m = lines[j].match(/^(\s+)(actual|expected):(?: (.*))?$/)
-        if (!m || m[1].length !== indent) continue
-        const inline = (m[3] ?? '').trim()
-        const more = []
-        for (let k = j + 1; !stop(k) && lines[k].match(/^\s*/)[0].length > indent; k++) more.push(lines[k].trim())
-        assert[m[2]] = [inline === '|' || inline === '>' || inline === '|-' ? '' : inline, ...more].filter(Boolean).join(' ').slice(0, 200)
-      }
-      failed.push(assert)
-      continue
-    }
-    const h = l.match(/^# (.*)$/)
-    if (h && !/^# (?:tests|asserts|pass|fail|time|ok|not ok)\b/.test(l)) { close(true); test = h[1]; continue }
-    if (/^ok \d+/.test(l)) { failed = []; test = null; continue }
-    if (/^not ok \d+/.test(l)) {
-      test = l.replace(/^not ok \d+ - /, '').replace(/ # time = .*$/, '')
-      close(false)
-      test = null
-    }
-  }
-  close(true)
-  return { tests: count(/^# tests = (\d+)\/(\d+)/m), asserts: count(/^# asserts = (\d+)\/(\d+)/m), failures }
-}
-
-// The units, each its own process (bare <program> <unit>), in order: the
-// result { target, ok, units: [{ unit, ok, tests, asserts, failures }] }.
-// A floating instance: from a bundle, the package expanded into a temporary
-// folder (its files; each native addon put back where require.addon looks,
-// from the addons beside the bundle; the links to the modules by name), its
-// main.js the program the units run with; removed after. From the
-// package's folder: none needed.
-export async function instantiate () {
-  if (!bundle) return { program: self, remove: () => {} }
-  const fs = await import('./modules/node_modules/bare-fs/index.js')
-  const { default: Bundle } = await import('./modules/node_modules/bare-bundle/index.js')
-  const file = fileURLToPath(bundle)
-  const b = Bundle.from(fs.readFileSync(file))
-  const dir = fs.mkdtempSync(join(os.tmpdir(), 'package-'))
-  for (const key of Object.keys(b.files)) {
-    fs.mkdirSync(dirname(join(dir, key)), { recursive: true })
-    fs.writeFileSync(join(dir, key), b.read(key))
-  }
-  const platform = `${os.platform()}-${os.arch()}`
-  // an addon resolved for several platforms: a condition each (its os, its
-  // arch), this one chosen, as Bare chooses when it runs the bundle
-  const pick = v => {
-    if (typeof v === 'string' || !v) return v || null
-    for (const [k, w] of Object.entries(v)) if (k === os.platform() || k === os.arch() || k === 'default') { const r = pick(w); if (r) return r }
-    return null
-  }
-  for (const [from, map] of Object.entries(b.resolutions)) {
-    for (const to of Object.values(map)) {
-      const addon = pick(to?.addon)
-      if (!addon || !from.startsWith('/modules/node_modules/')) continue
-      const parts = from.slice('/modules/node_modules/'.length).split('/')
-      const pkg = parts[0].startsWith('@') ? parts.slice(0, 2).join('/') : parts[0]
-      const name = JSON.parse(b.read(`/modules/node_modules/${pkg}/package.json`)).name.replace('/', '+')
-      const target = join(dir, 'modules', 'node_modules', pkg, 'prebuilds', platform, `${name}.bare`)
-      fs.mkdirSync(dirname(target), { recursive: true })
-      fs.copyFileSync(join(dirname(file), addon.replace(/^\/\.\.\//, '')), target)
-    }
-  }
-  const mods = join(dir, 'modules')
-  for (const org of fs.readdirSync(mods).filter(n => n !== 'node_modules')) {
-    if (!fs.statSync(join(mods, org)).isDirectory()) continue
-    for (const mod of fs.readdirSync(join(mods, org))) {
-      const pj = join(mods, org, mod, 'package.json')
-      if (!fs.existsSync(pj)) continue
-      const link = join(mods, 'node_modules', JSON.parse(fs.readFileSync(pj, 'utf8')).name)
-      if (!fs.existsSync(link)) { fs.mkdirSync(dirname(link), { recursive: true }); fs.symlinkSync(path.relative(dirname(link), join(mods, org, mod)), link) }
-    }
-  }
-  return { program: join(dir, 'main.js'), remove: () => fs.rmSync(dir, { recursive: true, force: true }) }
-}
-
-// env: added to each unit's environment (runtime run: MREPO, the mrepo's
-// directory, and PACKAGE, for the release tests). name: a unit's name as
-// its heading says it (the form called); each unit started by its / form.
-export async function runUnits (target, units, { program = null, print = null, env = null, name = u => u } = {}) {
-  const instance = program ? { program, remove: () => {} } : await instantiate()
-  try { return await runEach(target, units, instance.program, print, env, name) } finally { instance.remove() }
-}
-
-// A unit's own failure, beyond its tests': one that reports no summary ran
-// no test; one with no assert checked nothing, unless a test of it was
-// skipped (brittle's # SKIP on its line, the counts the same). -> its line,
-// null: none.
-const SKIPPED = /^\s*ok \d+ - .* # SKIP\b/m
-const ownFailure = (s, out) => !s.tests ? 'no test ran: no summary reported' : !s.asserts?.total && !SKIPPED.test(out) ? 'no assert: the unit checked nothing' : null
-
-async function runEach (target, units, program, print, extra, name) {
-  const env = extra ? { ...Object.fromEntries(os.getEnvKeys().map(k => [k, os.getEnv(k)])), ...extra } : undefined
-  const results = []
-  for (const u of units) {
-    if (print) print(`# ${name(u)}`)
-    results.push(await new Promise(resolve => {
-      const child = spawn(os.execPath(), [program, u], { stdio: ['ignore', 'pipe', 'pipe'], ...(env ? { env } : {}) })
-      let out = ''
-      child.stdout.on('data', d => { out += d; if (print) for (const l of d.toString().split('\n')) if (l) print(l) })
-      child.stderr.on('data', d => { out += d })
-      child.on('exit', code => { const s = summary(out); const own = ownFailure(s, out); if (own) s.failures.push({ test: own, asserts: [] }); resolve({ unit: u, ok: code === 0 && !s.failures.length, ...s }) })
-    }))
-  }
-  return { target, ok: results.every(r => r.ok), units: results }
 }
 
 // The package unpacked into a folder, its deploy.js's deploy({ dir, from,
@@ -561,7 +312,8 @@ if (started && (started === (bundle ?? import.meta.url))) {
   const p = await packageOf()
   const target = Bare.argv[2]
   const dryRun = Bare.argv.includes('--dry-run')
-  if (isSlash(target) && p.units[target]) await load(p.units[target]) // a unit: its tests here, brittle's report, its exit code
+  const t = testForm(p, target)
+  if (t?.unit) await unitIn(p, t.unit) // a unit: its tests here, brittle's report, its exit code
   else if (target === 'bundle/run' && p.mapping[target]) {
     // the program: run.js sees no target, every other argument as given
     Bare.argv.splice(2, 1)
@@ -572,12 +324,11 @@ if (started && (started === (bundle ?? import.meta.url))) {
     console.log(JSON.stringify(r))
     Bare.exitCode = r.refused ? 2 : r.ok ? 0 : 1
   } else if (target === '/deploy' && !(dryRun && p.entries['/deploy'])) await deployInto(p, Bare.argv[3])
-  else if (isSlash(target) && (target === '/' || expandIn(p, target) || (p.entries[target] && target !== '/run'))) {
-    // console: each unit's lines on standard output
-    const r = await run(target, { dryRun, print: line => console.log(line) })
+  else if (isSlash(target) && (target === '/' || t || (p.entries[target] && target !== '/run'))) {
+    const r = await run(target, { dryRun })
     // console: a dry run's entries, a protocol's actions
-    if (dryRun || target === '/protocol') console.log(JSON.stringify(dryRun ? r : Object.keys(r)))
-    // console: the result last
+    if (!t && (dryRun || target === '/protocol')) console.log(JSON.stringify(dryRun ? r : Object.keys(r)))
+    // console: the answer last
     else { console.log(JSON.stringify(r)); Bare.exitCode = r.ok ? 0 : 1 }
   } else if (p.entries['/run']) {
     // the fallback, as before the handler mapping: anything else, none among it (an

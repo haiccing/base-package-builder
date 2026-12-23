@@ -1,0 +1,7 @@
+{
+  "handler": "pear-full-square/base-package-builder/compare",
+  "build": true,
+  "runtime": false,
+  "input": "bundles",
+  "output": "message"
+}

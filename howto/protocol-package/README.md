@@ -37,5 +37,5 @@ tools/bare pear-full-square/base-package-builder/package-test.js haiccing/<new>
   (the hooks how-to).
 - **An action logs** through `exec.log` and `exec.step`; the code check
   says so.
-- **Its handler mapping to replace `protocol.js`**: an entry each action in `handlers/mapping/mapping.json`
+- **Its handler mapping to replace `protocol.js`**: a record each action, `protocols/<protocol>/<action>/action.json`, the mapping generated
   (the how-to `handler-mapping`).

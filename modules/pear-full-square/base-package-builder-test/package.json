@@ -1,0 +1,16 @@
+{
+  "name": "base-package-builder-test",
+  "version": "0.1.0",
+  "description": "The builder's tests as data: the test protocol, bags of records run by request, the script and by-agent handlers.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "brittle-bare test/*/*.test.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "brittle": "latest"
+  },
+  "status": "active",
+  "pending": []
+}

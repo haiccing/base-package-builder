@@ -1,0 +1,50 @@
+{
+  "build": [
+    "package-builder/composite/build"
+  ],
+  "code-rules": [
+    "package-builder/atomic/code-rules"
+  ],
+  "dispatcher-units": [
+    "package-builder/atomic/dispatcher-units"
+  ],
+  "documentation": [
+    "package-builder/composite/documentation"
+  ],
+  "documentation-info": [
+    "package-builder/atomic/documentation-info"
+  ],
+  "documentation-pages": [
+    "package-builder/atomic/documentation-pages"
+  ],
+  "documentation-rules": [
+    "package-builder/atomic/documentation-rules"
+  ],
+  "full": [
+    "package-builder/composite/full"
+  ],
+  "handlers-actions": [
+    "package-builder/atomic/handlers-actions"
+  ],
+  "modules-units": [
+    "package-builder/atomic/modules-units"
+  ],
+  "mrepo": [
+    "package-builder/composite/mrepo"
+  ],
+  "mrepo-folder": [
+    "package-builder/atomic/mrepo-folder"
+  ],
+  "mrepo-instance": [
+    "package-builder/atomic/mrepo-instance"
+  ],
+  "package-structure": [
+    "package-builder/atomic/package-structure"
+  ],
+  "pre-release-program": [
+    "package-builder/atomic/pre-release-program"
+  ],
+  "release": [
+    "package-builder/composite/release"
+  ]
+}

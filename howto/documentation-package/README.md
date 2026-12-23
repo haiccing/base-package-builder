@@ -23,7 +23,7 @@ $EDITOR haiccing/<new>/package.json haiccing/<new>/test/none/README.md
 $EDITOR haiccing/<new>/README.md
 # read from the docs mrepo: documented from the sources once it is
 # released into them (tools/release.js), no list to change
-# the check: its pre-release, its info test reaching every page
+# the check: its pre-release, its pages test reaching every page
 tools/bare pear-full-square/base-package-builder/package-test.js haiccing/<new>
 ```
 

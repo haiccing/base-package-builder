@@ -1,3 +1,3 @@
 # mapping/
 
-This package's handler mapping, owned by the package: its actions, each joined to its handler, in `mapping.json`.
+This package's handler mapping, generated at assembly from its actions' records.

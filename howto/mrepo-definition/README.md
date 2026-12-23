@@ -21,8 +21,8 @@ In development, where the packages are built (`howto/`, "Written where"):
 $EDITOR haiccing/<pkg>/mrepo/packages/.layer.json
 # its README: ## Included packages, the list but itself, siblings
 $EDITOR haiccing/<pkg>/README.md
-# the check: its info test, the included packages against the list
-tools/bare haiccing/<pkg>/main.js /test/info
+# the check: its pages test, the included packages against the list
+tools/bare haiccing/<pkg>/main.js /test/documentation-pages
 ```
 
 ## Steps

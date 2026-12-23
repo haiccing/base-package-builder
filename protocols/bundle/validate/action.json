@@ -1,0 +1,7 @@
+{
+  "handler": "pear-full-square/base-package-builder/validate",
+  "build": true,
+  "runtime": false,
+  "input": "bundle",
+  "output": "message"
+}

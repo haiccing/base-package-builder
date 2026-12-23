@@ -14,4 +14,5 @@ A package pre-released: its `full` composite run from its bundle, its report wri
 
 ## Output
 
+- **Its run**: `full` run from the bundle through `test/run-bag`, its report's form the run's.
 - **Current or written**: a line a package; its report `current` when it names the bundle's content and passed, `written` otherwise, the package bundled again with it; a failure the run's answer message, its failure lines in it.

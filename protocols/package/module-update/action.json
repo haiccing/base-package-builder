@@ -1,0 +1,7 @@
+{
+  "handler": "pear-full-square/base-package-builder/moduleUpdate",
+  "build": true,
+  "runtime": false,
+  "input": "folder",
+  "output": "message"
+}

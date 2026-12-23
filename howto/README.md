@@ -9,7 +9,7 @@ concept, before the implementation, naming it (`Pattern: <name>`).
 
 - [package](package/): A new package, built on a base, with the folders it owns.
 - [protocol-package](protocol-package/): A package bringing protocols: their configs in protocol.js, their actions in a module of its own.
-- [handler-mapping](handler-mapping/): A package declaring its actions: an entry each in `handlers/mapping/mapping.json`, requested as `<protocol>/<action>`.
+- [handler-mapping](handler-mapping/): A package declaring its actions: a record each, the mapping generated from them, requested as `<protocol>/<action>`.
 - [component](component/): A component: several packages deployed together as one mrepo, its main empty.
 - [documentation-package](documentation-package/): A documentation package: pages only, the generic documentation of its family.
 - [app](app/): An app: a program run with Bare from its bundle, its entry run.js.

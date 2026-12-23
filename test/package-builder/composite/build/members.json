@@ -1,0 +1,12 @@
+{
+  "bags": [
+    "code-rules",
+    "documentation-pages",
+    "package-structure",
+    "mrepo-folder",
+    "modules-units",
+    "dispatcher-units",
+    "handlers-actions",
+    "pre-release-program"
+  ]
+}

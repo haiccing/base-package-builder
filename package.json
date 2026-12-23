@@ -8,12 +8,24 @@
   "modules": [
     "pear-full-square/base-package-builder",
     "pear-full-square/mrepo-base-info",
-    "pear-full-square/pkgm-base-check"
+    "pear-full-square/pkgm-base-check",
+    "pear-full-square/base-package-builder-test"
   ],
-  "owns": ["dispatcher/", "handlers/", "protocols/", "test/", "test-reports/", "howto/", "mrepo/", "example/", "name/"],
+  "owns": [
+    "dispatcher/",
+    "handlers/",
+    "protocols/",
+    "test/",
+    "test-reports/",
+    "howto/",
+    "mrepo/",
+    "example/",
+    "name/"
+  ],
   "principal": [
     "pear-full-square/base-package-builder",
-    "pear-full-square/pkgm-base-check"
+    "pear-full-square/pkgm-base-check",
+    "pear-full-square/base-package-builder-test"
   ],
   "scripts": {
     "test": "bare test/run.js"
@@ -21,8 +33,14 @@
   "status": "active",
   "pending": [],
   "signoff": {
-    "package": { "date": "2026-12-23", "commit": "b9672a40f516f053bb1c01678bb15888ca214a8b" },
-    "integration": { "date": "2026-12-23", "commit": "b9672a40f516f053bb1c01678bb15888ca214a8b" },
+    "package": {
+      "date": "2026-12-23",
+      "commit": "b9672a40f516f053bb1c01678bb15888ca214a8b"
+    },
+    "integration": {
+      "date": "2026-12-23",
+      "commit": "b9672a40f516f053bb1c01678bb15888ca214a8b"
+    },
     "regression": null
   }
 }

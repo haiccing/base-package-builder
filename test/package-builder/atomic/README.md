@@ -1,19 +1,23 @@
 # test/package-builder/atomic/
 
-The builder's bags, a folder a subject, what is tested, a folder a test within it.
+The builder's atomic bags, a folder each, its page and its tests, a record each.
 
 ## Links
 
-- [documentation](documentation/): The package's documentation tested: its pages where it is built and where it is deployed.
-- [code](code/): The package's code tested against the code rules.
-- [package](package/): The package's structure tested: its files, its tests, what it provides, nothing ignored.
-- [modules](modules/): The modules the package carries tested, each by its own tests.
-- [mrepo](mrepo/): The package's mrepo side tested: as built and as a running mrepo holds it.
-- [dispatcher](dispatcher/): The package's dispatcher tested: the fixed `main.js` and its report.
-- [handlers](handlers/): The builder's handler mapping tested through its dispatcher.
-- [pre-release](pre-release/): The builder's program tested: a stand-in package pre-released and read back.
+- [code-rules](code-rules/): The package's code checked against the code rules.
+- [dispatcher-units](dispatcher-units/): The package's dispatcher tested: the fixed `main.js` run on a stand-in package.
+- [documentation-info](documentation-info/): The package's info as a running mrepo presents it, extracted, checked against the rules.
+- [documentation-pages](documentation-pages/): The package's own pages, reached by their menus, checked against the README rules.
+- [documentation-rules](documentation-rules/): The package's pages judged against the documentation rules, a page at a time.
+- [handlers-actions](handlers-actions/): The builder's actions tested through its dispatcher.
+- [modules-units](modules-units/): The modules the package carries tested, each by its own unit tests.
+- [mrepo-folder](mrepo-folder/): The package's mrepo side as built: the integrity of its `mrepo/` folder.
+- [mrepo-instance](mrepo-instance/): The package as a running mrepo holds it: linked, its bundle and its layers there.
+- [package-structure](package-structure/): The package's structure tested: its files, its tests, what it provides, nothing ignored.
+- [pre-release-program](pre-release-program/): The builder's program tested: a stand-in package pre-released and read back.
 
 ## Bags
 
-- **A subject**: what its tests test, its page its glossary.
-- **A test**: a folder, its `run.js`, its page and its `*.test.js`, or a carried module's test its `run.js` runs, `mrepo-base-info`'s or `pkgm-base-check`'s.
+- **An atomic bag**: a folder, its page its glossary, a record a test, `<test>.json`.
+- **Its examples**: an agent's test's, in `examples/`, no README, so no page, linked nowhere.
+- **A local test's file**: beside its record, run by `script`, or a carried module's, `mrepo-base-info`'s or `pkgm-base-check`'s.

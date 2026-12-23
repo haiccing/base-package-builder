@@ -1,0 +1,7 @@
+{
+  "handler": "pear-full-square/base-package-builder-test/run",
+  "build": true,
+  "runtime": false,
+  "input": "uri",
+  "output": "report"
+}

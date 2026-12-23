@@ -1,13 +1,13 @@
 {
   "package": "haiccing/base-package-builder",
-  "content": "95336e91e98afac77c49f79937de04508396eb1d9b43416da00b7b497024196d",
+  "content": "85bd18c83a6548282443d3a37879ad216485d6b4ed43b5bd7d341199bca4a3d3",
   "bare": "v1.40.2",
-  "date": "2026-12-23T05:49:36.714Z",
+  "date": "2026-12-23T16:51:07.047Z",
   "set": "full",
   "ok": true,
   "units": [
     {
-      "unit": "bundle/test package-builder/documentation/info",
+      "unit": "package-builder/atomic/code-rules/rules",
       "ok": true,
       "tests": {
         "passed": 1,
@@ -20,7 +20,7 @@
       "failures": []
     },
     {
-      "unit": "bundle/test package-builder/code/code",
+      "unit": "package-builder/atomic/documentation-pages/pages",
       "ok": true,
       "tests": {
         "passed": 1,
@@ -33,7 +33,7 @@
       "failures": []
     },
     {
-      "unit": "bundle/test package-builder/package/ignored",
+      "unit": "package-builder/atomic/package-structure/ignored",
       "ok": true,
       "tests": {
         "passed": 1,
@@ -46,7 +46,7 @@
       "failures": []
     },
     {
-      "unit": "bundle/test package-builder/package/package",
+      "unit": "package-builder/atomic/package-structure/structure",
       "ok": true,
       "tests": {
         "passed": 1,
@@ -59,20 +59,46 @@
       "failures": []
     },
     {
-      "unit": "bundle/test modules/pear-full-square/base-package-builder",
+      "unit": "package-builder/atomic/mrepo-folder/folder",
       "ok": true,
       "tests": {
-        "passed": 105,
-        "total": 105
+        "passed": 1,
+        "total": 1
       },
       "asserts": {
-        "passed": 397,
-        "total": 397
+        "passed": 1,
+        "total": 1
       },
       "failures": []
     },
     {
-      "unit": "bundle/test modules/pear-full-square/mrepo-base-info",
+      "unit": "package-builder/atomic/modules-units/units/pear-full-square/base-package-builder",
+      "ok": true,
+      "tests": {
+        "passed": 114,
+        "total": 114
+      },
+      "asserts": {
+        "passed": 430,
+        "total": 430
+      },
+      "failures": []
+    },
+    {
+      "unit": "package-builder/atomic/modules-units/units/pear-full-square/base-package-builder-test",
+      "ok": true,
+      "tests": {
+        "passed": 44,
+        "total": 44
+      },
+      "asserts": {
+        "passed": 121,
+        "total": 121
+      },
+      "failures": []
+    },
+    {
+      "unit": "package-builder/atomic/modules-units/units/pear-full-square/mrepo-base-info",
       "ok": true,
       "tests": {
         "passed": 12,
@@ -85,7 +111,7 @@
       "failures": []
     },
     {
-      "unit": "bundle/test modules/pear-full-square/mrepo-base-request",
+      "unit": "package-builder/atomic/modules-units/units/pear-full-square/mrepo-base-request",
       "ok": true,
       "tests": {
         "passed": 48,
@@ -98,7 +124,7 @@
       "failures": []
     },
     {
-      "unit": "bundle/test modules/pear-full-square/mycelium-avro",
+      "unit": "package-builder/atomic/modules-units/units/pear-full-square/mycelium-avro",
       "ok": true,
       "tests": {
         "passed": 12,
@@ -111,7 +137,7 @@
       "failures": []
     },
     {
-      "unit": "bundle/test modules/pear-full-square/mycelium-container-document",
+      "unit": "package-builder/atomic/modules-units/units/pear-full-square/mycelium-container-document",
       "ok": true,
       "tests": {
         "passed": 1,
@@ -124,7 +150,7 @@
       "failures": []
     },
     {
-      "unit": "bundle/test modules/pear-full-square/mycelium-git",
+      "unit": "package-builder/atomic/modules-units/units/pear-full-square/mycelium-git",
       "ok": true,
       "tests": {
         "passed": 163,
@@ -137,7 +163,7 @@
       "failures": []
     },
     {
-      "unit": "bundle/test modules/pear-full-square/mycelium-topic-folder",
+      "unit": "package-builder/atomic/modules-units/units/pear-full-square/mycelium-topic-folder",
       "ok": true,
       "tests": {
         "passed": 10,
@@ -150,7 +176,7 @@
       "failures": []
     },
     {
-      "unit": "bundle/test modules/pear-full-square/mycelium-uri",
+      "unit": "package-builder/atomic/modules-units/units/pear-full-square/mycelium-uri",
       "ok": true,
       "tests": {
         "passed": 22,
@@ -163,7 +189,7 @@
       "failures": []
     },
     {
-      "unit": "bundle/test modules/pear-full-square/mycelium-value",
+      "unit": "package-builder/atomic/modules-units/units/pear-full-square/mycelium-value",
       "ok": true,
       "tests": {
         "passed": 3,
@@ -176,7 +202,7 @@
       "failures": []
     },
     {
-      "unit": "bundle/test modules/pear-full-square/mycelium-value-json",
+      "unit": "package-builder/atomic/modules-units/units/pear-full-square/mycelium-value-json",
       "ok": true,
       "tests": {
         "passed": 1,
@@ -189,7 +215,7 @@
       "failures": []
     },
     {
-      "unit": "bundle/test modules/pear-full-square/pkgm-base-check",
+      "unit": "package-builder/atomic/modules-units/units/pear-full-square/pkgm-base-check",
       "ok": true,
       "tests": {
         "passed": 37,
@@ -202,33 +228,20 @@
       "failures": []
     },
     {
-      "unit": "bundle/test package-builder/mrepo/mrepo",
+      "unit": "package-builder/atomic/dispatcher-units/dispatch",
       "ok": true,
       "tests": {
-        "passed": 1,
-        "total": 1
+        "passed": 21,
+        "total": 21
       },
       "asserts": {
-        "passed": 1,
-        "total": 1
+        "passed": 178,
+        "total": 178
       },
       "failures": []
     },
     {
-      "unit": "bundle/test package-builder/dispatcher/dispatcher",
-      "ok": true,
-      "tests": {
-        "passed": 33,
-        "total": 33
-      },
-      "asserts": {
-        "passed": 253,
-        "total": 253
-      },
-      "failures": []
-    },
-    {
-      "unit": "bundle/test package-builder/handlers/handlers",
+      "unit": "package-builder/atomic/handlers-actions/actions",
       "ok": true,
       "tests": {
         "passed": 5,
@@ -241,7 +254,7 @@
       "failures": []
     },
     {
-      "unit": "bundle/test package-builder/pre-release/pre-release",
+      "unit": "package-builder/atomic/pre-release-program/program",
       "ok": true,
       "tests": {
         "passed": 7,
@@ -254,7 +267,7 @@
       "failures": []
     },
     {
-      "unit": "bundle/test package-builder/documentation/info-in-situ",
+      "unit": "package-builder/atomic/documentation-info/info",
       "ok": true,
       "tests": {
         "passed": 1,
@@ -267,7 +280,7 @@
       "failures": []
     },
     {
-      "unit": "bundle/test package-builder/mrepo/mrepo-in-situ",
+      "unit": "package-builder/atomic/mrepo-instance/instance",
       "ok": true,
       "tests": {
         "passed": 1,

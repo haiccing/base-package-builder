@@ -1,7 +1,0 @@
-{
-  "description": "The package as released into a running mrepo: its info and its mrepo side there, skipped without one.",
-  "tests": [
-    "package-builder/documentation/info-in-situ",
-    "package-builder/mrepo/mrepo-in-situ"
-  ]
-}

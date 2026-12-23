@@ -1,76 +1,4 @@
 {
-  "package/assemble": {
-    "protocol": "package",
-    "action": "assemble",
-    "input": "package",
-    "output": "message",
-    "handler": "pear-full-square/base-package-builder/assemble",
-    "build": true,
-    "runtime": false
-  },
-  "package/bundle": {
-    "protocol": "package",
-    "action": "bundle",
-    "input": "package",
-    "output": "message",
-    "handler": "pear-full-square/base-package-builder/bundle",
-    "build": true,
-    "runtime": false
-  },
-  "package/test": {
-    "protocol": "package",
-    "action": "test",
-    "input": "packages",
-    "output": "message",
-    "handler": "pear-full-square/base-package-builder/test",
-    "build": true,
-    "runtime": false
-  },
-  "package/diff": {
-    "protocol": "package",
-    "action": "diff",
-    "input": "package",
-    "output": "message",
-    "handler": "pear-full-square/base-package-builder/diff",
-    "build": true,
-    "runtime": false
-  },
-  "package/base-update": {
-    "protocol": "package",
-    "action": "base-update",
-    "input": "folder",
-    "output": "message",
-    "handler": "pear-full-square/base-package-builder/baseUpdate",
-    "build": true,
-    "runtime": false
-  },
-  "package/module-update": {
-    "protocol": "package",
-    "action": "module-update",
-    "input": "folder",
-    "output": "message",
-    "handler": "pear-full-square/base-package-builder/moduleUpdate",
-    "build": true,
-    "runtime": false
-  },
-  "bundle/compare": {
-    "protocol": "bundle",
-    "action": "compare",
-    "input": "bundles",
-    "output": "message",
-    "handler": "pear-full-square/base-package-builder/compare",
-    "build": true,
-    "runtime": false
-  },
-  "bundle/validate": {
-    "protocol": "bundle",
-    "action": "validate",
-    "input": "bundle",
-    "output": "message",
-    "handler": "pear-full-square/base-package-builder/validate",
-    "build": true,
-    "runtime": false
-  },
   "bundle/base-diff": {
     "protocol": "bundle",
     "action": "base-diff",
@@ -89,12 +17,120 @@
     "build": true,
     "runtime": false
   },
+  "bundle/compare": {
+    "protocol": "bundle",
+    "action": "compare",
+    "input": "bundles",
+    "output": "message",
+    "handler": "pear-full-square/base-package-builder/compare",
+    "build": true,
+    "runtime": false
+  },
   "bundle/module-push": {
     "protocol": "bundle",
     "action": "module-push",
     "input": "bundle",
     "output": "message",
     "handler": "pear-full-square/base-package-builder/modulePush",
+    "build": true,
+    "runtime": false
+  },
+  "bundle/test": {
+    "protocol": "bundle",
+    "action": "test",
+    "input": "name",
+    "output": "report",
+    "handler": "pear-full-square/base-package-builder-test/runBag",
+    "build": true,
+    "runtime": false
+  },
+  "bundle/validate": {
+    "protocol": "bundle",
+    "action": "validate",
+    "input": "bundle",
+    "output": "message",
+    "handler": "pear-full-square/base-package-builder/validate",
+    "build": true,
+    "runtime": false
+  },
+  "package/assemble": {
+    "protocol": "package",
+    "action": "assemble",
+    "input": "package",
+    "output": "message",
+    "handler": "pear-full-square/base-package-builder/assemble",
+    "build": true,
+    "runtime": false
+  },
+  "package/base-update": {
+    "protocol": "package",
+    "action": "base-update",
+    "input": "folder",
+    "output": "message",
+    "handler": "pear-full-square/base-package-builder/baseUpdate",
+    "build": true,
+    "runtime": false
+  },
+  "package/bundle": {
+    "protocol": "package",
+    "action": "bundle",
+    "input": "package",
+    "output": "message",
+    "handler": "pear-full-square/base-package-builder/bundle",
+    "build": true,
+    "runtime": false
+  },
+  "package/create-module": {
+    "protocol": "package",
+    "action": "create-module",
+    "input": "package",
+    "output": "message",
+    "handler": "pear-full-square/base-package-builder/createModule",
+    "build": true,
+    "runtime": false
+  },
+  "package/diff": {
+    "protocol": "package",
+    "action": "diff",
+    "input": "package",
+    "output": "message",
+    "handler": "pear-full-square/base-package-builder/diff",
+    "build": true,
+    "runtime": false
+  },
+  "package/module-update": {
+    "protocol": "package",
+    "action": "module-update",
+    "input": "folder",
+    "output": "message",
+    "handler": "pear-full-square/base-package-builder/moduleUpdate",
+    "build": true,
+    "runtime": false
+  },
+  "package/test": {
+    "protocol": "package",
+    "action": "test",
+    "input": "packages",
+    "output": "message",
+    "handler": "pear-full-square/base-package-builder/test",
+    "build": true,
+    "runtime": false
+  },
+  "test/run": {
+    "protocol": "test",
+    "action": "run",
+    "input": "uri",
+    "output": "report",
+    "handler": "pear-full-square/base-package-builder-test/run",
+    "build": true,
+    "runtime": false
+  },
+  "test/run-bag": {
+    "protocol": "test",
+    "action": "run-bag",
+    "input": "name",
+    "output": "report",
+    "handler": "pear-full-square/base-package-builder-test/runBag",
     "build": true,
     "runtime": false
   }

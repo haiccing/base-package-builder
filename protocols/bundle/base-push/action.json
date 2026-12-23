@@ -1,0 +1,7 @@
+{
+  "handler": "pear-full-square/base-package-builder/basePush",
+  "build": true,
+  "runtime": false,
+  "input": "bundle",
+  "output": "message"
+}

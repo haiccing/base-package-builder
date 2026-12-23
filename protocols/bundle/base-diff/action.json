@@ -1,0 +1,7 @@
+{
+  "handler": "pear-full-square/base-package-builder/baseDiff",
+  "build": true,
+  "runtime": false,
+  "input": "bundle",
+  "output": "message"
+}

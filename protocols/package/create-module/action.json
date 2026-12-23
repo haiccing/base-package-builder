@@ -1,0 +1,7 @@
+{
+  "handler": "pear-full-square/base-package-builder/createModule",
+  "build": true,
+  "runtime": false,
+  "input": "package",
+  "output": "message"
+}

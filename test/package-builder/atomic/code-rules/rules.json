@@ -1,0 +1,6 @@
+{
+  "handler": "pear-full-square/base-package-builder-test/script",
+  "input": {
+    "file": "modules/pear-full-square/pkgm-base-check/validate/code.test.js"
+  }
+}
