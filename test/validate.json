@@ -1,9 +1,0 @@
-{
-  "description": "The package on its own, in a floating instance: its info, its code, its mrepo side and its structure check without problems; and every test of its own, found in test/specific/.",
-  "tests": [
-    "info",
-    "code",
-    "mrepo",
-    "package"
-  ]
-}

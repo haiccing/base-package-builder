@@ -10,9 +10,7 @@ The checks a package runs on itself: its code, the integrity of its mrepo side, 
 
 ## Units
 
-- **Four units**: every package carrying it gets four units from its dispatcher.
-- **validate**: `/test/code`, `/test/mrepo` and `/test/package`, in its `validate`.
-- **validate-in-situ**: `/test/mrepo-in-situ`, in its `validate-in-situ`.
+- **Its tests in the builder's bags**: `package-builder/code/code`, `package-builder/mrepo/mrepo`, `package-builder/package/package` and `package-builder/package/ignored`, in `build`; `package-builder/mrepo/mrepo-in-situ`, in `release`.
 - **On itself**: each package runs them on itself; what is not yet run in a package: `pending`.
 
 ## Code rules
@@ -41,13 +39,13 @@ The checks a package runs on itself: its code, the integrity of its mrepo side, 
 
 - **Files**: its README, its LICENSE, its `package.json`, the folder its test report goes in.
 - **No pin**: none asked for, an old one left alone.
-- **Two layouts**: split, the generic tests in `test/generic/` and its own in `test/specific/`; or mixed, each in `test/` itself.
-- **Sets**: `validate`, `validate-in-situ` and `full`, the generic tests in the sets they belong to.
-- **Split sets**: split, its own named in none, found in `test/specific/`.
-- **A folder for every test**: each test, the generic ones too, a folder with its `run.js` and README.
-- **Its own tests**: at least one, always; their names are the package's, never a generic test's.
-- **Nothing specific**: where nothing is specific to the package, a dummy that says so, an explicit decision.
-- **deployed**: a package with a `deploy.js`, it provides `deploy`, has one named `deployed`, deployed in an install of its own.
+- **One layout**: a folder per package, `test/<family>/`, its repository's name without `base-`, holding `atomic/` and `composite/`; `test/generic/`, `test/specific/`, a test in `test/` itself and a set file refused.
+- **Composites**: each `composite/<name>.json` with a description and its tests, naming existing bags and tests by URI.
+- **A folder for every test**: each test a folder in its subject's folder, with its `run.js` and README; a subject with no test refused.
+- **Its pages**: a subject's README lists its tests, a line each; a test's README its tests' titles, a line each, read from the `*.test.js` its `run.js` runs, or, running none, what it runs.
+- **What it provides, tested**: a package providing protocols, a program, hooks, a list or a `deploy.js` has at least one test in its own folder; a package providing nothing of its own needs no folder of its own.
+- **deployed**: a package with a `deploy.js`, it provides `deploy`, has a test named `deployed` in any subject of its own folder, deployed in an install of its own.
+- **Nothing ignored**: no file in the package that git ignores, `modules/node_modules/` allowed where a `.gitignore` ignores it, by design; the `ignored` test (`validate/`).
 
 ## Tests
 

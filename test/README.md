@@ -1,21 +1,25 @@
 # test/
 
-A structural component, the builder's: the package's tests, a folder each.
+A structural component, the builder's: the package's tests, a folder per package, each its bags and its composites.
 
 ## Links
 
-- [generic](generic/): The generic tests, a folder each, the same in every package.
-- [specific](specific/): The one-package tools' own tests: its program, its handlers and its dispatcher, run on stand-in packages.
+- [package-builder](package-builder/): The builder's tests, every package's from its base: its bags and its composites.
 
-## Tests
+## Layout
 
-- **generic**: the tests every package has, the builder's.
-- **specific**: the package's own, a folder it declares owned.
-- **run.js**: the builder's generic runner, running a set through the package's `main.js`, its report written only when the set fails.
+- **A folder per package**: `test/<family>/`, its repository's name without `base-`, the one folder a package owns here; a base's brought whole by its base update.
+- **atomic/**: the bags, a folder a subject, what is tested, a folder a test within it.
+- **composite/**: the composites, a file each, `<name>.json`, a union of bags and tests named by URI.
+- **run.js**: the builder's runner, running a name or a URI through the package's `main.js`, `build` by default.
 
-## Sets
+## Names
 
-- **validate**: `info`, `code`, `mrepo`, `package`, and every test in `specific/` but the in-situ ones.
-- **validate-in-situ**: `info-in-situ`, `mrepo-in-situ`, and every `specific/` test named `<name>-in-situ`, run in a running mrepo.
-- **full**: `validate`'s tests and `modules`.
-- **Specific tests in no set**: the dispatcher finds each folder in `specific/`.
+- **A test**: `<family>/<subject>/<test>`, `package-builder/code/code`.
+- **A bag**: `<family>/<subject>`, its tests.
+- **A composite**: run by its name, `bundle/test full`, its form `package-builder/composite/`'s.
+
+## Pages
+
+- **A subject's page**: its glossary, in `## Tests` its tests a line each, `- **<test>**: <what it tests>`.
+- **A test's page**: in `## Tests` its tests' titles a line each, `- <title>`, as its `*.test.js` names them, a carried module's where its code is one; a test whose `run.js` runs no `*.test.js`, what it runs, a line each.

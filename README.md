@@ -7,7 +7,7 @@ The one-package tools: a package assembled, bundled and pre-released, its action
 - [dispatcher](dispatcher/): The dispatcher's code: a package's `main.js` and what it imports, the same in every package.
 - [handlers](handlers/): A structural component, the builder's: a package's actions joined to their handlers.
 - [protocols](protocols/): This package's protocols, one page per context, the key `<protocol>/<action>` the path of its action's page.
-- [test](test/): A structural component, the builder's: the package's tests, a folder each.
+- [test](test/): A structural component, the builder's: the package's tests, a folder per package, each its bags and its composites.
 - [test-reports](test-reports/): A structural component, the builder's: the proof that the package's tests were run and passed.
 - [modules](modules/): The package's code: its modules and the third-party code they use.
 - [howto](howto/): How each pattern of the base family is implemented: a how-to a pattern, its steps as typed commands.
@@ -73,8 +73,8 @@ is for.
 | `types/` | declares core types: AVRO, a file each (`<name>.avsc`, a declared variant at any depth below its base's folder, `<variant>/<name>.avsc`), the type's base schema, named by its URI, `<org>/<package>/<name>`, a `doc` on it and on every field; a `README.md` beside them, a line each; checked in a test of the package's own (`base-docs-avro`, "In a package"; the how-to `types`) |
 | `schemas/` | carries schemas: AVRO, a file each (`<name>.json`), named by its URI, `<org>/<package>/<name>`, its AVRO fullname by the data-name mapping; sealed in its bundle; the first build's form, no longer registered at deploy, a package brought to schemas declares `types/` (`base-docs-avro`, "In a package") |
 | `howto/` | has how-tos: what can be done with it, a folder each (`<name>/`): its README the how-to, what it does and why, and its script, `steps.haicc`, its steps as typed after `haicc` with what each answers (`# expect:`), run where it is installed (`howto/run`), shown in the page's `## Steps` at info extraction; one at the machine or in development an `sh` procedure instead, its page saying so; a pattern's how-to names it, `Pattern: <name>` (the how-to `howto`); pages of the package, read with `info` |
-| `test/` | has tests and test sets |
-| `test-reports/` | holds the proof that its tests passed: a folder per test set, its last run's report |
+| `test/` | has its tests: a folder per package, its bags and its composites |
+| `test-reports/` | holds the proof that its tests passed: a folder per name run, its last run's report |
 | `<name>/` | holds a further unit, by its URI part name |
 | `example/` | has examples |
 | `README.md` | says what it is; a page of an mrepo's info |
@@ -94,8 +94,8 @@ is for.
   `bundle/run`), `deploy.js` (the package unpacking itself,
   `bundle/deploy`), `handlers/` (its actions, by its mapping; `protocol.js`
   meanwhile).
-- A collection folder (`test/`, `example/`) holds units, a folder each;
-  it is not a unit itself.
+- A collection folder (`example/`) holds units, a folder each; it is not
+  a unit itself.
 - Examples in `example/<name>/`, never a reference to another package.
 - A package unpacks itself: what it puts in place is its `deploy.js`'s,
   from its own copies; the boot only places its bundle and calls it.
@@ -108,7 +108,7 @@ is for.
   what it needs to come up as an mrepo, its list (the packages it runs
   with, itself last) and its runtime config; deployed, its resources are
   reached and its tests run in it
-  (`runtime/run . packages/<org>/<package>/test/<set>`; the how-to
+  (`runtime/run . packages/<org>/<package>/test/release`; the how-to
   `test-in-situ`, `base-package-runtime`). A rule for what is written
   from now on: of today's packages, those with a list are deployable
   (the components, the solution, `base-package-runtime`, `-service`,
@@ -118,9 +118,9 @@ is for.
   component or a solution with a package reads its list for the
   packages it needs with it; a package bringing variants has their
   type's package in it (`base-docs-vision`, "Type system").
-- **Validation tests that run in situ**: its `validate-in-situ` set, run
+- **Validation tests that run in situ**: its `release` composite, run
   in the running mrepo by a request, used to validate system health;
-  beside the two generic ones (its info, its mrepo side), a test of what
+  beside the two its base gives (its info, its mrepo side), a test of what
   the package itself provides there. Safe to run at any time: it leaves
   the install as it found it, or does only what is idempotent. From
   package to package, as each is schema enabled, not all at once, to
@@ -194,7 +194,7 @@ with `info/get` by its keywords. Its shape:
 10. **No link to a report file**: what is tested must not depend on a
     report (a package's content hash leaves its reports out).
 
-The generic `info` test checks them in every package
+The info test, `package-builder/documentation/info`, checks them in every package
 (`mrepo-base-info`).
 
 ### Schemas
@@ -300,7 +300,7 @@ line or right above it: `// log: ...`, `// catch: ...`, `// console: ...`,
   "main": "run.js",
   "modules": ["<org>/<module>"],
   "base": "haiccing/base-package-builder",
-  "owns": ["handlers/mapping/", "test/specific/"],
+  "owns": ["handlers/mapping/", "test/package-example/"],
   "principal": ["<org>/<module>"],
   "scripts": { "test": "bare test/run.js" },
   "status": "active",
@@ -384,7 +384,7 @@ bare <package>.bundle [target] [arguments]
 ```
 
 The target first: an entry, `<protocol>/<action>` (`bare
-<package>.bundle bundle/test validate`; `pear-full-square/base-package-builder`, "Protocols and handlers"), or meanwhile
+<package>.bundle bundle/test build`; `pear-full-square/base-package-builder`, "Protocols and handlers"), or meanwhile
 a `/` form (`/run`, `/deploy <folder>`, `/protocol` its module's
 exports, `/test/...`), anything else the program's, as before. From its
 folder, the same: `bare main.js [target] [arguments]`. Imported, a bundle runs nothing: a runtime takes

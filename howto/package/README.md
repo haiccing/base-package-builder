@@ -19,19 +19,19 @@ $EDITOR <org>/<new>/package.json <org>/<new>/README.md
 bare base-package-builder.bundle package/base-update <org>/<new> --base=<base's repository>
 # its principal module, in its repository beside its LICENSE, a workspace of the root
 $EDITOR pear-full-square/<module>/package.json pear-full-square/<module>/README.md pear-full-square/<module>/index.js package.json
-# its own tests: test/specific/, a folder it owns, a folder a test (README, run.js, a *.test.js)
-$EDITOR <org>/<new>/test/specific/README.md <org>/<new>/test/specific/<test>/README.md <org>/<new>/test/specific/<test>/run.js <org>/<new>/test/specific/<test>/<test>.test.js
+# its own tests: test/<family>/, a folder it owns, a bag a subject, a folder a test (README, run.js, a *.test.js), its composites
+$EDITOR <org>/<new>/test/<family>/README.md <org>/<new>/test/<family>/atomic/README.md <org>/<new>/test/<family>/atomic/<subject>/README.md <org>/<new>/test/<family>/atomic/<subject>/<test>/README.md <org>/<new>/test/<family>/atomic/<subject>/<test>/run.js <org>/<new>/test/<family>/atomic/<subject>/<test>/<test>.test.js <org>/<new>/test/<family>/composite/README.md <org>/<new>/test/<family>/composite/build.json <org>/<new>/test/<family>/composite/full.json
 # its mapping: handlers/mapping/, a folder it owns
 $EDITOR <org>/<new>/handlers/mapping/mapping.json
 # assembled: modules/, main.js, include.js and the menus
 bare base-package-builder.bundle package/assemble <org>/<new>
-# the check: its pre-release, built, its full set run, its report written
+# the check: its pre-release, built, full run, its report written
 bare base-package-builder.bundle package/test <org>/<new>
 ```
 
 ## Notes
 
-- **Its own test**: at least one, in `test/specific/`, named in no set: a package tests what it provides.
+- **Its own tests**: in `test/<family>/`, its repository's name without `base-`, named in its own `build` and `full`, and in `release` where one needs a running mrepo, skipped without one: a package tests what it provides.
 - **Its repositories**, the package's and its principal module's, are created by a person, each with its `LICENSE`.
 - **The base folders never edited for itself**: a package-specific change goes into a folder it declares owned.
 - **Fully qualified**: a package is named `<org>/<package>` everywhere, its organisation `haiccing` or a platform's (`base-docs-haicc`, "Platforms").

@@ -1,6 +1,6 @@
 # package/test
 
-A package pre-released: its `full` set run from its bundle, its report written into the package.
+A package pre-released: its `full` composite run from its bundle, its report written into the package.
 
 ## Request
 

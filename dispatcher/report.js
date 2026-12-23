@@ -1,11 +1,12 @@
 // A test run's report rendered to read, and a failure's line: the report's
 // format, its one home (dispatcher/README.md), imported by main.js, the
-// one writer of a set's report (test-reports/<set>/<set>.json and
-// <set>.md, render's text from the JSON, never by hand).
+// one writer of a name's report (test-reports/<name>/<name>.json and
+// <name>.md, render's text from the JSON, never by hand).
 //   { package, content, bare, date, set, ok, units }
 //     content   the bundle's content it certifies, the pre-release's; a
 //               development run has none
-//     units     each unit of the set: its tests, its asserts, its failures
+//     set       the name run: a composite, a bag or a test by its URI
+//     units     each unit of the name run: its tests, its asserts, its failures
 
 // A failure in a line: its test, then each failed assert with its values; a
 // test that ended with no result said; an older report's text as it is.
@@ -13,7 +14,7 @@ export const failureLine = f => typeof f === 'string' ? f : [f.test, ...(f.died 
 
 // The report to read, from the report: Markdown, a sentence, an overview
 // table, a table of the units, the failures when there are any; its last
-// sentence names its <set>.json and who wrote it, read from content: the
+// sentence names its <name>.json and who wrote it, read from content: the
 // pre-release with it, a development run without.
 export function render (r) {
   const units = r.units ?? []
@@ -28,13 +29,13 @@ export function render (r) {
     `# Test report: ${r.package}`,
     '',
     r.ok
-      ? `The package passed its \`${r.set}\` set: all ${units.length} units, ${tp} of ${tt} tests and ${ap} of ${at} asserts.`
-      : `The package did not pass its \`${r.set}\` set: ${passed} of ${units.length} units passed, ${tp} of ${tt} tests and ${ap} of ${at} asserts.`,
+      ? `The package passed its \`${r.set}\`: all ${units.length} units, ${tp} of ${tt} tests and ${ap} of ${at} asserts.`
+      : `The package did not pass its \`${r.set}\`: ${passed} of ${units.length} units passed, ${tp} of ${tt} tests and ${ap} of ${at} asserts.`,
     '',
     '| | |',
     '|---|---|',
     `| Package | \`${r.package}\` |`,
-    `| Set | \`${r.set}\` |`,
+    `| Name | \`${r.set}\` |`,
     `| Result | ${r.ok ? 'passed' : 'failed'} |`,
     `| Units | ${passed} of ${units.length} passed |`,
     `| Tests | ${tp} of ${tt} passed |`,

@@ -10,4 +10,4 @@ The dispatcher's code: a package's `main.js` and what it imports, the same in ev
 ## Usage
 
 - **A base folder**: the builder's, every package carrying its own copy by its base update.
-- **Its tests**: the builder's own, in `test/specific/`.
+- **Its tests**: the builder's, `package-builder/dispatcher`.

@@ -6,7 +6,7 @@ The context of a package: built from its copy, brought up to its base and module
 
 - [assemble](assemble/): A package finished: its modules, its dispatcher, its include file and its pages' menus.
 - [bundle](bundle/): A package written as a Bare bundle into a sources folder.
-- [test](test/): A package pre-released: its `full` set run from its bundle, its report written into the package.
+- [test](test/): A package pre-released: its `full` composite run from its bundle, its report written into the package.
 - [diff](diff/): A package against its release bundle, file by file.
 - [base-update](base-update/): A package brought up to its base, from sources.
 - [module-update](module-update/): A package's modules brought up to their repositories, from sources.
@@ -15,4 +15,4 @@ The context of a package: built from its copy, brought up to its base and module
 
 - **Package**: a repository copy, its build state: its own files, its base folders and its carried modules.
 - **Assembled**: its generated output written: `modules/`, `main.js`, `include.js`, every page's `## Links`.
-- **Pre-release**: its `full` set run from its bundle, its report its proof.
+- **Pre-release**: its `full` composite run from its bundle, its report its proof.

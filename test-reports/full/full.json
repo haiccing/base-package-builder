@@ -1,52 +1,13 @@
 {
   "package": "haiccing/base-package-builder",
-  "content": "d19bbbe57960c38d5870b82b7eb32e9800a0ff0923809c10f2120b245fa1a394",
+  "content": "95336e91e98afac77c49f79937de04508396eb1d9b43416da00b7b497024196d",
   "bare": "v1.40.2",
-  "date": "2026-12-22T17:05:04.108Z",
+  "date": "2026-12-23T05:49:36.714Z",
   "set": "full",
   "ok": true,
   "units": [
     {
-      "unit": "bundle/test dispatcher",
-      "ok": true,
-      "tests": {
-        "passed": 33,
-        "total": 33
-      },
-      "asserts": {
-        "passed": 248,
-        "total": 248
-      },
-      "failures": []
-    },
-    {
-      "unit": "bundle/test handlers",
-      "ok": true,
-      "tests": {
-        "passed": 5,
-        "total": 5
-      },
-      "asserts": {
-        "passed": 18,
-        "total": 18
-      },
-      "failures": []
-    },
-    {
-      "unit": "bundle/test pre-release",
-      "ok": true,
-      "tests": {
-        "passed": 7,
-        "total": 7
-      },
-      "asserts": {
-        "passed": 28,
-        "total": 28
-      },
-      "failures": []
-    },
-    {
-      "unit": "bundle/test info",
+      "unit": "bundle/test package-builder/documentation/info",
       "ok": true,
       "tests": {
         "passed": 1,
@@ -59,7 +20,7 @@
       "failures": []
     },
     {
-      "unit": "bundle/test code",
+      "unit": "bundle/test package-builder/code/code",
       "ok": true,
       "tests": {
         "passed": 1,
@@ -72,20 +33,20 @@
       "failures": []
     },
     {
-      "unit": "bundle/test mrepo",
+      "unit": "bundle/test package-builder/package/ignored",
       "ok": true,
       "tests": {
         "passed": 1,
         "total": 1
       },
       "asserts": {
-        "passed": 1,
-        "total": 1
+        "passed": 2,
+        "total": 2
       },
       "failures": []
     },
     {
-      "unit": "bundle/test package",
+      "unit": "bundle/test package-builder/package/package",
       "ok": true,
       "tests": {
         "passed": 1,
@@ -231,12 +192,90 @@
       "unit": "bundle/test modules/pear-full-square/pkgm-base-check",
       "ok": true,
       "tests": {
+        "passed": 37,
+        "total": 37
+      },
+      "asserts": {
+        "passed": 139,
+        "total": 139
+      },
+      "failures": []
+    },
+    {
+      "unit": "bundle/test package-builder/mrepo/mrepo",
+      "ok": true,
+      "tests": {
+        "passed": 1,
+        "total": 1
+      },
+      "asserts": {
+        "passed": 1,
+        "total": 1
+      },
+      "failures": []
+    },
+    {
+      "unit": "bundle/test package-builder/dispatcher/dispatcher",
+      "ok": true,
+      "tests": {
         "passed": 33,
         "total": 33
       },
       "asserts": {
-        "passed": 129,
-        "total": 129
+        "passed": 253,
+        "total": 253
+      },
+      "failures": []
+    },
+    {
+      "unit": "bundle/test package-builder/handlers/handlers",
+      "ok": true,
+      "tests": {
+        "passed": 5,
+        "total": 5
+      },
+      "asserts": {
+        "passed": 18,
+        "total": 18
+      },
+      "failures": []
+    },
+    {
+      "unit": "bundle/test package-builder/pre-release/pre-release",
+      "ok": true,
+      "tests": {
+        "passed": 7,
+        "total": 7
+      },
+      "asserts": {
+        "passed": 28,
+        "total": 28
+      },
+      "failures": []
+    },
+    {
+      "unit": "bundle/test package-builder/documentation/info-in-situ",
+      "ok": true,
+      "tests": {
+        "passed": 1,
+        "total": 1
+      },
+      "asserts": {
+        "passed": 0,
+        "total": 0
+      },
+      "failures": []
+    },
+    {
+      "unit": "bundle/test package-builder/mrepo/mrepo-in-situ",
+      "ok": true,
+      "tests": {
+        "passed": 1,
+        "total": 1
+      },
+      "asserts": {
+        "passed": 0,
+        "total": 0
       },
       "failures": []
     }
