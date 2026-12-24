@@ -1,5 +1,6 @@
 // rules: the code rules on a module, or on a package's own code
-// (README.md beside it). Mechanical: structure, imports, references; and,
+// (README.md beside it). Mechanical: structure, imports, references, what
+// throws on Bare (in every .js file, tests among them); and,
 // in a module's own code (its tests aside), how it logs and how it handles
 // what goes wrong: read from the code, not run.
 import { readFileSync, readdirSync, statSync, existsSync } from 'bare-fs'
@@ -8,7 +9,15 @@ import { join, dirname, resolve, relative, sep } from 'bare-path'
 const SPEC = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+|\brequire\s*\(\s*)(['"])([^'"\n]+)\1/g
 const TRANSIENT = /(?<![\w/-])(docs\/(design|guides|rules)|steps\/\d)[\w./-]*|[\w.-]*dev-env-\d[\w.-]*|\bdev(?:elopment)?[ -]repo(?:sitor(?:y|ies))?\b/gi
 
-// --- logging and handling ---
+// A variable of the environment deleted, however it is spaced, broken over
+// lines, chained (?.) or in parentheses as a whole, env by name or in
+// brackets. A method named delete (map.delete(...)) is not it: its dot on the
+// same line, or ending the line before, where a line with a slash may end in
+// a comment, its full stop no method's dot.
+const UNSET = /delete(?<!(?:[\w$#]|\.[^\S\n]*|^[^\n/]*\.\s*)delete)[\s(]+(?:globalThis\s*\??\.\s*)?process\s*(?:\??\.\s*env\b|(?:\?\.\s*)?\[\s*(['"`])env\1\s*\])\s*(?:\??\.\s*[\w$]|(?:\?\.\s*)?\[)/gm
+const JS = /\.(c|m)?js$/
+
+// --- remarks ---
 // What is decided in the code is said there, in a remark on the line, or
 // in the comment lines right above it: `// <kind>: <why>`.
 const remarked = (lines, n, kind) => {
@@ -17,6 +26,17 @@ const remarked = (lines, n, kind) => {
   return false
 }
 const lineOf = (text, index) => text.slice(0, index).split('\n').length - 1
+
+// What throws on Bare, in one file's text: [{ check, detail }]. Read as
+// text, a string or a comment too: a line that must hold it says why
+// (// bare:).
+function checkBare (text) {
+  const lines = text.split('\n')
+  return [...text.matchAll(UNSET)].map(m => lineOf(text, m.index)).filter(n => !remarked(lines, n, 'bare'))
+    .map(n => ({ check: 'bare', detail: `line ${n + 1}: delete of a process.env variable: a TypeError on Bare (os.unsetEnv of bare-os; or say why here: // bare: <why>)` }))
+}
+
+// --- logging and handling ---
 // The block opened by the brace at `open`: its text, braces matched
 // (strings and templates balance their own, near enough for a check).
 function block (text, open) {
@@ -125,7 +145,7 @@ export function jsFiles (dir) {
     if (n === 'node_modules' || n.startsWith('.')) continue
     const p = join(dir, n)
     if (statSync(p).isDirectory()) out.push(...jsFiles(p))
-    else if (/\.(c|m)?js$/.test(n)) out.push(p)
+    else if (JS.test(n)) out.push(p)
   }
   return out
 }
@@ -161,6 +181,7 @@ export function checkModule (dir, { modules = [] } = {}) {
     }
     const refs = [...new Set(text.match(TRANSIENT) ?? [])]
     if (refs.length) at(file, 'transient', refs.join(', '))
+    for (const p of checkBare(text)) at(file, p.check, p.detail)
     if (!isTest(relative(dir, file).split(sep).join('/'))) for (const p of checkText(text)) at(file, p.check, p.detail)
   }
   return problems
@@ -180,13 +201,17 @@ function textFiles (dir) {
 }
 
 // The rules on a package's own files (its entry points, its test runners,
-// its READMEs, its scripts): references only; it reaches its modules by
-// path, as it must. Self-contained: nothing of where it was made.
+// its READMEs, its scripts): references, and in its .js files what throws
+// on Bare; not the imports: it reaches its modules by path, as it must.
+// Self-contained: nothing of where it was made.
 export function checkPackage (dir) {
   const problems = []
   for (const file of textFiles(dir).filter(f => { const r = relative(dir, f).split(sep)[0]; return r !== 'modules' && r !== 'test-reports' })) {
-    const refs = [...new Set(readFileSync(file, 'utf8').match(TRANSIENT) ?? [])]
-    if (refs.length) problems.push({ file: relative(dir, file).split(sep).join('/'), check: 'transient', detail: refs.join(', ') })
+    const name = relative(dir, file).split(sep).join('/')
+    const text = readFileSync(file, 'utf8')
+    const refs = [...new Set(text.match(TRANSIENT) ?? [])]
+    if (refs.length) problems.push({ file: name, check: 'transient', detail: refs.join(', ') })
+    if (JS.test(file)) for (const p of checkBare(text)) problems.push({ file: name, ...p })
   }
   return problems
 }

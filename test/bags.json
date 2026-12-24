@@ -46,5 +46,8 @@
   ],
   "release": [
     "package-builder/composite/release"
+  ],
+  "see-also-rules": [
+    "package-builder/atomic/see-also-rules"
   ]
 }

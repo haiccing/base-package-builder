@@ -6,11 +6,11 @@ The builder's actions tested through its dispatcher.
 
 - **actions**: the builder's actions run through its own dispatcher.
 
-`bundle/compare`, `package/diff` and `bundle/validate`, each run through
-the package's `main.js`, imported in the test, with an `exec` of the
-test's own, on fixture bundles it writes: a stand-in package carrying a
-module, assembled from a stand-in root, bundled as its release,
-a file of its own changed, bundled again as its build.
+## actions checks
+
+- **Through the mapping**: `bundle/compare`, `package/diff` and `bundle/validate` asked of the package's `main.js`, so its mapping and its handlers are tested together.
+- **On a package that changed**: a stand-in's release and its later build, so there is something to tell apart.
+- **Its set-up**: in the comments of its file, `actions.test.js`.
 
 ## actions tests
 

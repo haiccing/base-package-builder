@@ -109,3 +109,9 @@ its `commission`, and runs the requests in turn. It names no protocol
 itself.
 
 It runs until it is stopped: a parent's teardown stops its child's.
+
+## See also
+
+- [commission](../../howto/package-builder/commission/): A package's commission and decommission: what its mrepo does once deployed, and before its teardown.
+- [hooks](../../howto/package-builder/hooks/): Hooks: the commands an mrepo runs on a status transition, a file a transition.
+- [service](../../howto/package-builder/service/): A service-managed mrepo: its state booted, initialised, started, moved by the service protocol.

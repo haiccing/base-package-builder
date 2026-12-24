@@ -368,3 +368,12 @@ of, in order.
    (`exec.runtime.link`); its link in the parent's links'
    index (`mrepo/links`). In fact first, committed, then completed as
    the deploy goes on.
+
+## Known issues
+
+- **Known issue**: dormant.
+
+## See also
+
+- [layer](../howto/package-builder/layer/): A layer of its own: a package bringing a branch of the mrepo beyond the common ones.
+- [mrepo-definition](../howto/package-builder/mrepo-definition/): A package that defines an mrepo: its list, the packages that mrepo is made of.

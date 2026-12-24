@@ -5,6 +5,9 @@ The tests of base-package-builder-test, a folder each.
 ## Links
 
 - [structure](structure/)
+- [pages](pages/)
+- [known-issues](known-issues/)
+- [agent](agent/)
 - [by-agent](by-agent/)
 - [report](report/)
 - [run](run/)

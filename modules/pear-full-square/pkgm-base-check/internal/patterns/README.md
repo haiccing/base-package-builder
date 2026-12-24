@@ -7,6 +7,8 @@ Reads which patterns a package implements and which how-tos cover them: the impl
 - **A pattern**: a way of building that has been done before: a protocol package, a component, a layer of its own, hooks, a package unpacking itself, `unpack`, a `deploy.js`.
 - **Read from files**: each is read from a package's files.
 - **A how-to**: names the pattern it covers in one line, `Pattern: <name>`.
+- **Where a how-to is**: `howto/<package>/<name>/`, or `howto/<name>/`, the form before, in packages not yet moved.
+- **A runnable how-to**: one with a `steps.haicc` beside its page, the pattern `howto`.
 - **A problem**: a pattern implemented with no how-to.
 
 ## Signature

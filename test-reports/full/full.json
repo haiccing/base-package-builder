@@ -1,8 +1,8 @@
 {
   "package": "haiccing/base-package-builder",
-  "content": "85bd18c83a6548282443d3a37879ad216485d6b4ed43b5bd7d341199bca4a3d3",
+  "content": "e1615e714a30020cf37c3b30a8bc16d0a35e2dfb590602a9766c91458bee4fc9",
   "bare": "v1.40.2",
-  "date": "2026-12-23T16:51:07.047Z",
+  "date": "2026-12-24T10:43:42.839Z",
   "set": "full",
   "ok": true,
   "units": [
@@ -23,12 +23,12 @@
       "unit": "package-builder/atomic/documentation-pages/pages",
       "ok": true,
       "tests": {
-        "passed": 1,
-        "total": 1
+        "passed": 199,
+        "total": 199
       },
       "asserts": {
-        "passed": 2,
-        "total": 2
+        "passed": 199,
+        "total": 199
       },
       "failures": []
     },
@@ -59,28 +59,15 @@
       "failures": []
     },
     {
-      "unit": "package-builder/atomic/mrepo-folder/folder",
-      "ok": true,
-      "tests": {
-        "passed": 1,
-        "total": 1
-      },
-      "asserts": {
-        "passed": 1,
-        "total": 1
-      },
-      "failures": []
-    },
-    {
       "unit": "package-builder/atomic/modules-units/units/pear-full-square/base-package-builder",
       "ok": true,
       "tests": {
-        "passed": 114,
-        "total": 114
+        "passed": 140,
+        "total": 140
       },
       "asserts": {
-        "passed": 430,
-        "total": 430
+        "passed": 575,
+        "total": 575
       },
       "failures": []
     },
@@ -88,12 +75,12 @@
       "unit": "package-builder/atomic/modules-units/units/pear-full-square/base-package-builder-test",
       "ok": true,
       "tests": {
-        "passed": 44,
-        "total": 44
+        "passed": 83,
+        "total": 83
       },
       "asserts": {
-        "passed": 121,
-        "total": 121
+        "passed": 351,
+        "total": 351
       },
       "failures": []
     },
@@ -218,12 +205,12 @@
       "unit": "package-builder/atomic/modules-units/units/pear-full-square/pkgm-base-check",
       "ok": true,
       "tests": {
-        "passed": 37,
-        "total": 37
+        "passed": 39,
+        "total": 39
       },
       "asserts": {
-        "passed": 139,
-        "total": 139
+        "passed": 165,
+        "total": 165
       },
       "failures": []
     },
@@ -265,32 +252,52 @@
         "total": 28
       },
       "failures": []
+    }
+  ],
+  "knownIssues": [
+    {
+      "page": "README.md",
+      "issue": "a package that declares `handlers/mapping/` owned keeps its hand-written mapping, its bases' entries hidden, until it is brought to records."
     },
     {
-      "unit": "package-builder/atomic/documentation-info/info",
-      "ok": true,
-      "tests": {
-        "passed": 1,
-        "total": 1
-      },
-      "asserts": {
-        "passed": 0,
-        "total": 0
-      },
-      "failures": []
+      "page": "README.md",
+      "issue": "the moved specification, this section and its four folders, is not yet restructured into title and summary nor brought throughout to the builder's pages, its references to other documentation packages and `example/hello/`'s layout among it."
     },
     {
-      "unit": "package-builder/atomic/mrepo-instance/instance",
-      "ok": true,
-      "tests": {
-        "passed": 1,
-        "total": 1
-      },
-      "asserts": {
-        "passed": 0,
-        "total": 0
-      },
-      "failures": []
+      "page": "README.md",
+      "issue": "the method page form here (`Signature`, `Arguments`, `Returns`, `Errors`) differs from the builder's handler pages."
+    },
+    {
+      "page": "howto/README.md",
+      "issue": "dormant."
+    },
+    {
+      "page": "mrepo/README.md",
+      "issue": "dormant."
+    },
+    {
+      "page": "protocols/package/create-module/README.md",
+      "issue": "`package/assemble` takes the modules from the root, so the new module is carried only where the root holds the package's copy."
+    },
+    {
+      "page": "test/package-builder/README.md",
+      "issue": "the `handlers-actions` and `pre-release-program` bags test the builder's own mapping and program, and fail in a derived package."
+    },
+    {
+      "page": "test/package-builder/README.md",
+      "issue": "`pkgm-base-check`'s `README.md` and `validate/README.md` name the old URIs, and its `validate/package.test.js` expects the former layout, so it fails here and no bag runs it, the packages not yet brought to this layout still doing so; until its removal."
+    },
+    {
+      "page": "test/package-builder/atomic/documentation-info/README.md",
+      "issue": "dormant."
+    },
+    {
+      "page": "test/package-builder/atomic/mrepo-folder/README.md",
+      "issue": "dormant."
+    },
+    {
+      "page": "test/package-builder/atomic/mrepo-instance/README.md",
+      "issue": "dormant."
     }
   ]
 }

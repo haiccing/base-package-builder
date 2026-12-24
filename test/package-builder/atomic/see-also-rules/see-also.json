@@ -1,0 +1,8 @@
+{
+  "handler": "pear-full-square/base-package-builder-test/byAgent",
+  "input": {
+    "request": "The rule a page's ## See also was written by: \"Place a See also link on a page only where you are highly confident that its reader needs that how-to. Link one how-to to another only where the second is needed to carry out the first. The package's own README.md counts as a page. No link is a good answer.\" A subject in common, a mention, or being useful to know is not a need. A page may need several how-tos, each judged on its own. The page is given first, then each how-to its ## See also links to, under a line === <path>. For each link say in one sentence whether you are highly confident that the page's reader needs that how-to, or, where the page is itself a how-to, that the second is needed to carry out the first, and why. Judge the links there, not whether one is missing. Then answer: FAIL if any link does not hold to the rule, naming it, PASS if every link does.",
+    "examples": "examples",
+    "linked": true
+  }
+}

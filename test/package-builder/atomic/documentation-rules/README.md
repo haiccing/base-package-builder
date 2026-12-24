@@ -13,8 +13,11 @@ The package's pages judged against the documentation rules, a page at a time.
 
 ## Its run
 
-- **In no composite**: until its test is stable, run on its own, `test/run-bag documentation-rules`.
+- **In `full`**: run at the pre-release, about three minutes; on its own, `test/run-bag documentation-rules`.
+- **Not in `build`**: the default run, during development, asks no agent.
 
 ## Its examples
 
 - **good-<n>.md, bad-<n>.md**: pages that hold the rule and pages that break it, no page of their own.
+- **A recipe**: what the reader types or writes, shown as it is to be, holds the rule: it is theirs, not a copy of the code, `good-3.md`.
+- **A rule for the reader**: a limit or a form the page's reader must keep to, said where they learn it, holds the rule, though a test checks it, `good-4.md`.

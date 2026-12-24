@@ -15,3 +15,7 @@ The package's mrepo side as built: the integrity of its `mrepo/` folder.
 ## folder tests
 
 - its mrepo side: its structure, its protocols, what it carries, none against the rules
+
+## Known issues
+
+- **Known issue**: dormant.

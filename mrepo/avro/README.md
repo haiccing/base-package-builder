@@ -48,3 +48,7 @@ folders, and the shortcuts:
   committing are a later piece of work, once the functionality runs.
 - **The design**: `base-docs-vision`, "Type system"; the boot's
   layers and stages, `base-docs-haicc`, `boot`.
+
+## See also
+
+- [variants](../../howto/package-builder/variants/): A package's setup laying variants into an mrepo's avro layer: what is at a position, by its type's URI.

@@ -11,9 +11,10 @@ The context of a package: built from its copy, brought up to its base and module
 - [base-update](base-update/): A package brought up to its base, from sources.
 - [module-update](module-update/): A package's modules brought up to their repositories, from sources.
 - [create-module](create-module/): A module set up in a package: its structure in the package's `modules/`, the package naming it.
+- [see-also](see-also/): A package's how-tos linked from the pages whose reader needs them, chosen by an agent.
 
 ## Concepts
 
 - **Package**: a repository copy, its build state: its own files, its base folders and its carried modules.
-- **Assembled**: its generated output written: `modules/`, `main.js`, `include.js`, `handlers/mapping/mapping.json`, `test/bags.json`, every page's `## Links`.
+- **Assembled**: its generated output written: `modules/`, `main.js`, `include.js`, `handlers/mapping/mapping.json`, `test/bags.json`, every page's `## Links`, its `## See also` refreshed.
 - **Pre-release**: its `full` composite run from its bundle, its report its proof.

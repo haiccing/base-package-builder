@@ -1,6 +1,6 @@
 {
   "handler": "pear-full-square/base-package-builder-test/script",
   "input": {
-    "file": "modules/pear-full-square/mrepo-base-info/validate/info.test.js"
+    "file": "modules/pear-full-square/base-package-builder-test/validate/pages.test.js"
   }
 }

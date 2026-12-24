@@ -1,6 +1,7 @@
 {
   "bags": [
     "build",
-    "release"
+    "release",
+    "documentation-rules"
   ]
 }

@@ -24,7 +24,7 @@ export const PATTERNS = {
   commission: 'mrepo/runtime/hooks/commission.haicc or decommission.haicc: what the mrepo does once deployed (its components deployed, its service brought up) and before its teardown (what it deployed torn down)',
   documents: '"documents": "sources" in its list: every package the install\'s sources offer documented, beyond the list',
   program: 'a hook that starts a placed package\'s program beside the mrepo (runtime/start)',
-  howto: 'howto/<name>/steps.haicc: a how-to runnable, its steps a script beside its page, run where it is installed',
+  howto: 'howto/<package>/<name>/steps.haicc, or howto/<name>/steps.haicc, the form before: a how-to runnable, its steps a script beside its page, run where it is installed',
   platform: '"platform": "<org>" in its package.json: an mrepo that deploys its components, its organisation\'s, with the boot protocol and lays their packages on top of them (a dual install)',
   '<org>-component': 'a list of a platform\'s organisation: a component on that platform, its packages laid on top of an mrepo the platform deployed'
 }
@@ -38,6 +38,10 @@ const known = (name, platforms) => (name in PATTERNS && name !== '<org>-componen
 
 const json = f => JSON.parse(readFileSync(f, 'utf8'))
 const dirs = d => existsSync(d) ? readdirSync(d).sort().filter(n => statSync(join(d, n)).isDirectory()) : []
+
+// Is a how-to's script in a howto/, beside its page: in a folder of a
+// package's folder there, or, the form before, in a folder of its own.
+const runnable = howto => dirs(howto).some(n => [n, ...dirs(join(howto, n)).map(m => join(n, m))].some(at => ['README.md', 'steps.haicc'].every(f => existsSync(join(howto, at, f)))))
 
 // The organisations the platforms among a set of packages declare, each
 // in its package.json ("platform": "<org>"): [org...].
@@ -73,7 +77,7 @@ export function patternsOf (pkg, { platforms = [] } = {}) {
   if (!docs && has('mrepo/avro/variants')) out.push('variants')
   if (has('mrepo/runtime/hooks/commission.haicc') || has('mrepo/runtime/hooks/decommission.haicc')) out.push('commission')
   if (list && json(join(pkg, 'mrepo', 'packages', '.layer.json')).documents !== undefined) out.push('documents')
-  if (dirs(join(pkg, 'howto')).some(n => existsSync(join(pkg, 'howto', n, 'steps.haicc')))) out.push('howto')
+  if (runnable(join(pkg, 'howto'))) out.push('howto')
   return out
 }
 

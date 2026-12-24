@@ -13,6 +13,6 @@ A package finished: its modules, its dispatcher, its include file, its mapping, 
 
 ## Output
 
-- **Assembled**: its `modules/` from the modules its `package.json` names, all the way down, `modules/README.md` and `third-party.json`; `main.js` copied from `dispatcher/main.js`; `include.js`; `handlers/mapping/mapping.json` from every action's record, `protocols/<protocol>/<action>/action.json`, its own and its bases'; `test/bags.json`, each bag's name and its folders, atomic and composite; every page's `## Links`.
+- **Assembled**: its `modules/` from the modules its `package.json` names, all the way down, `modules/README.md` and `third-party.json`; `main.js` copied from `dispatcher/main.js`; `include.js`; `handlers/mapping/mapping.json` from every action's record, `protocols/<protocol>/<action>/action.json`, its own and its bases'; `test/bags.json`, each bag's name and its folders, atomic and composite; every page's `## Links`; every `## See also` refreshed, no link added.
 - **Refused, nothing written**: an action's folder without its record, or a mapping its check refuses.
 - **An owned mapping kept**: a package that declares `handlers/mapping/` owned keeps its mapping as written, nothing generated, its action folders not read for records.

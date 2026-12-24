@@ -6,12 +6,11 @@ The package's dispatcher tested: the fixed `main.js` run on a stand-in package.
 
 - **dispatch**: the fixed `main.js` run on a stand-in package.
 
-The stand-in package takes the package's `dispatcher/`, as its base
-update gives it, and is assembled by the module's `assemble`, its
-`main.js` copied there; its mapping written after, read by `main.js` at
-run time. Run from the package's folder, as
-the program and imported, and from its bundle, its include file written
-again and bundled by the module's `bundlePackage`.
+## dispatch checks
+
+- **A package as others have it**: a stand-in with the builder's `dispatcher/`, assembled, so what is tested is what every package runs.
+- **Each way it is started**: from its folder, as a program and imported, and from its bundle.
+- **Its set-up**: in the comments of its file, `dispatch.test.js`.
 
 ## dispatch tests
 

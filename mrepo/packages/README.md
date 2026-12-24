@@ -65,3 +65,7 @@ through XPath yet).
   deploys others; a component, such as `base-component-boot`, the list
   and the runtime config of the mrepo it defines; the `base-docs-*`
   packages the documentation; an application's package its `main` and its protocol.
+
+## See also
+
+- [mrepo-definition](../../howto/package-builder/mrepo-definition/): A package that defines an mrepo: its list, the packages that mrepo is made of.

@@ -3,6 +3,8 @@
 //   external/         the handlers, fn(exec, form): the test protocol's,
 //                     run (test/run) and runBag (test/run-bag); and those
 //                     a test's record names: script, byAgent, units
+//   internal/agent/   the agent on the machine found and asked, agentOf
+//                     and ask, base-package-builder's package/see-also too
 //   lib/run.js        the run: the bags and records, the units each its own
 //                     process, the report written; unit, a unit's process
 //   lib/report.js     the report rendered to read, a failure's line
@@ -11,5 +13,6 @@ export { runBag } from './external/run-bag/index.js'
 export { script } from './external/script/index.js'
 export { byAgent } from './external/by-agent/index.js'
 export { units } from './external/units/index.js'
+export { agentOf, ask } from './internal/agent/index.js'
 export { unit, summary } from './lib/run.js'
 export { render, failureLine } from './lib/report.js'

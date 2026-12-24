@@ -16,3 +16,7 @@ The package as a running mrepo holds it: linked, its bundle and its layers there
 ## instance tests
 
 - in the mrepo: linked, its bundle as the manifest names it, its layers there
+
+## Known issues
+
+- **Known issue**: dormant.

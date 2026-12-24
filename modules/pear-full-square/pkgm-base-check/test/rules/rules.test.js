@@ -44,6 +44,45 @@ test('a module that breaks each: structure, imports, references', (t) => {
   } finally { rmSync(f, { recursive: true, force: true }) }
 })
 
+test('safe on Bare: a variable of the environment deleted, refused however it is written; bare-os\'s own passes, and a remark', (t) => {
+  const d = mkdtempSync(join(tmpdir(), 'check-'))
+  const bare = text => { write(d, { 'index.js': text }); return checkModule(d).map(p => [p.check, p.detail.split(':')[0]]) }
+  const refused = [['bare', 'line 1']]
+  try {
+    t.alike(bare('delete process.env.HOME\n'), refused, 'by name') // bare: a sample
+    t.alike(bare('delete process.env[name]\n'), refused, 'in brackets') // bare: a sample
+    t.alike(bare('delete process?.env?.HOME\n'), refused, 'chained') // bare: a sample
+    t.alike(bare('delete process.env?.[name]\n'), refused, 'chained, in brackets') // bare: a sample
+    t.alike(bare('delete process["env"].HOME\n'), refused, 'env in brackets') // bare: a sample
+    t.alike(bare('delete  process . env [ name ]\n'), refused, 'spaced') // bare: a sample
+    t.alike(bare('delete (globalThis.process.env.HOME)\n'), refused, 'parenthesised, from globalThis') // bare: a sample
+    t.alike(bare('delete process\n  .env\n  .HOME\n'), refused, 'broken over lines: the line it starts on')
+    t.alike(bare('const a = 1\nif (a) delete process.env.HOME; else delete process.env[a]\n'), [['bare', 'line 2'], ['bare', 'line 2']], 'each of a line\'s') // bare: a sample
+    t.alike(bare('const s = "delete process.env.HOME"\n'), refused, 'in a string: read as text, its line says why') // bare: a sample
+    t.alike(bare('os.unsetEnv("HOME")\nprocess.env.HOME = was\ndelete kept.env.HOME\ndelete process.environment.HOME\nopen.delete(process.env.HOME)\n'), [], 'bare-os\'s own, a variable set, another object\'s, a value read: none')
+    t.alike(bare('// Put back as it was.\ndelete process.env.HOME\n'), [['bare', 'line 2']], 'after a comment ending in a full stop') // bare: a sample
+    t.alike(bare('a() // done.\n\n  delete process.env[name]\n'), [['bare', 'line 3']], 'after code and its comment, a line between') // bare: a sample
+    t.alike(bare('/*\n * Put back.\n */\ndelete process.env.HOME\n/* Again. */ delete process.env.HOME\n'), [['bare', 'line 4'], ['bare', 'line 5']], 'after a block comment') // bare: a sample
+    t.alike(bare('open\n  .delete(process.env.HOME)\nopen. delete(process.env.HOME)\nopen.\n  delete(process.env.HOME)\nopen?.delete(process.env.HOME)\n'), [], 'a method named delete, its dot before it, spaced or ending the line before: none') // bare: a sample
+    t.alike(bare('delete process.env.HOME // bare: run on Node only\n'), [], 'a remark on the line')
+    t.alike(bare('// bare: run on Node only,\n// by the installer\ndelete process.env.HOME\n'), [], 'a remark in the comment lines right above') // bare: a sample
+    t.alike(bare('// bare: run on Node only\nconst a = 1\ndelete process.env.HOME\n'), [['bare', 'line 3']], 'a remark further up: not of this line') // bare: a sample
+    t.alike(bare('delete process.env.HOME // catch: not there\n'), refused, 'another kind\'s remark: none of this') // bare: a sample
+  } finally { rmSync(d, { recursive: true, force: true }) }
+})
+
+test('safe on Bare: read in every .js file, of a module and of a package\'s own, tests among them', (t) => {
+  const d = mkdtempSync(join(tmpdir(), 'check-'))
+  try {
+    const bad = 'delete process.env.HOME\n' // bare: a sample
+    write(d, { 'index.js': bad, 'lib/x.js': bad, 'test/a/a.test.js': bad, 'test/fixture.js': bad, 'validate/v.test.js': bad, 'README.md': bad, 'modules/m/index.js': bad, 'test-reports/x.js': bad })
+    const own = ['index.js bare', 'lib/x.js bare', 'test/a/a.test.js bare', 'test/fixture.js bare', 'validate/v.test.js bare']
+    t.alike(checkPackage(d).map(p => `${p.file} ${p.check}`).sort(), own, 'a package\'s own: its page, its modules and its reports aside')
+    for (const n of ['modules', 'test-reports']) rmSync(join(d, n), { recursive: true, force: true })
+    t.alike(checkModule(d).map(p => `${p.file} ${p.check}`).sort(), own, 'a module')
+  } finally { rmSync(d, { recursive: true, force: true }) }
+})
+
 // The samples written so that this file keeps the rules it tests: a print,
 // a catch and a remark are put together from their parts.
 const print = 'console' + '.log'

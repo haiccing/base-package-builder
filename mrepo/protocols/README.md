@@ -78,3 +78,8 @@ business.
 
 Local protocols, registered at the path of a `main` section and available
 there and below only, are not built.
+
+## See also
+
+- [hooks](../../howto/package-builder/hooks/): Hooks: the commands an mrepo runs on a status transition, a file a transition.
+- [protocol-package](../../howto/package-builder/protocol-package/): A package bringing protocols: their configs in protocol.js, their actions in a module of its own.

@@ -1,30 +1,29 @@
 # Test report: haiccing/base-package-builder
 
-The package passed its `full`: all 22 units, 507 of 507 tests and 2710 of 2710 asserts.
+The package passed its `full`: all 19 units, 769 of 769 tests and 3307 of 3307 asserts.
 
 | | |
 |---|---|
 | Package | `haiccing/base-package-builder` |
 | Name | `full` |
 | Result | passed |
-| Units | 22 of 22 passed |
-| Tests | 507 of 507 passed |
-| Asserts | 2710 of 2710 passed |
-| Run | 2026-12-23 16:51 UTC |
+| Units | 19 of 19 passed |
+| Tests | 769 of 769 passed |
+| Asserts | 3307 of 3307 passed |
+| Run | 2026-12-24 10:43 UTC |
 | Bare | v1.40.2 |
-| Content | `85bd18c83a6548282443d3a37879ad216485d6b4ed43b5bd7d341199bca4a3d3` |
+| Content | `e1615e714a30020cf37c3b30a8bc16d0a35e2dfb590602a9766c91458bee4fc9` |
 
 ## Units
 
 | Unit | Result | Tests | Asserts |
 |---|---|---|---|
 | `package-builder/atomic/code-rules/rules` | passed | 1 of 1 | 2 of 2 |
-| `package-builder/atomic/documentation-pages/pages` | passed | 1 of 1 | 2 of 2 |
+| `package-builder/atomic/documentation-pages/pages` | passed | 199 of 199 | 199 of 199 |
 | `package-builder/atomic/package-structure/ignored` | passed | 1 of 1 | 2 of 2 |
 | `package-builder/atomic/package-structure/structure` | passed | 1 of 1 | 1 of 1 |
-| `package-builder/atomic/mrepo-folder/folder` | passed | 1 of 1 | 1 of 1 |
-| `package-builder/atomic/modules-units/units/pear-full-square/base-package-builder` | passed | 114 of 114 | 430 of 430 |
-| `package-builder/atomic/modules-units/units/pear-full-square/base-package-builder-test` | passed | 44 of 44 | 121 of 121 |
+| `package-builder/atomic/modules-units/units/pear-full-square/base-package-builder` | passed | 140 of 140 | 575 of 575 |
+| `package-builder/atomic/modules-units/units/pear-full-square/base-package-builder-test` | passed | 83 of 83 | 351 of 351 |
 | `package-builder/atomic/modules-units/units/pear-full-square/mrepo-base-info` | passed | 12 of 12 | 81 of 81 |
 | `package-builder/atomic/modules-units/units/pear-full-square/mrepo-base-request` | passed | 48 of 48 | 422 of 422 |
 | `package-builder/atomic/modules-units/units/pear-full-square/mycelium-avro` | passed | 12 of 12 | 91 of 91 |
@@ -34,11 +33,25 @@ The package passed its `full`: all 22 units, 507 of 507 tests and 2710 of 2710 a
 | `package-builder/atomic/modules-units/units/pear-full-square/mycelium-uri` | passed | 22 of 22 | 215 of 215 |
 | `package-builder/atomic/modules-units/units/pear-full-square/mycelium-value` | passed | 3 of 3 | 16 of 16 |
 | `package-builder/atomic/modules-units/units/pear-full-square/mycelium-value-json` | passed | 1 of 1 | 3 of 3 |
-| `package-builder/atomic/modules-units/units/pear-full-square/pkgm-base-check` | passed | 37 of 37 | 139 of 139 |
+| `package-builder/atomic/modules-units/units/pear-full-square/pkgm-base-check` | passed | 39 of 39 | 165 of 165 |
 | `package-builder/atomic/dispatcher-units/dispatch` | passed | 21 of 21 | 178 of 178 |
 | `package-builder/atomic/handlers-actions/actions` | passed | 5 of 5 | 18 of 18 |
 | `package-builder/atomic/pre-release-program/program` | passed | 7 of 7 | 28 of 28 |
-| `package-builder/atomic/documentation-info/info` | passed | 1 of 1 | 0 of 0 |
-| `package-builder/atomic/mrepo-instance/instance` | passed | 1 of 1 | 0 of 0 |
+
+## Known issues
+
+| Page | Issue |
+|---|---|
+| `README.md` | a package that declares `handlers/mapping/` owned keeps its hand-written mapping, its bases' entries hidden, until it is brought to records. |
+| `README.md` | the moved specification, this section and its four folders, is not yet restructured into title and summary nor brought throughout to the builder's pages, its references to other documentation packages and `example/hello/`'s layout among it. |
+| `README.md` | the method page form here (`Signature`, `Arguments`, `Returns`, `Errors`) differs from the builder's handler pages. |
+| `howto/README.md` | dormant. |
+| `mrepo/README.md` | dormant. |
+| `protocols/package/create-module/README.md` | `package/assemble` takes the modules from the root, so the new module is carried only where the root holds the package's copy. |
+| `test/package-builder/README.md` | the `handlers-actions` and `pre-release-program` bags test the builder's own mapping and program, and fail in a derived package. |
+| `test/package-builder/README.md` | `pkgm-base-check`'s `README.md` and `validate/README.md` name the old URIs, and its `validate/package.test.js` expects the former layout, so it fails here and no bag runs it, the packages not yet brought to this layout still doing so; until its removal. |
+| `test/package-builder/atomic/documentation-info/README.md` | dormant. |
+| `test/package-builder/atomic/mrepo-folder/README.md` | dormant. |
+| `test/package-builder/atomic/mrepo-instance/README.md` | dormant. |
 
 Written by the package's pre-release from `full.json`, beside it. The content is the hash of the bundle that was tested, its test reports left out.

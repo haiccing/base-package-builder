@@ -15,9 +15,10 @@ The builder's atomic bags, a folder each, its page and its tests, a record each.
 - [mrepo-instance](mrepo-instance/): The package as a running mrepo holds it: linked, its bundle and its layers there.
 - [package-structure](package-structure/): The package's structure tested: its files, its tests, what it provides, nothing ignored.
 - [pre-release-program](pre-release-program/): The builder's program tested: a stand-in package pre-released and read back.
+- [see-also-rules](see-also-rules/): The package's See also links judged, a page at a time, by an agent other than the one that placed them.
 
 ## Bags
 
 - **An atomic bag**: a folder, its page its glossary, a record a test, `<test>.json`.
 - **Its examples**: an agent's test's, in `examples/`, no README, so no page, linked nowhere.
-- **A local test's file**: beside its record, run by `script`, or a carried module's, `mrepo-base-info`'s or `pkgm-base-check`'s.
+- **A local test's file**: beside its record, run by `script`, or a carried module's, `base-package-builder-test`'s, `mrepo-base-info`'s or `pkgm-base-check`'s.

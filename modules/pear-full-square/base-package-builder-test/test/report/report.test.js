@@ -25,6 +25,19 @@ test('render without content: no Content row', (t) => {
   t.absent(render(reportFor('full')).includes('| Content |'), 'without content: none')
 })
 
+test('render\'s known issues: a table by page, a | in one kept in its cell; none, or an older report without them, no section', (t) => {
+  const text = render({ ...reportFor('full', 'c'), knownIssues: [{ page: 'package.json', issue: 'a | b.' }, { page: 'a/README.md', issue: 'dormant.' }] })
+  t.ok(text.includes('\n## Known issues\n\n| Page | Issue |\n|---|---|\n| `package.json` | a \\| b. |\n| `a/README.md` | dormant. |\n'), 'a row each, in order, dormant as any other')
+  t.ok(footer(text).startsWith('Written by'), 'who wrote it still last')
+  t.absent(render({ ...reportFor('full'), knownIssues: [] }).includes('Known issues'), 'none: no section')
+  t.absent(render(reportFor('full')).includes('Known issues'), 'an older report: no section')
+})
+
+test('render with no unit: passed, nothing run said; not passed, a refused name\'s, not', (t) => {
+  t.ok(render({ ...reportFor('release', 'c'), units: [] }).includes('The package passed its `release`: nothing was run.'), 'passed')
+  t.ok(render({ ...reportFor('nope'), ok: false, units: [] }).includes('did not pass its `nope`: 0 of 0 units'), 'refused')
+})
+
 const run = (...lines) => `TAP version 13\n\n${lines.join('\n')}\n`
 
 test('summary: each failure a record, its test and its failed asserts with their actual and expected', (t) => {

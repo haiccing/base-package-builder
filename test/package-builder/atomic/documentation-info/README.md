@@ -16,3 +16,7 @@ The package's info as a running mrepo presents it, extracted, checked against th
 ## info tests
 
 - its info in the mrepo: reached, none against the rules
+
+## Known issues
+
+- **Known issue**: dormant.

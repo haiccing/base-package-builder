@@ -8,7 +8,7 @@ import test, { hook } from 'brittle'
 import { rmSync, readFileSync, existsSync } from 'bare-fs'
 import { join } from 'bare-path'
 import { render } from '../../lib/report.js'
-import { standIn, scripted, composite, indexed, main, answerOf } from '../stand-in.js'
+import { standIn, put, scripted, composite, indexed, main, answerOf } from '../stand-in.js'
 
 const { top, pkg } = await standIn('test-run-bag-')
 const passes = "test('it passes', (t) => { t.pass() })"
@@ -29,6 +29,24 @@ test('a name across the families, atomic and composite alike, a composite resolv
   t.alike((await units('full')).length, 5, 'a composite naming a composite, itself among them: down to the atomic ones, each test once')
   const r = await main(pkg, ['test/run-bag', 'build'])
   t.alike([r.code, answerOf(r).message], [0, 'Passed: test/run-bag build, 4 units.'], 'run: passed, the outcome first')
+})
+
+test('a dry run: each unit, and beneath it its handler\'s answer to one, by-agent\'s the examples and the pages it would judge, nothing run', async (t) => {
+  const J = 'stand-in/atomic/judged-rules/rule'
+  put(pkg, `test/${J}.json`, { handler: 'pear-full-square/base-package-builder-test/byAgent', input: { request: 'r', examples: 'examples' } })
+  put(pkg, 'test/stand-in/atomic/judged-rules/examples/good-1.md', '# good\n')
+  put(pkg, 'test/stand-in/atomic/judged-rules/examples/bad-1.md', '# bad\n')
+  put(pkg, 'README.md', '# stand-in\n\nA stand-in.\n\n## Links\n\n- [docs](docs/): Its docs.\n')
+  put(pkg, 'docs/README.md', '# docs\n\nIts docs.\n')
+  composite(pkg, 'stand-in', 'judged', ['judged-rules', 'broken-units'])
+  indexed(pkg)
+  const r = await main(pkg, ['test/run-bag', 'judged', '--dry-run'])
+  t.alike([r.code, answerOf(r).message.split('\n')], [0, [
+    'Dry run: test/run-bag judged, 2 units, nothing run.',
+    `Unit: ${J}`, '  Dry run: rule, 2 examples and 2 pages to judge, nothing asked.', '  Example: good-1.md', '  Example: bad-1.md', '  Page: README.md', '  Page: docs/README.md',
+    'Unit: stand-in/atomic/broken-units/fails', '  Dry run: test/stand-in/atomic/broken-units/fails.test.js to run, nothing run.'
+  ]], 'a failing test not run, no agent asked')
+  t.absent(existsSync(join(pkg, 'test-reports')), 'nothing written')
 })
 
 test('its report: test-reports/<name>/<name>.json and .md from the package on failure, its units by their records\' paths; a refused name a failure with no units', async (t) => {

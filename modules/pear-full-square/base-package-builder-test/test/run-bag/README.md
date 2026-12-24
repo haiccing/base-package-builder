@@ -5,5 +5,6 @@ The tests of `run-bag`, `test/run-bag <name>`, on a stand-in package of two fami
 ## Tests
 
 - **a name across the families, atomic and composite alike, a composite resolved by name down to the atomic ones, each test once**.
+- **a dry run**: each unit, and beneath it its handler's answer to one, by-agent's the examples and the pages it would judge, nothing run.
 - **its report**: test-reports/<name>/<name>.json and .md from the package on failure, its units by their records' paths; a refused name a failure with no units.
 - **a name with no bag refused, thrown, not ok, the names it takes said; none given, the same; a dry run of it, no report written**.

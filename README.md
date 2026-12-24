@@ -49,7 +49,7 @@ The one-package tools: a package assembled, bundled and pre-released, its action
 
 - **Moved from `base-docs-package`**: the base family's package specification, moved as it was, its contradictions with the builder's pages replaced by them.
 - **Every organisation's packages follow it**: haiccing's and each platform's (`myctral`, `myctrans`, `splectral`; `base-docs-haicc`, "Platforms"), a platform's packages very similar, their input source the platform's own organisation.
-- **The specification's folders**: `howto/`, `mrepo/`, `example/` and `name/` document the specification, moved as they were, not the builder's own parts.
+- **The specification's folders**: `howto/`, `mrepo/`, `example/` and `name/` document the specification, moved as they were, not the builder's own parts, `howto/package-builder/` its how-tos on it.
 - **Known issue**: the moved specification, this section and its four folders, is not yet restructured into title and summary nor brought throughout to the builder's pages, its references to other documentation packages and `example/hello/`'s layout among it.
 - **Known issue**: the method page form here (`Signature`, `Arguments`, `Returns`, `Errors`) differs from the builder's handler pages.
 
@@ -63,7 +63,7 @@ is for.
 |---|---|
 | `run.js` | can be executed on its own: `bare run.js [arguments]` |
 | `main.js` | its dispatcher, the bundle's main (the builder's, the same in every package): its handler mapping requested, `<protocol>/<action>` (`pear-full-square/base-package-builder`, "Protocols and handlers"), the tests by `test/run` and `test/run-bag` ([test/](test/)), and meanwhile the `/` forms as before (`/run`, `/protocol`, `/deploy <folder>`, `/test/<name>`); imported, nothing runs |
-| `deploy.js` | unpacks itself into a deployment: `bare <bundle> /deploy <folder>` (the minimal boot runs it in that folder) calls its `deploy({ dir, from, bare, print, printError })`: `dir` the folder, absolute; `from` the bundle it runs from, or the package's folder, a path; `bare` the Bare running; `print`, `printError` a line of stdout, of stderr. It says what it did a line a step and, on failure, why last on stderr (the boot's why); it answers 0 deployed, anything else is 1, a throw its message last on stderr and 1; what it leaves running, detached. Its own copy of `base-package-unpack` does it, every step a record in the runtime plane's done, the runtime started last (the how-to `unpack`); a package with one has a `deployed` test of its own ([test/](test/)) |
+| `deploy.js` | unpacks itself into a deployment, `bare <bundle> /deploy <folder>`: what it is called with and what it answers, [dispatcher/](dispatcher/); a package with one has a `deployed` test of its own ([test/](test/)) |
 | `include.js` | every own `.js` file imported, written at assembly: the bundle packed from it, never run |
 | `dispatcher/` | the dispatcher's code, `main.js`'s, from its base |
 | `handlers/` | its handler mapping, `mapping/mapping.json`, generated from its actions' records (`pear-full-square/base-package-builder`, "Protocols and handlers") |
@@ -73,7 +73,7 @@ is for.
 | `scripts/` | has scripts: lists of commands, a file each (`<name>.haicc`, a simple command a line), run by name where the `haicc` command points (`haicc/file`); a deploy places them in the work folder, `<work>/scripts/<org>/<package>/`, and runs none: what an mrepo does once deployed is its `commission` hook (`mrepo/runtime/hooks/`) |
 | `types/` | declares core types: AVRO, a file each (`<name>.avsc`, a declared variant at any depth below its base's folder, `<variant>/<name>.avsc`), the type's base schema, named by its URI, `<org>/<package>/<name>`, a `doc` on it and on every field; a `README.md` beside them, a line each; checked in a test of the package's own (`base-docs-avro`, "In a package"; the how-to `types`) |
 | `schemas/` | carries schemas: AVRO, a file each (`<name>.json`), named by its URI, `<org>/<package>/<name>`, its AVRO fullname by the data-name mapping; sealed in its bundle; the first build's form, no longer registered at deploy, a package brought to schemas declares `types/` (`base-docs-avro`, "In a package") |
-| `howto/` | has how-tos: what can be done with it, a folder each (`<name>/`): its README the how-to, what it does and why, and its script, `steps.haicc`, its steps as typed after `haicc` with what each answers (`# expect:`), run where it is installed (`howto/run`), shown in the page's `## Steps` at info extraction; one at the machine or in development an `sh` procedure instead, its page saying so; a pattern's how-to names it, `Pattern: <name>` (the how-to `howto`); pages of the package, read with `info` |
+| `howto/` | has how-tos: what can be done with it, a folder each in the folder of the package that creates it (`<package>/<name>/`, `<package>` its name without `base-`): its README the how-to, what it does and why, and its script, `steps.haicc`, its steps as typed after `haicc` with what each answers (`# expect:`), run where it is installed (`howto/run`), shown in the page's `## Steps` at info extraction; one at the machine or in development an `sh` procedure instead, its page saying so; a pattern's how-to names it, `Pattern: <name>` (the how-to `howto`); pages of the package, read with `info` |
 | `test/` | has its tests: a folder per package, its bags, atomic and composite |
 | `test-reports/` | holds the proof that its tests passed: a folder per name run, its last run's report |
 | `<name>/` | holds a further unit, by its URI part name |
@@ -126,7 +126,7 @@ is for.
   the install as it found it, or does only what is idempotent. From
   package to package, as each is schema enabled, not all at once, to
   limit the testing surface.
-- **READMEs cascade**: a unit's README links to the README of each folder
+- **READMEs cascade**: a unit's README links to the nearest pages
   below it, in its menu ("READMEs"), and each of those to theirs, so from
   the top every folder is reached. The exceptions: no README in a bag's `examples/` (its files examples, not pages); no README inside a layer of `mrepo/` in a package
   that brings structure (it would be committed into it; `mrepo/`'s own
@@ -149,13 +149,17 @@ with `info/get` by its keywords. Its shape:
 
 ## Links
 
-<generated at assembly: a link a folder below, its name and one-liner; jump links below them>
+<generated at assembly: a link a page below, its name and one-liner>
 
 ## Included packages
 
 <a list of links, one a package of its list>
 
 ## <section>
+
+## See also
+
+<written by `package/see-also`: a link a how-to its reader needs>
 ```
 
 1. **One-liner**: the first paragraph, one sentence of at most 120
@@ -172,11 +176,12 @@ with `info/get` by its keywords. Its shape:
 5. **Section titles are short, stable nouns** ("Usage", "API", "Tests",
    "Design"), at most three words, or a file's name, so a section can be
    asked for by name.
-6. **The menu, `## Links`**, the first section: a list of links to the
-   folders below, one each, generated at assembly from each folder's
-   page, its name and one-liner, a jump link (rule 8) kept below them
+6. **The menu, `## Links`**, the first section, the child axis: a list of
+   links to the nearest pages below, one each, a folder without a page
+   passed over, no link to an ancestor and none passing over a page;
+   generated at assembly from each page, its name and one-liner
    (`pear-full-square/base-package-builder`, "Links generated"). A README
-   with no folder below has no menu.
+   with no page below has no menu.
 7. **Included packages, `## Included packages`**, after the menu, in the
    README of a package that defines an mrepo only: the packages of its
    list (`mrepo/packages/.layer.json`) but itself, in deploy order, each a
@@ -185,8 +190,7 @@ with `info/get` by its keywords. Its shape:
    here and in an mrepo's `packages/<org>/`.
 
 8. **The keywords come from the menus**: the label is the keyword, in
-   its URI form; a link may jump over folders, to a page further down (a
-   package to its module's action: `[deploy](modules/<org>/<module>/external/deploy/)`).
+   its URI form.
    A category is a page whose menu groups what is below it. Each `##`
    section is a keyword below its page. A keyword may reach several
    pages: each a choice.
@@ -194,9 +198,16 @@ with `info/get` by its keywords. Its shape:
    README; a README without a menu is the old form.
 10. **No link to a report file**: what is tested must not depend on a
     report (a package's content hash leaves its reports out).
+11. **`## See also`**, the last section: links sideways, to how-tos only,
+    a line each, `- [<name>](<path>/): <one-liner>`, the path from the
+    page's folder. The system's, not the page's package's: written by
+    `package/see-also`, never by hand, left out of a comparison with a
+    base. No page under `modules/` has one, a module's page being the same
+    in every package. A page no how-to is needed for has none.
 
 The pages test, `documentation-pages`' `pages`, checks them in every package
-(`mrepo-base-info`).
+(`pear-full-square/base-package-builder-test`, `internal/pages/`), but for
+the pages a dormant mark covers.
 
 ### Schemas
 
@@ -219,8 +230,7 @@ modules/
 ```
 
 A bundle carries, of each third-party module it reaches, the licence
-files at its top (a name beginning `licence`, `license` or `notice`,
-any case).
+and notice files at its top.
 
 The unit's code reaches it by relative path:
 `./modules/<org>/<module>/index.js`. The modules find each other by name,
@@ -295,59 +305,42 @@ line or right above it: `// log: ...`, `// catch: ...`, `// console: ...`,
 
 ### package.json
 
-```json
-{
-  "name": "base-package-example",
-  "description": "An example package.",
-  "private": true,
-  "license": "MIT",
-  "type": "module",
-  "main": "run.js",
-  "modules": ["<org>/<module>"],
-  "base": "haiccing/base-package-builder",
-  "owns": ["protocols/example/", "test/package-example/"],
-  "principal": ["<org>/<module>"],
-  "scripts": { "test": "bare test/run.js" },
-  "status": "active",
-  "pending": [],
-  "signoff": { "package": null, "integration": null, "regression": null }
-}
-```
+npm's own format, no type declared for it, `private` always `true`.
+The keys that are the family's:
 
-`modules`: the modules the unit starts from; what they use is worked out
-from them ("Modules", above).
+- **`modules`**: the modules the unit starts from, a list of `<org>/<module>`; what they use is worked out from them ("Modules", above).
+- **`base`**: the package this one is built on, `<org>/<package>`.
+- **`owns`**: the folders this package declares its own, each a path ending in `/`, the rest its bases' (`pear-full-square/base-package-builder`, "Packages and bases").
+- **`principal`**: a list as `modules`, the modules this package is the principal of, the one package each is implemented for, each one it carries.
+- **`platform`**: a platform's package only, the organisation of its components (`base-docs-haicc`, "Platforms"); a list of that organisation is the platform's component, the pattern `<org>-component`.
+- **`docs`**: `true` on a documentation package ("The rules", above).
+- **`status`**, **`pending`**, **`signoff`**: its information, below.
+- **`template`**: an old pin, asked for no more, harmless until the package's next task drops it.
 
-`principal`: the modules this package is the principal of, the one
-package each is implemented for, chosen by its function, not by who
-lists it (a minimal install can place a module in a package that
-is not its concern; where its function does not decide, the principal
-is chosen together): a protocol's module its protocol's package; the
-engine, the request plane, the execution, XPath, storage and encoding,
-AVRO's engine, URIs, the p2p layer, the runtime package's; the package
-check, `base-package-builder`'s. Each one a module the package carries (the package
-check).
-
-`platform`: a platform's package only, the organisation of its
-components (`"platform": "splectral"`; `base-docs-haicc`, "Platforms").
-A list of that organisation is the platform's component, the pattern
-`<org>-component`.
-
-No pin: an old `template` is asked for no more, harmless until its
-package's next task drops it; a package names its `base` and the folders
-it `owns` instead (`pear-full-square/base-package-builder`, "Packages
-and bases").
+A module's principal is chosen by its function, not by who lists it (a
+minimal install can place a module in a package that is not its
+concern; where its function does not decide, the principal is chosen
+together): a protocol's module its protocol's package; the engine, the
+request plane, the execution, XPath, storage and encoding, AVRO's
+engine, URIs, the p2p layer, the runtime package's; the package check,
+`base-package-builder`'s.
 
 `status`: a package's and a module's state, one of:
 
 - `planned`: decided, not yet built;
 - `active`: brought to the current form, worked on and tested;
-- `dormant`: at its last release, working, not worked on;
+- `dormant`: at its last release, working, not worked on; the whole
+  package's, not the dormant mark, a part's, on its top page
+  (`- **Known issue**: dormant.`), which leaves that page and those below
+  it out of the page checks, its bags not run;
 - `deprecated`: to be removed;
 - `unknown`: not yet assessed.
 
 `pending`: a package's and a module's, a list of texts: the changes to
 make when it is next worked on, its known issues among them; `[]` when
-none. A text names nothing transient.
+none. A text names nothing transient. A known issue of one page is a line
+on that page instead, `- **Known issue**: <issue>`. A test run's report
+lists both (`test-reports/`), the package's own, not its modules'.
 
 `signoff`: a package's sign-offs (`base-docs-hdlc`, "Validation"), each
 `{ "date": "YYYY-MM-DD", "commit": "<the full hash of the commit signed
@@ -405,3 +398,7 @@ scripts (`haiccing/base-linux-haicc`), which are plain sh.
 ```sh
 haicc boot/deploy
 ```
+
+## See also
+
+- [package](howto/package-builder/package/): A new package, built on a base, with the folders it owns.

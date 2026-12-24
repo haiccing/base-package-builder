@@ -19,6 +19,7 @@ The checks a package runs on itself: its code, the integrity of its mrepo side, 
 - **Imports**: a relative import stays inside its module; another of the modules is imported by its name, never into its files.
 - **Test helpers**: a test may share another module's test helpers by name, `<module>/test/<file>`.
 - **No transient references**: nothing points at the `docs/` or `steps/` of the repository it was developed in.
+- **Safe on Bare**: nothing that throws there, such as `delete process.env.<name>`, in tests too.
 - **A test page that says what is tested**: a module's `test/README.md` has a section a file of `test/` that declares tests, and in it each test by its name, nothing else, `internal/tests`.
 
 ## The mrepo side

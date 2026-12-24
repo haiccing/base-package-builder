@@ -11,7 +11,7 @@ const write = (d, files) => { for (const [p, v] of Object.entries(files)) { mkdi
 const tree = files => { const d = mkdtempSync(join(tmpdir(), 'patterns-')); write(d, files); return d }
 const HOWTO = p => `# a how-to\n\nDoes it.\n\nPattern: ${p}\n\n## Steps\n\n\`\`\`sh\n# why\nls\n\`\`\`\n`
 
-test('patterns: read from a package\'s files; a program started by a hook; a platform and its component; a runnable how-to; a setup laying variants; a package unpacking itself', (t) => {
+test('patterns: read from a package\'s files; a program started by a hook; a platform and its component; a runnable how-to, in its package\'s folder or in the form before, a script with no page beside it none; a setup laying variants; a package unpacking itself', (t) => {
   const made = []
   try {
     const protocol = tree({ 'package.json': {}, 'protocol.js': '', 'mrepo/links/.layer.json': {}, 'mrepo/runtime/hooks/boot.haicc': 'a/b' }); made.push(protocol)
@@ -31,7 +31,13 @@ test('patterns: read from a package\'s files; a program started by a hook; a pla
     const unpacking = tree({ 'package.json': {}, 'run.js': '', 'deploy.js': '', 'mrepo/packages/.layer.json': {} }); made.push(unpacking)
     t.alike(patternsOf(unpacking), ['package', 'component', 'unpack', 'mrepo-definition'], 'a package with a deploy.js: it unpacks itself')
     const runnable = tree({ 'package.json': {}, 'run.js': '', 'howto/demo/README.md': '# demo\n', 'howto/demo/steps.haicc': '# step: x\n. crud/read .\n', 'howto/other/README.md': '# other\n' }); made.push(runnable)
-    t.alike(patternsOf(runnable), ['package', 'app', 'howto'], 'a how-to with its script beside its page: a runnable how-to')
+    t.alike(patternsOf(runnable), ['package', 'app', 'howto'], 'a how-to with its script beside its page, howto/<name>/, the form before: a runnable how-to')
+    const moved = tree({ 'package.json': {}, 'run.js': '', 'howto/own/README.md': '# own\n', 'howto/own/demo/README.md': '# demo\n', 'howto/own/demo/steps.haicc': '# step: x\n. crud/read .\n' }); made.push(moved)
+    t.alike(patternsOf(moved), ['package', 'app', 'howto'], 'in its package\'s folder, howto/<package>/<name>/: the same')
+    const pages = tree({ 'package.json': {}, 'run.js': '', 'howto/own/README.md': '# own\n', 'howto/own/demo/README.md': '# demo\n', 'howto/other/README.md': '# other\n' }); made.push(pages)
+    t.alike(patternsOf(pages), ['package', 'app'], 'how-tos in both, none with a script: none runnable')
+    const data = tree({ 'package.json': {}, 'run.js': '', 'howto/demo/README.md': '# demo\n', 'howto/demo/data/steps.haicc': '# step: x\n. crud/read .\n' }); made.push(data)
+    t.alike(patternsOf(data), ['package', 'app'], 'a script with no page beside it, below a how-to\'s page: none runnable')
     const commissioned = tree({ 'package.json': {}, 'mrepo/packages/.layer.json': {}, 'mrepo/runtime/hooks/commission.haicc': 'boot/deploy docs haiccing/base-component-docs\nservice/initialise\n' }); made.push(commissioned)
     t.alike(patternsOf(commissioned), ['package', 'component', 'mrepo-definition', 'hooks', 'commission'], 'a commission: what the mrepo does once deployed')
     // a platform declaring its organisation; a component of it, its hooks starting its renderer
@@ -44,7 +50,7 @@ test('patterns: read from a package\'s files; a program started by a hook; a pla
   } finally { for (const d of made) rmSync(d, { recursive: true, force: true }) }
 })
 
-test('how-tos: each naming its pattern; a pattern without one, a problem', (t) => {
+test('how-tos: each naming its pattern, in its package\'s folder or in the form before; a pattern without one, a problem', (t) => {
   const made = []
   try {
     const docs = tree({ 'package.json': { docs: true }, 'howto/README.md': '# howto/\n\nIts how-tos.\n', 'howto/new/README.md': HOWTO('package'), 'howto/docs/README.md': HOWTO('documentation-package'), 'howto/odd/README.md': HOWTO('no-such') }); made.push(docs)
@@ -52,6 +58,9 @@ test('how-tos: each naming its pattern; a pattern without one, a problem', (t) =
     t.alike(howtosOf(docs).map(h => [h.pattern, h.howto]).sort(), [['documentation-package', 'howto/docs'], ['no-such', 'howto/odd'], ['package', 'howto/new']], 'each how-to by the pattern it names')
     t.alike(checkPatterns([docs, app]).map(p => p.detail.split(':')[0]).sort(), ['app', docs.split('/').pop() + '/howto/odd'], 'app: implemented, no how-to; a how-to naming no pattern')
     t.alike(checkPatterns([docs]).map(p => p.detail.split(':')[0]), [docs.split('/').pop() + '/howto/odd'], 'what is implemented is covered: only the stray name')
+    const moved = tree({ 'package.json': {}, 'howto/own/README.md': '# howto/own/\n\nIts how-tos.\n', 'howto/own/new/README.md': HOWTO('package'), 'howto/own/odd/README.md': HOWTO('no-such') }); made.push(moved)
+    t.alike(howtosOf(moved).map(h => [h.pattern, h.howto]).sort(), [['no-such', 'howto/own/odd'], ['package', 'howto/own/new']], 'in its package\'s folder: its folder from the package')
+    t.alike(checkPatterns([moved]).map(p => p.detail.split(':')[0]), [moved.split('/').pop() + '/howto/own/odd'], 'there too, what is implemented covered: only the stray name')
     // a platform's component pattern: known once a platform declares its organisation
     const comp = tree({ 'package.json': {}, 'howto/README.md': '# howto/\n\nIts how-tos.\n', 'howto/c/README.md': HOWTO('myctral-component') }); made.push(comp)
     const plat = tree({ 'package.json': { platform: 'myctral' }, 'howto/README.md': '# howto/\n\nIts how-tos.\n', 'howto/p/README.md': HOWTO('platform'), 'howto/n/README.md': HOWTO('package') }); made.push(plat)

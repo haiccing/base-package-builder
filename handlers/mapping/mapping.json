@@ -107,6 +107,15 @@
     "build": true,
     "runtime": false
   },
+  "package/see-also": {
+    "protocol": "package",
+    "action": "see-also",
+    "input": "package",
+    "output": "message",
+    "handler": "pear-full-square/base-package-builder/seeAlso",
+    "build": true,
+    "runtime": false
+  },
   "package/test": {
     "protocol": "package",
     "action": "test",
