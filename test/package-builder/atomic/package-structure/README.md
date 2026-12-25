@@ -21,7 +21,7 @@ The package's structure tested: its files, its tests, what it provides, nothing 
 
 ## ignored checks
 
-- **Nothing ignored**: no file under the package's folder that git ignores, `git ls-files --others --ignored --exclude-standard`.
+- **Nothing ignored**: no untracked file under the package's folder that git ignores, by any of git's usual ignore files.
 - **Allowed**: `modules/node_modules/`, where a `.gitignore` ignores it, ignored by design.
 - **Its folder**: the package's, `HAICC_REPORT_FOLDER` when run from a bundle.
 - **Skipped**: from a bundle not told, and outside a git tree.
