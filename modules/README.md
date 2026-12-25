@@ -5,6 +5,7 @@ The package's code: its modules and the third-party code they use.
 ## Links
 
 - [base-package-builder](pear-full-square/base-package-builder/): The one-package tools: a package built and pre-released, its structure, its bases, its push requests and updates.
+- [base-package-builder-logging](pear-full-square/base-package-builder-logging/): The platform's logging: two raw streams, headline and detail, linked by a GUID, fire and forget.
 - [base-package-builder-test](pear-full-square/base-package-builder-test/): The builder's tests as data: the test protocol's handlers, a bag of records run by request, a report its answer.
 - [mrepo-base-info](pear-full-square/mrepo-base-info/): The mrepo info protocol: an mrepo's pages, extracted from its packages and read by keywords from the top down.
 - [mrepo-base-request](pear-full-square/mrepo-base-request/): The mrepo request protocol: it takes requests in from the inbox and moves them through pending, execute and done.

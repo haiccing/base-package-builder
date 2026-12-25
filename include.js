@@ -2,6 +2,10 @@
 // from it, each with its imports resolved; written by package/assemble,
 // never edited by hand, never run.
 import './main.js'
+import './modules/pear-full-square/base-package-builder-logging/index.js'
+import './modules/pear-full-square/base-package-builder-logging/test/log/log.test.js'
+import './modules/pear-full-square/base-package-builder-logging/test/to-file/to-file.test.js'
+import './modules/pear-full-square/base-package-builder-logging/test/to-file/writer.js'
 import './modules/pear-full-square/base-package-builder-test/external/by-agent/index.js'
 import './modules/pear-full-square/base-package-builder-test/external/run-bag/index.js'
 import './modules/pear-full-square/base-package-builder-test/external/run/index.js'

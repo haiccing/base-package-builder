@@ -35,8 +35,8 @@ The one-package tools: a package assembled, bundled and pre-released, its action
 - **main.js**: the dispatcher, the bundle's main, the same in every package, copied from `dispatcher/main.js`.
 - **include.js**: every own `.js` file imported, written at assembly, the bundle packed from it.
 - **The program**: `bundle/run`, meanwhile `/run`.
-- **What it carries**: its module, `base-package-builder-test` (its module's own), and the test modules, `mrepo-base-info` and `pkgm-base-check`, as every package carrying its module carries them.
-- **Principal**: of its module, of `base-package-builder-test` and of `pkgm-base-check`.
+- **What it carries**: its module, `base-package-builder-test` (its module's own), and the test modules, `mrepo-base-info` and `pkgm-base-check`, as every package carrying its module carries them; and `base-package-builder-logging`, carried by another package where that names it.
+- **Principal**: of its module, of `base-package-builder-test`, of `base-package-builder-logging` and of `pkgm-base-check`.
 - **The base of all**: every package's base, down its chain; it names no base of its own.
 - **Its folders**: it declares its top folders owned, `dispatcher/`, `handlers/`, `protocols/`, `test/`, `test-reports/`, `howto/`, `mrepo/`, `example/` and `name/`.
 - **dispatcher/**: the dispatcher's code, every package's copy by its base update.

@@ -1,8 +1,8 @@
 {
   "package": "haiccing/base-package-builder",
-  "content": "e1615e714a30020cf37c3b30a8bc16d0a35e2dfb590602a9766c91458bee4fc9",
+  "content": "daa69494e547b1a997877ca4b9723e9441877af6b4b103d339e3994f178c2421",
   "bare": "v1.40.2",
-  "date": "2026-12-24T10:43:42.839Z",
+  "date": "2026-12-25T19:33:38.136Z",
   "set": "full",
   "ok": true,
   "units": [
@@ -23,12 +23,12 @@
       "unit": "package-builder/atomic/documentation-pages/pages",
       "ok": true,
       "tests": {
-        "passed": 199,
-        "total": 199
+        "passed": 203,
+        "total": 203
       },
       "asserts": {
-        "passed": 199,
-        "total": 199
+        "passed": 203,
+        "total": 203
       },
       "failures": []
     },
@@ -68,6 +68,19 @@
       "asserts": {
         "passed": 575,
         "total": 575
+      },
+      "failures": []
+    },
+    {
+      "unit": "package-builder/atomic/modules-units/units/pear-full-square/base-package-builder-logging",
+      "ok": true,
+      "tests": {
+        "passed": 13,
+        "total": 13
+      },
+      "asserts": {
+        "passed": 33,
+        "total": 33
       },
       "failures": []
     },
@@ -250,6 +263,19 @@
       "asserts": {
         "passed": 28,
         "total": 28
+      },
+      "failures": []
+    },
+    {
+      "unit": "package-builder/atomic/documentation-rules/what-and-why",
+      "ok": true,
+      "tests": {
+        "passed": 58,
+        "total": 58
+      },
+      "asserts": {
+        "passed": 58,
+        "total": 58
       },
       "failures": []
     }

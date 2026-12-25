@@ -1,28 +1,29 @@
 # Test report: haiccing/base-package-builder
 
-The package passed its `full`: all 19 units, 769 of 769 tests and 3307 of 3307 asserts.
+The package passed its `full`: all 21 units, 844 of 844 tests and 3402 of 3402 asserts.
 
 | | |
 |---|---|
 | Package | `haiccing/base-package-builder` |
 | Name | `full` |
 | Result | passed |
-| Units | 19 of 19 passed |
-| Tests | 769 of 769 passed |
-| Asserts | 3307 of 3307 passed |
-| Run | 2026-12-24 10:43 UTC |
+| Units | 21 of 21 passed |
+| Tests | 844 of 844 passed |
+| Asserts | 3402 of 3402 passed |
+| Run | 2026-12-25 19:33 UTC |
 | Bare | v1.40.2 |
-| Content | `e1615e714a30020cf37c3b30a8bc16d0a35e2dfb590602a9766c91458bee4fc9` |
+| Content | `daa69494e547b1a997877ca4b9723e9441877af6b4b103d339e3994f178c2421` |
 
 ## Units
 
 | Unit | Result | Tests | Asserts |
 |---|---|---|---|
 | `package-builder/atomic/code-rules/rules` | passed | 1 of 1 | 2 of 2 |
-| `package-builder/atomic/documentation-pages/pages` | passed | 199 of 199 | 199 of 199 |
+| `package-builder/atomic/documentation-pages/pages` | passed | 203 of 203 | 203 of 203 |
 | `package-builder/atomic/package-structure/ignored` | passed | 1 of 1 | 2 of 2 |
 | `package-builder/atomic/package-structure/structure` | passed | 1 of 1 | 1 of 1 |
 | `package-builder/atomic/modules-units/units/pear-full-square/base-package-builder` | passed | 140 of 140 | 575 of 575 |
+| `package-builder/atomic/modules-units/units/pear-full-square/base-package-builder-logging` | passed | 13 of 13 | 33 of 33 |
 | `package-builder/atomic/modules-units/units/pear-full-square/base-package-builder-test` | passed | 83 of 83 | 351 of 351 |
 | `package-builder/atomic/modules-units/units/pear-full-square/mrepo-base-info` | passed | 12 of 12 | 81 of 81 |
 | `package-builder/atomic/modules-units/units/pear-full-square/mrepo-base-request` | passed | 48 of 48 | 422 of 422 |
@@ -37,6 +38,7 @@ The package passed its `full`: all 19 units, 769 of 769 tests and 3307 of 3307 a
 | `package-builder/atomic/dispatcher-units/dispatch` | passed | 21 of 21 | 178 of 178 |
 | `package-builder/atomic/handlers-actions/actions` | passed | 5 of 5 | 18 of 18 |
 | `package-builder/atomic/pre-release-program/program` | passed | 7 of 7 | 28 of 28 |
+| `package-builder/atomic/documentation-rules/what-and-why` | passed | 58 of 58 | 58 of 58 |
 
 ## Known issues
 

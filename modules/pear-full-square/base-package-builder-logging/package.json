@@ -1,0 +1,20 @@
+{
+  "name": "base-package-builder-logging",
+  "version": "0.1.0",
+  "description": "The platform's logging: two raw streams, headline and detail, linked by a GUID, fire and forget.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "brittle-bare test/*/*.test.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bare-crypto": "latest",
+    "bare-fs": "latest"
+  },
+  "devDependencies": {
+    "brittle": "latest"
+  },
+  "status": "active",
+  "pending": []
+}
