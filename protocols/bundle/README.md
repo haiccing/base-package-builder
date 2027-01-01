@@ -7,8 +7,8 @@ The context of a bundle: compared, validated, tested, and what passes from it to
 - [compare](compare/): Two bundles compared file by file.
 - [validate](validate/): A bundle checked against the root it was built from.
 - [base-diff](base-diff/): A package's bundle against its base's repository, by the base folders.
-- [base-push](base-push/): A push request of a package's changes to its direct base, from its bundle.
-- [module-push](module-push/): A push request of a package's changed modules, from its bundle.
+- [base-push](base-push/): A push of a package's changes to its direct base, from its bundle.
+- [module-push](module-push/): A push of a package's changed modules, from its bundle.
 - [test](test/): A bag run by its name, mapped onto `test/run-bag`, its report the answer.
 
 ## Concepts

@@ -12,5 +12,6 @@ The tests of base-package-builder-test, a folder each.
 - [report](report/)
 - [run](run/)
 - [run-bag](run-bag/)
+- [run-changed](run-changed/)
 - [script](script/)
 - [units](units/)

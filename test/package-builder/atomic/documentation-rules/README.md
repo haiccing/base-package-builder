@@ -1,6 +1,6 @@
 # test/package-builder/atomic/documentation-rules/
 
-The package's pages judged against the documentation rules, a page at a time.
+The package's pages judged against the documentation rules, a call a page.
 
 ## Tests
 
@@ -9,11 +9,12 @@ The package's pages judged against the documentation rules, a page at a time.
 ## what-and-why checks
 
 - **The rule**: a page says what and why, and the detail stays in the code; the test judges the detail half.
-- **Its handler**: `by-agent`, a page at a time, its examples given.
+- **Its handler**: `by-agent`, a call a page, its examples given.
 
 ## Its run
 
-- **In `full`**: run at the pre-release, about three minutes; on its own, `test/run-bag documentation-rules`.
+- **In `full`**: run at a full pre-release, several pages at once; on its own, `test/run-bag documentation-rules`.
+- **In a changed run**: the changed pages alone, all when the record or an example changed.
 - **Not in `build`**: the default run, during development, asks no agent.
 
 ## Its examples

@@ -5,7 +5,7 @@
 // manifest (<release>/<org>/manifest.json); set aside what a bundle adds,
 // the third-party code it reaches and their licences (bundle's
 // thirdPartyOf), its addons (offloaded, not among its files), and the test
-// reports (bundle's isReport).
+// reports (bundle's isReport). entryOf and differences shared with test.
 import { readFileSync, existsSync, statSync } from 'bare-fs'
 import { join, resolve, basename } from 'bare-path'
 import Bundle from 'bare-bundle'
@@ -24,7 +24,7 @@ function boundary (folder, release) {
 }
 
 // A package's manifest entry in a sources folder: null when not there.
-function entryOf (folder, name) {
+export function entryOf (folder, name) {
   const mf = join(folder, name.split('/')[0], 'manifest.json')
   return existsSync(mf) ? JSON.parse(readFileSync(mf, 'utf8')).packages?.[name] ?? null : null
 }
@@ -33,7 +33,7 @@ function entryOf (folder, name) {
 // package's top (/<path>), what a bundle adds and the test reports set
 // aside: what the package adds, removes and changes against its release.
 // -> { added, removed, changed }.
-function differences (at, bundle) {
+export function differences (at, bundle) {
   const ours = new Set(packageFiles(at).map(p => `/${p}`).filter(k => !isReport(k)))
   const theirs = new Set(Object.keys(bundle.files).filter(k => !isReport(k) && !thirdPartyOf(k)))
   return {

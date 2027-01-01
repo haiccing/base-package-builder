@@ -1,0 +1,7 @@
+{
+  "handler": "pear-full-square/base-package-builder-test/runChanged",
+  "build": true,
+  "runtime": false,
+  "input": "files",
+  "output": "report"
+}

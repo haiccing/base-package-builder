@@ -14,8 +14,9 @@ The builder's tests as data: the test protocol's handlers, a bag of records run 
 
 - **test/run**: the tests a path selects, run.
 - **test/run-bag**: every bag of a name, run, across the families, `test/bags.json` its lookup.
+- **test/run-changed**: the tests a list of changed files calls for, run.
 - **script**: a record's file run in the unit's own process, its brittle summary its result.
-- **by-agent**: a rule's request put to an agent, `claude -p`, a page at a time, its verdict the result.
+- **by-agent**: a rule's request put to an agent, `claude -p`, a call a page, its verdict the result.
 - **units**: each carried module's own unit tests, a unit a module.
 
 ## The run
@@ -24,6 +25,7 @@ The builder's tests as data: the test protocol's handlers, a bag of records run 
 - **A unit its own process**: started as `<program> /test/<record path>`, the program a `main.js`, the package's or, from a bundle, its floating instance's, which calls `unit` there, the record's handler run in it; `units`' each module as `/test/<record path>/<org>/<module>`, the modules read from the package's `modules/`.
 - **A unit's form told apart**: a record path holds `/atomic/`, a bag's name no `/`.
 - **A test a unit**: each record run by the handler it names, with its input; `units` a unit a carried module, named `<record's path>/<org>/<module>`.
+- **What changed**: `full`'s `script` tests all, a changed module's unit tests and those of the modules importing it, the changed pages judged; what is left out said.
 - **A composite resolved**: its `members.json` names bags, each resolved by name, down to the atomic ones, each test once.
 - **Every failure reported**: a failing test, a unit where no test ran, a unit with no assert, a thrown error and a refused name.
 - **A dormant bag not run**: one whose page the dormant mark covers (`internal/pages/`), by name, by path or in a composite: said, in no count.

@@ -5,10 +5,6 @@
 // (internal/see-also/), each page read again, as it may have been edited
 // while the agent was asked. A dry run: the agent asked, what it would add and
 // remove said, nothing written.
-// The only file of this module importing base-package-builder-test by name,
-// and imported by index.js alone (README.md, "Module imports"): a
-// pre-release runs this module's working copy over the last release's test
-// module, which may not have what is imported here.
 import { readFileSync, writeFileSync, existsSync, statSync } from 'bare-fs'
 import { join, posix } from 'bare-path'
 import { agentOf, ask } from 'base-package-builder-test'

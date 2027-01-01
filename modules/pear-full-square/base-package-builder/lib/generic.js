@@ -17,7 +17,10 @@
 //                          owner: { owners: { <folder>: <name> }, refused:
 //                          [<folder>] }, refused the folders none owns
 //   filesOf(dir)           a repository copy's files, { <path>: bytes },
-//                          .git and node_modules aside
+//                          .git and node_modules aside; the bytes' exec
+//                          whether the file has the exec bit, for changes
+//                          and writeChanges; a bundle's files hold none
+//                          (a release keeps no bit)
 //   inBase(path, owns)     whether a file is in the base folders: in a
 //                          folder, not modules/, under no folder the package
 //                          declares owned
@@ -27,15 +30,19 @@
 //                          folder from does not carry left as it is in to,
 //                          not compared, unless from is whole (a base's
 //                          whole repository): then every base folder of to;
-//                          a page's ## See also not compared
+//                          a page's ## See also not compared; a file
+//                          whose exec bit alone differs changed, the bit
+//                          not compared with a bundle's file
 //   hidden(from, to, owns) the folders the package declares owned that to
 //                          has, where the two differ, a page's ## See also
-//                          not compared: [<folder>] sorted
+//                          not compared, the exec bit as changes has it:
+//                          [<folder>] sorted
 //   writeChanges(dir, from, d)  those changes written into a folder: each
 //                          file added or changed as from holds it, each
 //                          removed deleted; a page with the ## See also it
-//                          has there, none where it is new
-import { readFileSync, writeFileSync, readdirSync, lstatSync, existsSync, mkdirSync, rmSync } from 'bare-fs'
+//                          has there, none where it is new; its exec bit
+//                          from's, or from a bundle's file, as it is there
+import { readFileSync, writeFileSync, readdirSync, lstatSync, existsSync, mkdirSync, rmSync, chmodSync } from 'bare-fs'
 import { join, dirname } from 'bare-path'
 import { readSeeAlso, withSeeAlso, withoutSeeAlso } from '../internal/see-also/index.js'
 import { isPage } from '../internal/page/index.js'
@@ -100,7 +107,7 @@ export function filesOf (dir, at = '') {
     if (aside(n)) continue
     const st = lstatSync(join(dir, p))
     if (st.isDirectory()) Object.assign(out, filesOf(dir, p))
-    else if (st.isFile()) out[p] = readFileSync(join(dir, p))
+    else if (st.isFile()) out[p] = Object.assign(readFileSync(join(dir, p)), { exec: (st.mode & 0o111) !== 0 })
   }
   return out
 }
@@ -116,8 +123,10 @@ const carries = (paths, path) => {
   return paths.some(p => under(p, folder))
 }
 
-// Whether a file is the same in two trees, a page's ## See also set aside.
-const same = (path, a, b) => a.equals(b) || (isPage(path) && withoutSeeAlso(a.toString()) === withoutSeeAlso(b.toString()))
+// Whether a file is the same in two trees, its exec bit where both hold
+// one, a page's ## See also set aside.
+const sameBit = (a, b) => a.exec === undefined || b.exec === undefined || a.exec === b.exec
+const same = (path, a, b) => sameBit(a, b) && (a.equals(b) || (isPage(path) && withoutSeeAlso(a.toString()) === withoutSeeAlso(b.toString())))
 
 export function changes (from, to, owns, whole = false) {
   const source = Object.keys(from).filter(p => inBase(p, owns))
@@ -151,6 +160,7 @@ export function writeChanges (dir, from, d) {
     const file = join(dir, p)
     mkdirSync(dirname(file), { recursive: true })
     writeFileSync(file, isPage(p) ? withOwn(file, from[p].toString()) : from[p])
+    if (from[p].exec !== undefined) chmodSync(file, from[p].exec ? 0o755 : 0o644)
   }
   for (const p of d.removed) rmSync(join(dir, p))
 }

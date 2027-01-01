@@ -6,6 +6,7 @@ The context of a package's tests: bags of tests run by request, a report their a
 
 - [run](run/): The tests a path selects run, a bag or a test, its report the answer.
 - [run-bag](run-bag/): Every bag of a name run, across the package's test folders, its report the answer.
+- [run-changed](run-changed/): The tests that a package's changed files call for run, its report the answer.
 
 ## Concepts
 

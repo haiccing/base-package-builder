@@ -1,6 +1,6 @@
 # test/by-agent/
 
-The tests of `by-agent`: a rule judged a page at a time, by a stand-in `claude` first on the PATH.
+The tests of `by-agent`: a rule judged, a call a page, by a stand-in `claude` first on the PATH.
 
 ## Tests
 
@@ -9,6 +9,8 @@ The tests of `by-agent`: a rule judged a page at a time, by a stand-in `claude` 
 - **a wrong verdict on an example, or none**: a failure, the pages judged all the same.
 - **a verdict**: the last line, `PASS` alone or `FAIL: <why>`; any other none, a failure, on a page, a good example and a bad one.
 - **linked pages**: with `linked`, each page its See also leads to given after it, under its path; a page without a See also not judged; an example given as it is; none given without the input's ask.
+- **pages given**: those alone judged, the examples not; a dormant one, or one under modules/, not.
+- **several at once**: more than one call under way, never more than the fixed number, the results in the pages' order whichever ends first.
 - **none to judge**: no page with a See also, or each dormant, a pass, said, nothing asked, without claude too.
 - **dormant**: a page the mark covers, its own or one above it, not judged, its failure none; judged once the mark is gone.
 - **a failure**: its verdict FAIL, its why the assert's; no verdict, its answer; the agent failing, its last words.

@@ -14,6 +14,9 @@
 //              none of its units run, itself said
 //   a unit     started as <program> /test/<unit>, the program the bundle's
 //              floating instance's main.js, else the package's main.js
+//   its pages  a changed run's, of a judged test: given to its unit in its
+//              environment, PAGES, its handler's args; any other unit
+//              started without, one left in the run's own environment too
 // Read where it runs: from the package's folder, this file at
 // modules/<org>/<module>/lib/, the package four folders up; or from the
 // bundle's own files when run from it.
@@ -38,6 +41,8 @@ const UNITS = 'pear-full-square/base-package-builder-test/units'
 // own; another module's, its dry run not known, never.
 const WITH_DRY_RUN = [UNITS, 'pear-full-square/base-package-builder-test/script', 'pear-full-square/base-package-builder-test/byAgent']
 const BAGS = 'test/bags.json'
+// The variable a changed run gives a unit its pages by, a JSON list.
+const PAGES = 'HAICC_CHANGED_PAGES'
 
 // The package's files, where it runs from, read once: the bundle's own
 // (its file read with bare-bundle), else its folder. -> { root, has(p),
@@ -235,11 +240,14 @@ async function instantiate () {
   return { program: join(dir, 'main.js'), remove: () => fs.rmSync(dir, { recursive: true, force: true }) }
 }
 
+// A unit's environment: the run's own, PAGES its pages where given, else none.
+const envOf = pages => ({ ...Object.fromEntries(os.getEnvKeys().filter(k => k !== PAGES).map(k => [k, os.getEnv(k)])), ...(pages ? { [PAGES]: JSON.stringify(pages) } : {}) })
+
 // A unit run in its own process, bare <program> /test/<unit>: its lines,
 // its summary and its own failure. -> { unit, ok, tests, asserts, failures }
-function runOne (exec, program, u) {
+function runOne (exec, program, u, pages) {
   return new Promise(resolve => {
-    const child = spawn(os.execPath(), [program, `/test/${u}`], { stdio: ['ignore', 'pipe', 'pipe'] })
+    const child = spawn(os.execPath(), [program, `/test/${u}`], { env: envOf(pages), stdio: ['ignore', 'pipe', 'pipe'] })
     let out = ''
     child.stdout.on('data', d => { out += d })
     child.stderr.on('data', d => { out += d })
@@ -254,12 +262,13 @@ function runOne (exec, program, u) {
 }
 
 // The units, each its own process, in order, a step each at info, its
-// lines at debug. -> { ok, units: [{ unit, ok, tests, asserts, failures }] }
-export async function runUnits (exec, units) {
+// lines at debug; given, a unit's pages by its name. -> { ok, units: [{
+// unit, ok, tests, asserts, failures }] }
+export async function runUnits (exec, units, given = {}) {
   const instance = await instantiate()
   try {
     const results = []
-    for (const u of units) results.push(await exec.step('unit', r => `${u}: ${r.ok ? 'passed' : 'failed'}.`, () => runOne(exec, instance.program, u), 'info'))
+    for (const u of units) results.push(await exec.step('unit', r => `${u}: ${r.ok ? 'passed' : 'failed'}.`, () => runOne(exec, instance.program, u, given[u]), 'info'))
     return { ok: results.every(r => r.ok), units: results }
   } finally { instance.remove() }
 }
@@ -332,19 +341,21 @@ async function dryLines (exec, units) {
 }
 
 // The answer of a run by its request (test/run-bag <name>, test/run
-// <URI>), of what it runs, { units, dormant }: the outcome first, a failed
-// unit a line, a dormant bag left out a line, the known issues a line each
+// <URI>, test/run-changed), of what it runs, { units, dormant }, a changed
+// run's pages given and its lines on what is left out with them, { given,
+// leftOut }: the outcome first, a failed unit a line, what is left out, a
+// dormant bag a line, the known issues a line each
 // where no report is written, its report attached; not ok when a unit
 // failed; no unit, passed, nothing run. A dry run: its units, their
 // handlers' answers to one, and the dormant bags, nothing run.
-export async function answerOf (exec, asked, name, { units, dormant }, dry) {
+export async function answerOf (exec, asked, name, { units, dormant, given, leftOut: notCalled = [] }, dry) {
   const counted = `${units.length} ${units.length === 1 ? 'unit' : 'units'}`
-  const leftOut = dormant.map(p => `Dormant: ${p}, left out.`)
+  const leftOut = [...notCalled, ...dormant.map(p => `Dormant: ${p}, left out.`)]
   if (dry) {
     exec.log('info', 'dryRun', `${asked}: ${counted}.`)
     return { message: [`Dry run: ${asked}, ${counted}, nothing run.`, ...await dryLines(exec, units), ...leftOut].join('\n'), attachments: [{ name: 'targets', type: 'targets', value: units }] }
   }
-  const result = await reported(name, () => runUnits(exec, units))
+  const result = await reported(name, () => runUnits(exec, units, given))
   const failed = result.units.filter(u => !u.ok)
   const outcome = failed.length ? `Failed: ${asked}, ${failed.length} of ${counted}.` : `Passed: ${asked}, ${units.length ? counted : 'nothing run'}.`
   const message = [
@@ -357,9 +368,12 @@ export async function answerOf (exec, asked, name, { units, dormant }, dry) {
   return { ok: result.ok, message, attachments: [{ name: 'report', type: 'report', value: { target: asked, ok: result.ok, units: result.units, knownIssues: result.knownIssues } }] }
 }
 
+const pagesGiven = () => os.hasEnv(PAGES) ? JSON.parse(os.getEnv(PAGES)) : []
+
 // A unit's own process, its entry /test/<unit>: its record found, the rest
-// of the unit's path its args (units': the module, <org>/<module>); the
-// record's handler called, its tests run in this process. Its exec: a line
+// of the unit's path its args (units': the module, <org>/<module>), else
+// the pages a changed run gives it (PAGES), none otherwise; the record's
+// handler called, its tests run in this process. Its exec: a line
 // on standard error for error and warn, the rest kept off its output.
 export async function unit (u) {
   const f = await filesOf()
@@ -367,7 +381,7 @@ export async function unit (u) {
   if (!p) throw new Error(`no such unit: ${u}, no record on its path`)
   // console: a unit's own exec, its errors and warnings on standard error, kept off brittle's output
   const exec = { log: (level, event, line) => { if (level === 'error' || level === 'warn') console.error(`${level} ${event}: ${line}`) }, step: async (event, line, fn) => fn() }
-  return handled(exec, f, p, { args: u === p ? [] : [u.slice(p.length + 1)] })
+  return handled(exec, f, p, { args: u === p ? pagesGiven() : [u.slice(p.length + 1)] })
 }
 
 // A file from the package's top, as a URL to import, where it runs: its

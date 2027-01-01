@@ -2,7 +2,7 @@
 // (bare base-package-builder.bundle bundle/run <tool> ..., meanwhile
 // /run) or from the package's folder (bare run.js <tool> ...), the
 // tool's name first:
-//   pre-release     <package folder>... [--out=<folder>] [--force] [--root=<folder>] [--hosts=<platform>,...]
+//   pre-release     <package folder>... [--out=<folder>] [--force] [--root=<folder>] [--hosts=<platform>,...] [--changed=<release folder>]
 //   assemble        <package folder> [--root=<folder>]
 //   bundle          <package folder> [--out=<folder>] [--org=<org>] [--root=<folder>] [--hosts=<platform>,...]
 // Each handed to base-package-builder's function of that name with the

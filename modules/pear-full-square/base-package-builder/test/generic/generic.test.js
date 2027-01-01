@@ -1,9 +1,10 @@
 // The folders and their owners (lib/generic.js): a package's named folders
 // and their owners down a base chain, and the base folders a package
 // pushes and takes, on stand-ins in a stand-in root (stand-in.js): a
-// builder package, a base on it, a package on that base. Removed after.
+// builder package, a base on it, a package on that base; a file's exec bit
+// compared and written. Removed after.
 import test, { hook } from 'brittle'
-import { rmSync, existsSync, mkdirSync } from 'bare-fs'
+import { rmSync, existsSync, mkdirSync, chmodSync, statSync } from 'bare-fs'
 import { join } from 'bare-path'
 import { chainOf, holdsBase, ownerOf, ownersOf, filesOf, inBase, changes, hidden, writeChanges } from '../../index.js'
 import { standIn, put } from '../stand-in.js'
@@ -108,6 +109,29 @@ test('base folders: a base\'s folders less those the package declares owned, the
   t.is(after['handlers/mapping/mapping.json'].toString(), '{"theirs":1}', 'an owned subfolder: kept')
   t.is(after['README.md'].toString(), '# theirs\n', 'the root: kept')
   t.absent(existsSync(join(dir, 'test/package-builder/atomic/documentation/gone.md')), 'removed: deleted')
+})
+
+test('the exec bit: a file whose bit alone differs changed, and written with it, set or cleared; a bundle\'s file, which holds none, its bit not compared, and left as it is there', (t) => {
+  const bit = (dir, p) => (statSync(join(dir, p)).mode & 0o111) !== 0
+  const folder = (name, files, exec) => {
+    const dir = join(root, name)
+    for (const [p, v] of Object.entries(files)) put(dir, p, v)
+    for (const p of exec) chmodSync(join(dir, p), 0o755)
+    return dir
+  }
+  const files = { 'lib/set.sh': 'echo a\n', 'lib/cleared.sh': 'echo b\n', 'lib/same.sh': 'echo c\n', 'lib/README.md': '# lib/\n' }
+  const from = folder('exec-from', { ...files, 'lib/new.sh': 'echo d\n' }, ['lib/set.sh', 'lib/same.sh', 'lib/new.sh'])
+  const to = folder('exec-to', files, ['lib/cleared.sh', 'lib/same.sh'])
+  const d = changes(filesOf(from), filesOf(to), [])
+  t.alike(d, { added: ['lib/new.sh'], removed: [], changed: ['lib/cleared.sh', 'lib/set.sh'] }, 'the bit set or cleared, a change')
+  writeChanges(to, filesOf(from), d)
+  t.alike(['lib/set.sh', 'lib/cleared.sh', 'lib/same.sh', 'lib/new.sh', 'lib/README.md'].map(p => bit(to, p)), [true, false, true, true, false], 'written: each file\'s bit, an added one\'s too')
+  t.alike(changes(filesOf(from), filesOf(to), []), { added: [], removed: [], changed: [] }, 'nothing left to change')
+  const bundled = Object.fromEntries(Object.entries({ ...files, 'lib/new.sh': 'echo d\n' }).map(([p, v]) => [p, B(v)]))
+  t.alike(changes(bundled, filesOf(to), []), { added: [], removed: [], changed: [] }, 'a bundle\'s files: the bit not compared')
+  bundled['lib/set.sh'] = B('echo changed\n')
+  writeChanges(to, bundled, changes(bundled, filesOf(to), []))
+  t.ok(bit(to, 'lib/set.sh'), 'a bundle\'s file written: the bit as it was there')
 })
 
 test('the builder: its top folders declared, no base', (t) => {

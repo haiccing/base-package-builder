@@ -6,6 +6,7 @@ The test protocol's handlers and the handlers a test's record names.
 
 - [run](run/)
 - [run-bag](run-bag/)
+- [run-changed](run-changed/)
 - [script](script/)
 - [by-agent](by-agent/)
 - [units](units/)

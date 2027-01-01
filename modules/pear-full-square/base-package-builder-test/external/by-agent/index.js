@@ -3,8 +3,11 @@
 // the rule's examples first, the good ones then the bad, then every page of
 // the package its menus reach from its README.md, those under modules/ and
 // the dormant (internal/pages/) apart, judged by the agent
-// (internal/agent/), one call each, a brittle test each, its verdict its
+// (internal/agent/), one call each, AT_A_TIME under way at most, started in
+// that order, a brittle test each, in that order too, its verdict its
 // assert.
+//   args       a changed run's pages, of those above the only ones judged,
+//              the examples given and not judged; none given, all
 //   input      { request, examples, linked }: the rule's question, its
 //              examples' folder in the bag (good-<n>.md, bad-<n>.md), and,
 //              for a rule on links, linked true: each page its ## See also
@@ -88,14 +91,35 @@ const naming = name => new RegExp(`(?<![\\w./-])${name.replace(/[.*+?^${}()|[\]\
 // How many of a thing: 1 page, 2 pages.
 const counted = (n, what) => `${n} ${what}${n === 1 ? '' : 's'}`
 
-export async function byAgent (exec, { uri, input, flags }) {
+// How many judging calls are under way at a time, at most.
+const AT_A_TIME = 6
+
+// Calls run most at a time at most, each started in the order given as one
+// before it ends. -> fn => its result
+function limited (most) {
+  let under = 0
+  const waiting = []
+  return async fn => {
+    if (under === most) await new Promise(resolve => waiting.push(resolve))
+    else under++
+    // one waiting takes its place, else the place is free
+    try { return await fn() } finally { const next = waiting.shift(); if (next) next(); else under-- }
+  }
+}
+
+// The pages a judged test judges, whole: those the menus reach but the
+// dormant; with linked, those with a See also alone. run-changed's too.
+export const pagesToJudge = (f, { linked = false }) => pagesOf(f).filter(p => !dormantAt(f, p) && (!linked || linkedOf(f, p).length))
+
+export async function byAgent (exec, { uri, input, args = [], flags }) {
   const f = await filesOf()
   const record = uri?.[0]
   if (typeof record !== 'string' || typeof input?.request !== 'string' || typeof input?.examples !== 'string' || !['undefined', 'boolean'].includes(typeof input.linked)) throw new Error('Refused: by-agent, its input { request, examples, linked }, linked true or false where given, its record\'s path its uri.')
   const { request, linked = false } = input
   const [bag, rule] = record.split('/').slice(-2)
   const examples = examplesOf(f, `test/${dirname(record)}/${input.examples}`)
-  const pages = await exec.step('pages', p => `${counted(p.length, 'page')}, ${counted(examples.length, 'example')}.`, () => pagesOf(f).filter(p => !dormantAt(f, p) && (!linked || linkedOf(f, p).length)))
+  const pages = await exec.step('pages', p => `${counted(p.length, 'page')}, ${counted(examples.length, 'example')}.`, () => pagesToJudge(f, input).filter(p => !args.length || args.includes(p)))
+  const judged = args.length ? [] : examples
   const dry = flags['dry-run'] === true
   if (!pages.length) {
     const none = `no page${linked ? ' with a See also' : ''} to judge, nothing asked.`
@@ -103,29 +127,33 @@ export async function byAgent (exec, { uri, input, flags }) {
     test(rule, (t) => { t.pass(`${rule}: ${none}`) })
     return `Passed: ${rule}, ${none}`
   }
-  if (dry) return [`Dry run: ${rule}, ${counted(examples.length, 'example')} and ${counted(pages.length, 'page')} to judge, nothing asked.`, ...examples.map(e => `Example: ${e.name}`), ...pages.map(p => `Page: ${p}`)].join('\n')
+  if (dry) return [`Dry run: ${rule}, ${counted(judged.length, 'example')} and ${counted(pages.length, 'page')} to judge, nothing asked.`, ...judged.map(e => `Example: ${e.name}`), ...pages.map(p => `Page: ${p}`)].join('\n')
   const agent = agentOf()
   if (!agent) {
     exec.log('warn', 'skipped', `${rule}: no claude on the PATH.`)
     test(rule, { skip: true }, () => {})
     return `Skipped: ${rule}, no claude on the PATH.`
   }
-  const judge = async (given, heading, text) => verdictOf(await ask(agent, requestOf(request, given, heading, text)))
+  const atATime = limited(AT_A_TIME)
+  // a call, started as soon as there is a place, its verdict awaited by its test
+  const judge = (given, heading, text) => atATime(async () => verdictOf(await ask(agent, requestOf(request, given, heading, text))))
   // no time limit on a test: a call takes as long as the agent does
-  for (const e of examples) {
+  for (const e of judged) {
+    const verdict = judge(examples.filter(x => x !== e), 'The page to judge:', e.text)
     test(`example ${e.name}`, { timeout: 0 }, async (t) => {
-      const { pass, why } = await judge(examples.filter(x => x !== e), 'The page to judge:', e.text)
+      const { pass, why } = await verdict
       t.ok(pass === e.good, `${rule}: ${e.name}: ${pass === e.good ? 'judged as its name says' : why || 'judged to hold, breaking the rule'}`)
     })
   }
   const overriding = naming(`${bag}/${rule}`)
   for (const page of pages) {
+    const verdict = judge(examples, `The page to judge, ${page}:`, linked ? withLinked(f, page) : f.read(page))
     test(page, { timeout: 0 }, async (t) => {
-      const { pass, why } = await judge(examples, `The page to judge, ${page}:`, linked ? withLinked(f, page) : f.read(page))
+      const { pass, why } = await verdict
       if (pass) t.pass(`${rule}: holds`)
       else if (readPage(f.read(page)).knownIssues.some(k => overriding.test(k))) t.pass(`${rule}: overridden by its known issue: ${why}`)
       else t.fail(`${rule}: ${why}`)
     })
   }
-  return `Judged: ${rule}, ${counted(examples.length, 'example')}, ${counted(pages.length, 'page')}.`
+  return `Judged: ${rule}, ${counted(judged.length, 'example')}, ${counted(pages.length, 'page')}.`
 }

@@ -1,13 +1,13 @@
 // A package's pre-release, as a program: a thin wrapper over the handler of
 // package/test (external/test, its README.md and its header: what it runs
 // and writes, and why).
-//   bare package-test.js <package folder>... [--out=<folder>] [--force] [--root=<folder>] [--hosts=<platform>,...]
+//   bare package-test.js <package folder>... [--out=<folder>] [--force] [--root=<folder>] [--hosts=<platform>,...] [--changed=<release folder>]
 // Its arguments a form's, as the dispatcher reads them (--<name>=<value>,
 // --<name>), the handler run with an exec of its own: its log at error
 // (a run not passed, its answer message, a line each) on standard error,
 // the rest kept off this output. One line of JSON a package, its step
-// package's: { package, report, ok, content }, report one of current
-// (nothing run), written. preRelease({ args, print, printError }), the
+// package's: { package, set, report, ok, content }, set what was run, full or
+// changed, report one of current (nothing run), written. preRelease({ args, print, printError }), the
 // program, is exported: its exit code its answer (0 every one passed, 1
 // one did not, 2 refused: no package folder given, or a package refused by
 // its assembly or its bundling, its handler mapping, said on stderr; the

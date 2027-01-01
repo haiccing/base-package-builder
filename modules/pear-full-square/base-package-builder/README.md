@@ -1,6 +1,6 @@
 # base-package-builder
 
-The one-package tools: a package built and pre-released, its structure, its bases, its push requests and updates.
+The one-package tools: a package built and pre-released, its structure, its bases, its pushes and updates.
 
 ## Links
 
@@ -16,19 +16,22 @@ The one-package tools: a package built and pre-released, its structure, its base
 - **package/see-also**: has an agent read a package's how-tos and place links to them on the pages whose reader needs them, each page's `## See also`; on request, never in a build.
 - **package/bundle**: writes a package as a Bare bundle into a sources folder, packed from its `include.js`, with its addons and its manifest entry.
 - **package/test**: pre-releases a package: its `full` composite run from its bundle, told the package's folder and the bundle's content in its environment, `HAICC_REPORT_FOLDER` and `HAICC_REPORT_CONTENT`, the run writing the report into the package.
-- **A current report**: a report naming the bundle's content and passed runs nothing, `--force` running it anyway.
+- **What changed alone**: with `--changed`, the tests the changes since a release call for (`test/run-changed`), the report outside the package.
+- **A current report**: a full report naming the bundle's content and passed runs nothing, a changed run neither, `--force` running it anyway; a changed report is never current, telling neither its release nor what it left out.
 - **Rebundled with its report**: the package is bundled again with its report, its content the same.
-- **Its answer**: a line a package, its report `current` or `written`.
+- **Its answer**: ok only when every package passed; a line a package, its report `current` or `written`.
 - **Its failures**: the run's answer message printed as it is, its failure lines in it, the pre-release rendering none of its own.
 - **The scripts, wrappers**: `package-assemble.js`, `package-bundle.js` and `package-test.js` run the three handlers, each a program run with Bare from this folder, the root the current folder by default.
+- **Known issue**: a script started from a root's copy imports by name the root's modules, so a task changing both this module and `base-package-builder-test` runs `package/test` by the package's `main.js`.
 - **Their actions**: the protocols `package`'s and `bundle`'s handlers, in `external/`, `bundle/test` mapped onto `test/run-bag`, `base-package-builder-test`'s.
 
 ## Usage
 
 - **Assemble**: `bare package-assemble.js <package folder> [--root=<folder>]`, or `package/assemble`.
 - **Bundle**: `bare package-bundle.js <package folder> [--out=<folder>] [--org=<org>] [--root=<folder>] [--hosts=<platform>,...]`, or `package/bundle`.
-- **Pre-release**: `bare package-test.js <package folder>... [--out=<folder>] [--force] [--root=<folder>] [--hosts=<platform>,...]`, or `package/test`.
+- **Pre-release**: `bare package-test.js <package folder>... [--out=<folder>] [--force] [--root=<folder>] [--hosts=<platform>,...] [--changed=<release folder>]`, or `package/test`.
 - **Answers**: one line of JSON each, exit 0 done, 1 a test failed, 2 refused.
+- **A pre-release's line**: a line a package, `{ package, set, report, ok, content }`, `set` the report's, `full` or `changed`, `report` `current` or `written`, `content` the bundle's.
 
 ## Protocols and handlers
 
@@ -69,11 +72,6 @@ The one-package tools: a package built and pre-released, its structure, its base
 - **dry-run passed on**: `--dry-run` goes to every handler.
 - **A documentation package**: the same `main.js`, its mapping its bases' entries, the `test` protocol's among them, carrying the builder's module like any package.
 - **Known issue**: the ownership check ("None refused") is run by no action yet, wired in when packages declare their `owns`.
-
-## Module imports
-
-- **One place**: `external/see-also/` alone imports `base-package-builder-test` by name, for that module's `internal/agent/`.
-- **Why**: a pre-release started from a workspace runs `package-test.js` on the workspace's copy of this module, its imports by name the last release's modules; what it loads, `lib/`, `internal/` and the handlers of `package/assemble`, `package/bundle`, `package/test` and `bundle/compare`, imports no carried module by name, so a task can change both modules at once; `index.js`, which exports every handler, is not among it.
 
 ## Packages and bases
 
@@ -116,14 +114,14 @@ The one-package tools: a package built and pre-released, its structure, its base
 
 ## Push and update
 
-- **A push request**: a change taken from a release, written into a copy of the target repository, committed and pushed to its `main`.
-- **What is pushed**: the base folders the release carries, `bundle/`'s concept.
-- **The cascade**: a base with a base of its own repeats the push on it from its own release, recursively.
+- **A push**: a change taken from a package's copy, or from its release, written into a copy of the target repository, committed and pushed to its `main`.
+- **What is pushed**: the base folders the package holds, and each carried module it changed; from a release, `bundle/`'s actions.
+- **The cascade**: a base with a base of its own repeats the push on it from its own copy, recursively.
 - **In doubt, a conflict**: where a folder declared owned hides a base's folder and a merge may be in play, a conflict is raised with a merge task, not by the push.
-- **A merge**: where a push request cannot go, the base takes the change from the derived package in a merge task of its own.
+- **A merge**: where a push cannot go, the base takes the change from the derived package in a merge task of its own.
 - **The update**: a package takes the base folders from the base's repository in sources, before test.
 - **A module update**: a package takes each module it carries from the module's repository in sources, before test.
-- **Module push requests**: a carried module's change goes by push request to its own repository, code allowed in every module a package carries.
+- **Module pushes**: a carried module's change goes to its own repository, code allowed in every module a package carries.
 - **One completion**: the module push and the base push complete together.
 - **Out of order**: a package that is not fully updated.
 

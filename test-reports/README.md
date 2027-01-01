@@ -1,6 +1,6 @@
 # test-reports/
 
-A structural component, the builder's: the proof that the package's tests were run and passed.
+A structural component, the builder's: the proof of how the package's tests ran, its release's in full.
 
 ## Reports
 
@@ -36,4 +36,6 @@ A structural component, the builder's: the proof that the package's tests were r
 - **A release holds its report**: the report of its own pre-release.
 - **Current**: nothing in the package changed, its content the same, nothing run again, the same release out.
 - **Stale**: a report naming another content; the package changed since it was tested.
-- **Information without a rebuild**: `package.json`'s `status`, `pending` and `signoff` updated at any time, the report then stale, required current only at release.
+- **A failure in a release**: a release can hold a full report not passed, where only pages judged by an agent failed; its release notes say them.
+- **A changed pre-release's elsewhere**: a run of what changed is no proof of the package, so the pre-release writes its report outside it; the last release's stays until the next full run.
+- **Information without a rebuild**: `package.json`'s `status`, `pending` and `signoff` updated at any time, the report then stale, one of the content released required only at release.

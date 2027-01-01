@@ -13,6 +13,16 @@
       "resolved": "npm"
     },
     {
+      "name": "async-function",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "async-generator-function",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
       "name": "async-lock",
       "license": "MIT",
       "resolved": "npm"
@@ -414,6 +424,11 @@
     },
     {
       "name": "generate-string",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "generator-function",
       "license": "MIT",
       "resolved": "npm"
     },

@@ -4,12 +4,12 @@
 // answering a fixed verdict by what it is given to judge on its standard
 // input, below its heading (FAIL where that says it breaks the rule, no
 // verdict where it is mute, the line it is told to say, PASS otherwise; failing where it says so),
-// each request it is given kept. Its unit run in its own process, bare
-// main.js /test/<record path>: a pass, the examples first, a wrong verdict
-// on one, a failure, linked pages, none to judge, an override, skipped
-// without claude; its input refused; a dry run. Removed after.
+// each request it is given kept, several asked at once. Its unit run in its
+// own process, bare main.js /test/<record path>: a pass, the examples first,
+// a wrong verdict on one, a failure, linked pages, pages given, several at
+// once, none to judge, an override, skipped without claude; its input refused; a dry run. Removed after.
 import test, { hook } from 'brittle'
-import { rmSync, readFileSync, existsSync, mkdirSync, chmodSync } from 'bare-fs'
+import { rmSync, readFileSync, readdirSync, writeFileSync, mkdirSync, chmodSync } from 'bare-fs'
 import { join } from 'bare-path'
 import os from 'bare-os'
 import { byAgent } from '../../index.js'
@@ -41,14 +41,24 @@ const pages = (docs, deep) => {
 }
 
 // The stand-in claude: bin/claude, first on the PATH; each request kept in
-// asked/, a file each; its verdict on what is below the last heading.
+// asked/, a file each, named by its process, as several are asked at once; its
+// verdict on what is below the last heading. With slow there, each call takes a
+// while, one told LAST longer, how many are under way kept in counted, each
+// that ends, its heading, in ended.
 const bin = join(top, 'bin')
 const asked = join(top, 'asked')
+const under = join(top, 'under')
 mkdirSync(asked, { recursive: true })
+mkdirSync(under, { recursive: true })
 put(top, 'bin/claude', `#!/bin/sh
-n=$(ls "${asked}" | wc -l)
+n=$$
 cat > "${asked}/$n"
 judged() { sed -n '/^The page to judge/,$p' "${asked}/$n" | grep -q "$1"; }
+if [ -e "${top}/slow" ]; then
+  touch "${under}/$n"; sleep 0.3; ls "${under}" | wc -l >> "${top}/counted"
+  if judged '^LAST'; then sleep 1; fi
+  sed -n '/^The page to judge/p' "${asked}/$n" >> "${top}/ended"; rm "${under}/$n"
+fi
 if judged '^FAILS'; then echo 'Not logged in' >&2; exit 1; fi
 if judged '^MUTE'; then echo 'FAILURE to tell.'
 elif judged '^SAYS '; then sed -n '/^The page to judge/,$s/^SAYS //p' "${asked}/$n"
@@ -58,11 +68,15 @@ else echo 'PASS'; fi
 chmodSync(join(bin, 'claude'), 0o755)
 const PATH = os.hasEnv('PATH') ? os.getEnv('PATH') : ''
 const run = (path = `${bin}:${PATH}`, record = RECORD) => main(pkg, [`/test/${record}`], { env: { PATH: path } })
-const requests = () => { const out = []; for (let n = 0; existsSync(join(asked, String(n))); n++) out.push(readFileSync(join(asked, String(n)), 'utf8')); rmSync(asked, { recursive: true, force: true }); mkdirSync(asked); return out }
 // What a request gives to judge, below its heading, and its page, null an example's.
 const HEADING = /^The page to judge(?:, (.*))?:$/m
 const pageOf = s => s.match(HEADING)[1] ?? null
 const judgedIn = s => s.slice(s.search(HEADING))
+// The requests kept, each once read gone, in the order the examples and the
+// pages have: asked at once, they are kept in any.
+const ORDER = ['# one', '# two', '# ten', '# three', '# four', '# five', '# six', 'README.md', 'docs/README.md', 'docs/deep/README.md']
+const placeOf = s => ORDER.indexOf(pageOf(s) ?? judgedIn(s).match(/^# \w+$/m)?.[0])
+const requests = () => { const out = readdirSync(asked).map(n => readFileSync(join(asked, n), 'utf8')); rmSync(asked, { recursive: true, force: true }); mkdirSync(asked); return out.sort((a, b) => placeOf(a) - placeOf(b)) }
 const pagesAsked = () => requests().map(pageOf).filter(Boolean)
 const line = (r, text) => r.out.some(l => l.includes(text))
 
@@ -159,6 +173,50 @@ test('linked pages: with linked, each page its See also leads to given after it,
   withSeeAlso('- [gone](../howto/p/gone/): Gone.')
   await run(undefined, LINKED)
   t.ok(requests().at(-1).includes('=== howto/p/gone/README.md\n\nNo page there.'), 'one not there: said to the agent')
+})
+
+const titlesOf = r => r.out.flatMap(l => l.match(/^(?:not )?ok \d+ - (.*?) #/)?.[1] ?? [])
+const given = (pages, record = RECORD) => main(pkg, [`/test/${record}`], { env: { PATH: `${bin}:${PATH}`, HAICC_CHANGED_PAGES: JSON.stringify(pages) } })
+
+test('pages given: those alone judged, the examples not; a dormant one, or one under modules/, not', async (t) => {
+  pages('What and why.', 'BREAKS: how, step by step.')
+  let r = await given(['docs/README.md'])
+  const said = requests()
+  t.alike([r.code, titlesOf(r), said.map(pageOf)], [0, ['docs/README.md'], ['docs/README.md']], 'the one given alone asked, its test alone')
+  t.ok(Object.values(EXAMPLES).every(e => said[0].includes(e)), 'its examples given with it, none judged')
+  r = await given(['docs/deep/README.md'])
+  t.alike([r.code, titlesOf(r)], [1, ['docs/deep/README.md']], 'one breaking the rule: failed')
+  requests()
+  pages('What and why.', 'What and why.\n\n## Known issues\n\n- **Known issue**: dormant.')
+  r = await given(['docs/deep/README.md', 'modules/pear-full-square/base-package-builder-test/README.md'])
+  t.alike([r.code, line(r, 'ok 1 - what-and-why: no page to judge, nothing asked.'), requests()], [0, true, []], 'a dormant one and one under modules/: none to judge')
+  // a run that is no changed run, the variable left in its environment
+  pages('What and why.', 'What and why, deeper.')
+  const env = { PATH: `${bin}:${PATH}`, HAICC_CHANGED_PAGES: JSON.stringify(['docs/README.md']) }
+  const a = answerOf(await main(pkg, ['test/run', RECORD], { env }))
+  t.alike([a.attachments[0].value.units[0].tests, requests().length], [{ passed: 8, total: 8 }, 8], 'test/run, pages left in its environment: every example and page judged')
+  const dry = answerOf(await main(pkg, ['test/run', RECORD, '--dry-run'], { env })).message.split('\n')
+  t.is(dry[2], '  Dry run: what-and-why, 5 examples and 3 pages to judge, nothing asked.', 'its dry run: the same')
+})
+
+test('several at once: more than one call under way, never more than the fixed number, the results in the pages\' order whichever ends first', async (t) => {
+  const names = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']
+  pages('What and why.', 'What and why, deeper.')
+  page('README.md', `# stand-in\n\nLAST\n\n## Links\n\n${['docs', ...names].map(n => `- [${n}](${n}/)`).join('\n')}\n`)
+  for (const n of names) page(`${n}/README.md`, `# ${n}\n\n${n === 'c' ? 'BREAKS' : 'What and why.'}\n`)
+  writeFileSync(join(top, 'slow'), '')
+  const r = await run()
+  rmSync(join(top, 'slow'))
+  const counts = readFileSync(join(top, 'counted'), 'utf8').trim().split('\n').map(Number)
+  const ended = readFileSync(join(top, 'ended'), 'utf8').trim().split('\n')
+  t.is(counts.length, 16, 'five examples and eleven pages asked')
+  t.ok(Math.max(...counts) > 1 && Math.max(...counts) <= 6, `at most ${Math.max(...counts)} under way, more than one, no more than six`)
+  t.ok(ended.indexOf('The page to judge, README.md:') > ended.indexOf('The page to judge, docs/README.md:'), 'the first page ended after the second')
+  const order = [...['good-1', 'good-2', 'good-10', 'bad-1', 'bad-2'].map(n => `example ${n}.md`), 'README.md', 'docs/README.md', 'docs/deep/README.md', ...names.map(n => `${n}/README.md`)]
+  t.alike(titlesOf(r), order, 'its results: the examples, then the pages, in their order')
+  t.alike([r.code, r.out.filter(l => /^not ok/.test(l)).map(l => l.split(' - ')[1].split(' #')[0])], [1, ['c/README.md']], 'each its own verdict')
+  for (const n of names) rmSync(join(pkg, n), { recursive: true, force: true })
+  requests()
 })
 
 test('none to judge: no page with a See also, or each dormant, a pass, said, nothing asked, without claude too', async (t) => {

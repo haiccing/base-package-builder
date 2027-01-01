@@ -90,7 +90,7 @@ export function indexed (pkg) {
 // A process run to its end: its exit code, its lines (standard output,
 // standard error); the environment the tests run in, the test run's own
 // variables left out, those given added.
-const OWN = ['HAICC_BUILD', 'HAICC_REPORT_FOLDER', 'HAICC_REPORT_CONTENT']
+const OWN = ['HAICC_BUILD', 'HAICC_REPORT_FOLDER', 'HAICC_REPORT_CONTENT', 'HAICC_CHANGED_PAGES']
 export function bare (args, { cwd = os.tmpdir(), env = {} } = {}) {
   const all = { ...Object.fromEntries(os.getEnvKeys().filter(k => !OWN.includes(k)).map(k => [k, os.getEnv(k)])), ...env }
   return new Promise(resolve => {

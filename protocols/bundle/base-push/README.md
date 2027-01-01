@@ -1,6 +1,6 @@
 # bundle/base-push
 
-A push request of a package's changes to its direct base, from its bundle.
+A push of a package's changes to its direct base, from its bundle.
 
 ## Request
 

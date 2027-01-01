@@ -1,6 +1,6 @@
 # bundle/module-push
 
-A push request of a package's changed modules, from its bundle.
+A push of a package's changed modules, from its bundle.
 
 ## Request
 

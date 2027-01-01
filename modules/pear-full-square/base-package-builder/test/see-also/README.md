@@ -1,6 +1,6 @@
 # test/see-also/
 
-The tests of `see-also`: the action, the section it writes, and the module's code loading apart from it.
+The tests of `see-also`: the action and the section it writes.
 
 ## Tests
 
@@ -19,4 +19,3 @@ The tests of `see-also`: the action, the section it writes, and the module's cod
 - **a page with many blank lines at its end**: CRLF or not, one line end left, quickly.
 - **a base update leaves it**: the package's own kept, neither compared nor taken over, a page new from the base without one.
 - **a comparison with a base ignores it**: `bundle/base-diff` the same; `bundle/base-push` the base's kept, a page new to it without one.
-- **package-test.js over a released test module**: it loads where the test module has no `internal/agent/`; `external/see-also/` does not.

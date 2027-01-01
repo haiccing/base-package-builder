@@ -8,7 +8,7 @@ The one-package tools: a package assembled, bundled and pre-released, its action
 - [handlers](handlers/): A structural component, the builder's: a package's actions joined to their handlers.
 - [protocols](protocols/): This package's protocols, a folder per context, an action's folder its page and its record, `action.json`.
 - [test](test/): A structural component, the builder's: the package's tests, a folder per package, each its bags and its composites.
-- [test-reports](test-reports/): A structural component, the builder's: the proof that the package's tests were run and passed.
+- [test-reports](test-reports/): A structural component, the builder's: the proof of how the package's tests ran, its release's in full.
 - [modules](modules/): The package's code: its modules and the third-party code they use.
 - [howto](howto/): How each pattern of the base family is implemented: a how-to a pattern, its steps as typed commands.
 - [mrepo](mrepo/): The mrepo: what a package lays in, by layers, and what each layer holds and does when it runs.
@@ -19,7 +19,7 @@ The one-package tools: a package assembled, bundled and pre-released, its action
 
 - **Assemble**: `bare base-package-builder.bundle package/assemble <package folder> [--root=<folder>]`.
 - **Bundle**: `bare base-package-builder.bundle package/bundle <package folder> [--out=<folder>] [--org=<org>] [--root=<folder>] [--hosts=<platform>,...]`.
-- **Pre-release**: `bare base-package-builder.bundle package/test <package folder>... [--out=<folder>] [--force] [--root=<folder>] [--hosts=<platform>,...]`.
+- **Pre-release**: `bare base-package-builder.bundle package/test <package folder>... [--out=<folder>] [--force] [--root=<folder>] [--hosts=<platform>,...] [--changed=<release folder>]`.
 - **An action**: `bare base-package-builder.bundle <protocol>/<action> <args>`, each action's page at `protocols/<protocol>/<action>/`.
 - **The root**: `--root=<folder>`, the root the packages are built from, its workspaces, platforms, `node_modules` and lockfile, its `sources/` the default out; the current folder by default.
 - **The hosts**: `--hosts`, the platforms a bundle's addons are resolved for, the root's by default.
@@ -75,7 +75,7 @@ is for.
 | `schemas/` | carries schemas: AVRO, a file each (`<name>.json`), named by its URI, `<org>/<package>/<name>`, its AVRO fullname by the data-name mapping; sealed in its bundle; the first build's form, no longer registered at deploy, a package brought to schemas declares `types/` (`base-docs-avro`, "In a package") |
 | `howto/` | has how-tos: what can be done with it, a folder each in the folder of the package that creates it (`<package>/<name>/`, `<package>` its name without `base-`): its README the how-to, what it does and why, and its script, `steps.haicc`, its steps as typed after `haicc` with what each answers (`# expect:`), run where it is installed (`howto/run`), shown in the page's `## Steps` at info extraction; one at the machine or in development an `sh` procedure instead, its page saying so; a pattern's how-to names it, `Pattern: <name>` (the how-to `howto`); pages of the package, read with `info` |
 | `test/` | has its tests: a folder per package, its bags, atomic and composite |
-| `test-reports/` | holds the proof that its tests passed: a folder per name run, its last run's report |
+| `test-reports/` | holds the proof of how its tests ran: a folder per name run, its last run's report |
 | `<name>/` | holds a further unit, by its URI part name |
 | `example/` | has examples |
 | `README.md` | says what it is; a page of an mrepo's info |
@@ -346,10 +346,10 @@ lists both (`test-reports/`), the package's own, not its modules'.
 `{ "date": "YYYY-MM-DD", "commit": "<the full hash of the commit signed
 off>" }` or `null`, written by whoever signs off:
 
-- `package`: its development signed off: its tests passed and its
+- `package`: its development signed off: the tests of what changed passed and its
   closing cold review signed off;
-- `integration`: the packages whose minimal install includes it,
-  tested and signed off after it;
+- `integration`: its full run, then the packages whose minimal install
+  includes it, tested and signed off after it;
 - `regression`: its last full regression run over the active packages.
 
 The three follow the other fields. With `description`, `status` and

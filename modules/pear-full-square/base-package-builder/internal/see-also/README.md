@@ -17,4 +17,4 @@ A page's `## See also` read, written, refreshed and set aside.
 - **A heading in a code block** (`internal/page/`) is not the section.
 - **The rest of the page kept** as it is, but its end: one newline where a section is written or taken away.
 - **In a comparison with a base**, blank lines at a page's end make no difference.
-- **Read twice, on purpose**: `base-package-builder-test`'s `internal/pages/` reads the section to check it, apart from what writes it ("Module imports", this module's `README.md`).
+- **Read twice, on purpose**: `base-package-builder-test`'s `internal/pages/` reads the section to check it, apart from what writes it.
