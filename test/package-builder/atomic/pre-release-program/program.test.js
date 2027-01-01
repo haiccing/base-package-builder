@@ -1,7 +1,7 @@
-// The package's own test: its program run as a process, through the
-// package's dispatcher, as the package runs it, the tool pre-release over
-// stand-in packages in a stand-in root made here (README.md beside it),
-// into a sources folder of its own, the running platform the host.
+// The package's own test of its pre-release: package/test run as a process,
+// through the package's dispatcher, as a person runs it, over stand-in
+// packages in a stand-in root made here (README.md beside it), into a
+// sources folder of its own, the running platform the host.
 import test, { hook } from '../../../../modules/node_modules/brittle/index.js'
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync, readFileSync, existsSync, symlinkSync } from '../../../../modules/node_modules/bare-fs/index.js'
 import os from '../../../../modules/node_modules/bare-os/index.js'
@@ -42,75 +42,78 @@ for (const name of ['ok', 'fails', 'no-full', 'bad-record']) {
   copy(join(pkg, 'protocols', 'test'), join(root, 'haiccing', name, 'protocols', 'test'))
 }
 
-// The program through the dispatcher: bare main.js /run <argument>...; what
-// it printed, what it said on stderr, its exit code.
-function program (args) {
+// package/test through the package's dispatcher, a process: bare main.js
+// package/test <package folder> <flag>...; what it printed, its answer last
+// on standard output, what it said on standard error, its exit code.
+function preRelease (name, ...more) {
+  const args = [join(root, 'haiccing', name), `--root=${root}`, `--out=${out}`, `--hosts=${platform}`, ...more]
   return new Promise(resolve => {
-    const child = spawn(os.execPath(), [join(pkg, 'main.js'), '/run', ...args], { cwd: os.tmpdir(), stdio: ['ignore', 'pipe', 'pipe'] })
+    const child = spawn(os.execPath(), [join(pkg, 'main.js'), 'package/test', ...args], { cwd: os.tmpdir(), stdio: ['ignore', 'pipe', 'pipe'] })
     let o = ''
     let e = ''
     child.stdout.on('data', d => { o += d })
     child.stderr.on('data', d => { e += d })
-    child.on('close', code => resolve({ code, lines: o.split('\n').filter(Boolean), err: e }))
+    child.on('close', code => {
+      const lines = o.split('\n').filter(Boolean)
+      resolve({ code, lines, answer: JSON.parse(lines.at(-1) ?? 'null'), err: e })
+    })
   })
 }
-const preRelease = (name, ...more) => program(['pre-release', join(root, 'haiccing', name), `--root=${root}`, `--out=${out}`, `--hosts=${platform}`, ...more])
+// A package's full report, as data; whether an answer's message has a line;
+// a package's manifest entry.
+const reportOf = name => JSON.parse(readFileSync(join(root, 'haiccing', name, 'test-reports', 'full', 'full.json'), 'utf8'))
+const says = (r, line) => r.answer.message.split('\n').includes(line)
 const entryOf = name => JSON.parse(readFileSync(join(out, 'haiccing', 'manifest.json'), 'utf8')).packages[`haiccing/${name}`]
 
 test('pre-release: built, its full composite run from its bundle, the report written and ok, its content the manifest entry\'s', async (t) => {
   const r = await preRelease('ok')
   t.is(r.code, 0, 'exit 0')
-  t.is(r.lines.length, 1, 'one line a package')
-  const line = JSON.parse(r.lines[0])
-  t.alike([line.package, line.report, line.ok], ['haiccing/ok', 'written', true], 'written, ok')
-  const report = JSON.parse(readFileSync(join(root, 'haiccing', 'ok', 'test-reports', 'full', 'full.json'), 'utf8'))
+  t.is(r.lines.length, 1, 'one line, its answer')
+  t.alike([r.answer.target, r.answer.ok], ['package/test', true], 'the answer: ok')
+  t.ok(says(r, 'haiccing/ok: written, passed.'), 'written, passed')
+  const report = reportOf('ok')
   t.ok(report.ok, 'the report: passed')
   t.alike(report.units.map(u => u.unit), ['ok/atomic/own/own'], 'its units, the composite\'s, each by its record\'s path')
   t.is(report.content, entryOf('ok').content, 'its content the manifest entry\'s')
-  t.is(line.content, report.content, 'the line\'s content the report\'s')
   t.ok(existsSync(join(root, 'haiccing', 'ok', 'test-reports', 'full', 'full.md')), 'the report to read beside it')
 })
 
 test('pre-release again: current, nothing run; --force: run again', async (t) => {
   const again = await preRelease('ok')
   t.is(again.code, 0, 'exit 0')
-  t.alike(JSON.parse(again.lines[0]).report, 'current', 'current, nothing run')
+  t.ok(says(again, 'haiccing/ok: current, passed.'), 'current, nothing run')
   const forced = await preRelease('ok', '--force')
   t.is(forced.code, 0, '--force: exit 0')
-  t.alike(JSON.parse(forced.lines[0]).report, 'written', '--force: written')
+  t.ok(says(forced, 'haiccing/ok: written, passed.'), '--force: written')
 })
 
-test('a failing unit: the report written, not ok, the unit said on stderr, exit 1', async (t) => {
+test('a failing unit: the report written, not ok, the unit said, exit 1', async (t) => {
   const r = await preRelease('fails')
   t.is(r.code, 1, 'exit 1')
-  const line = JSON.parse(r.lines[0])
-  t.alike([line.package, line.report, line.ok], ['haiccing/fails', 'written', false], 'written, not ok')
-  t.ok(r.err.includes('haiccing/fails: fails/atomic/own/own: its own'), 'the failing unit and its test, on stderr')
+  t.is(r.answer.ok, false, 'the answer: not ok')
+  t.ok(says(r, 'haiccing/fails: written, not passed.'), 'written, not passed')
+  t.is(reportOf('fails').ok, false, 'the report: not passed')
+  const unit = 'haiccing/fails: fails/atomic/own/own: its own'
+  t.ok(r.answer.message.includes(unit) && r.err.includes(unit), 'the failing unit and its test, in the answer and on stderr')
 })
 
-test('no full composite: refused, the report written, not ok, the refusal said on stderr, exit 1', async (t) => {
+test('no full composite: refused, the report written, not ok, the refusal said, exit 1', async (t) => {
   const r = await preRelease('no-full')
   t.is(r.code, 1, 'exit 1')
-  const line = JSON.parse(r.lines[0])
-  t.alike([line.package, line.report, line.ok], ['haiccing/no-full', 'written', false], 'written, not ok')
-  t.ok(r.err.includes('haiccing/no-full: test/run-bag full: Refused: test/run-bag full, no such bag'), 'why, on stderr')
+  t.is(r.answer.ok, false, 'the answer: not ok')
+  t.ok(says(r, 'haiccing/no-full: written, not passed.'), 'written, not passed')
+  t.is(reportOf('no-full').ok, false, 'the report: not passed')
+  const why = 'haiccing/no-full: test/run-bag full: Refused: test/run-bag full, no such bag'
+  t.ok(r.answer.message.includes(why) && r.err.includes(why), 'why, in the answer and on stderr')
 })
 
-test('a malformed record: refused by its assembly, named on stderr, no stack, nothing written, exit 2', async (t) => {
+test('a malformed record: refused by its assembly, named, no stack, nothing written, exit 1', async (t) => {
   const r = await preRelease('bad-record')
-  t.is(r.code, 2, 'exit 2')
-  t.is(r.lines.length, 0, 'nothing printed')
-  t.is(r.err.trim(), 'the handler mapping refused: protocols/bundle/x/action.json: no input, output, handler, build, runtime', 'one line, the record and what is wrong')
+  t.is(r.code, 1, 'exit 1')
+  t.is(r.lines.length, 1, 'one line, its answer')
+  t.alike([r.answer.ok, r.answer.message], [false, 'the handler mapping refused: protocols/bundle/x/action.json: no input, output, handler, build, runtime'], 'the record and what is wrong, no stack')
+  t.is(r.err.trim(), '', 'nothing on stderr')
   t.absent(existsSync(join(root, 'haiccing', 'bad-record', 'modules')), 'its modules/ not written')
-})
-
-test('no tool, or one not its own: refused on stderr, exit 2', async (t) => {
-  for (const args of [[], ['nope']]) {
-    const r = await program(args)
-    t.is(r.code, 2, `${args.join(' ') || 'none'}: exit 2`)
-    t.is(r.lines.length, 0, `${args.join(' ') || 'none'}: nothing printed`)
-    t.ok(r.err.includes('pre-release, assemble, bundle'), `${args.join(' ') || 'none'}: the tools named, on stderr`)
-  }
 })
 
 hook('the stand-in root removed', () => { rmSync(root, { recursive: true, force: true }) })

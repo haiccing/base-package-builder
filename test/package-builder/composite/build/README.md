@@ -11,4 +11,4 @@ The package as built: its bags that need no running mrepo and are proven stable;
 - **modules-units**: The modules the package carries tested, each by its own unit tests.
 - **dispatcher-units**: The package's dispatcher tested: the fixed `main.js` run on a stand-in package.
 - **handlers-actions**: The builder's actions tested through its dispatcher.
-- **pre-release-program**: The builder's program tested: a stand-in package pre-released and read back.
+- **pre-release-program**: The package's pre-release tested: a stand-in package pre-released through `package/test` and read back.

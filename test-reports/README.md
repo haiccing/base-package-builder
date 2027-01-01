@@ -2,6 +2,10 @@
 
 A structural component, the builder's: the proof of how the package's tests ran, its release's in full.
 
+## Links
+
+- [full](full/): The report of the package's `full` set, its last run, written by the pre-release, a folder the package declares owned.
+
 ## Reports
 
 - **A folder per name run**: `test-reports/<name>/` holds the report of the last run of a bag, a folder the package declares owned; a run by path has its own, `test-reports/<URI>/`.

@@ -5,6 +5,7 @@ A structural component, the builder's: the package's tests, a folder per package
 ## Links
 
 - [package-builder](package-builder/): The builder's tests, every package's from its base: its bags and its composites.
+- [engineering-cpi](engineering-cpi/): The package's own tests: its bag and the composite that runs it with its base's.
 
 ## Layout
 

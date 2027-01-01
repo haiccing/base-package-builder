@@ -9,6 +9,5 @@ The builder's tests, every package's from its base: its bags and its composites.
 
 ## Tests
 
-- **The base's**: brought whole into every package by its base update, never edited there.
-- **Known issue**: the `handlers-actions` and `pre-release-program` bags test the builder's own mapping and program, and fail in a derived package.
+- **The base's**: brought whole into every package by its base update; a change made in a package goes to the base at its push.
 - **Known issue**: `pkgm-base-check`'s `README.md` and `validate/README.md` name the old URIs, and its `validate/package.test.js` expects the former layout, so it fails here and no bag runs it, the packages not yet brought to this layout still doing so; until its removal.

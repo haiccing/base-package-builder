@@ -1,5 +1,6 @@
 {
   "build": [
+    "engineering-cpi/composite/build",
     "package-builder/composite/build"
   ],
   "code-rules": [
@@ -43,6 +44,9 @@
   ],
   "pre-release-program": [
     "package-builder/atomic/pre-release-program"
+  ],
+  "principal-modules": [
+    "engineering-cpi/atomic/principal-modules"
   ],
   "release": [
     "package-builder/composite/release"

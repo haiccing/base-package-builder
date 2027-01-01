@@ -14,7 +14,7 @@ The builder's atomic bags, a folder each, its page and its tests, a record each.
 - [mrepo-folder](mrepo-folder/): The package's mrepo side as built: the integrity of its `mrepo/` folder.
 - [mrepo-instance](mrepo-instance/): The package as a running mrepo holds it: linked, its bundle and its layers there.
 - [package-structure](package-structure/): The package's structure tested: its files, its tests, what it provides, nothing ignored.
-- [pre-release-program](pre-release-program/): The builder's program tested: a stand-in package pre-released and read back.
+- [pre-release-program](pre-release-program/): The package's pre-release tested: a stand-in package pre-released through `package/test` and read back.
 - [see-also-rules](see-also-rules/): The package's See also links judged, a call a page, by an agent other than the one that placed them.
 
 ## Bags
