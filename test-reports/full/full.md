@@ -1,6 +1,6 @@
 # Test report: haiccing/base-package-builder
 
-The package passed its `full`: all 21 units, 844 of 844 tests and 3402 of 3402 asserts.
+The package passed its `full`: all 21 units, 862 of 862 tests and 3486 of 3486 asserts.
 
 | | |
 |---|---|
@@ -8,23 +8,23 @@ The package passed its `full`: all 21 units, 844 of 844 tests and 3402 of 3402 a
 | Name | `full` |
 | Result | passed |
 | Units | 21 of 21 passed |
-| Tests | 844 of 844 passed |
-| Asserts | 3402 of 3402 passed |
-| Run | 2026-12-25 20:49 UTC |
-| Bare | v1.40.2 |
-| Content | `9c5d845666285c54c200e3c43fc66f092fe0a95d11b2909630b257d03c51e0a8` |
+| Tests | 862 of 862 passed |
+| Asserts | 3486 of 3486 passed |
+| Run | 2027-01-01 19:33 UTC |
+| Bare | v1.41.0 |
+| Content | `a1cc37df67931c891213c982d1c82b3181913cb905eadbcc76c605c8aeb9f799` |
 
 ## Units
 
 | Unit | Result | Tests | Asserts |
 |---|---|---|---|
 | `package-builder/atomic/code-rules/rules` | passed | 1 of 1 | 2 of 2 |
-| `package-builder/atomic/documentation-pages/pages` | passed | 203 of 203 | 203 of 203 |
+| `package-builder/atomic/documentation-pages/pages` | passed | 206 of 206 | 206 of 206 |
 | `package-builder/atomic/package-structure/ignored` | passed | 1 of 1 | 2 of 2 |
 | `package-builder/atomic/package-structure/structure` | passed | 1 of 1 | 1 of 1 |
-| `package-builder/atomic/modules-units/units/pear-full-square/base-package-builder` | passed | 140 of 140 | 575 of 575 |
+| `package-builder/atomic/modules-units/units/pear-full-square/base-package-builder` | passed | 143 of 143 | 614 of 614 |
 | `package-builder/atomic/modules-units/units/pear-full-square/base-package-builder-logging` | passed | 13 of 13 | 33 of 33 |
-| `package-builder/atomic/modules-units/units/pear-full-square/base-package-builder-test` | passed | 83 of 83 | 351 of 351 |
+| `package-builder/atomic/modules-units/units/pear-full-square/base-package-builder-test` | passed | 94 of 94 | 392 of 392 |
 | `package-builder/atomic/modules-units/units/pear-full-square/mrepo-base-info` | passed | 12 of 12 | 81 of 81 |
 | `package-builder/atomic/modules-units/units/pear-full-square/mrepo-base-request` | passed | 48 of 48 | 422 of 422 |
 | `package-builder/atomic/modules-units/units/pear-full-square/mycelium-avro` | passed | 12 of 12 | 91 of 91 |
@@ -38,7 +38,7 @@ The package passed its `full`: all 21 units, 844 of 844 tests and 3402 of 3402 a
 | `package-builder/atomic/dispatcher-units/dispatch` | passed | 21 of 21 | 178 of 178 |
 | `package-builder/atomic/handlers-actions/actions` | passed | 5 of 5 | 18 of 18 |
 | `package-builder/atomic/pre-release-program/program` | passed | 7 of 7 | 28 of 28 |
-| `package-builder/atomic/documentation-rules/what-and-why` | passed | 58 of 58 | 58 of 58 |
+| `package-builder/atomic/documentation-rules/what-and-why` | passed | 59 of 59 | 59 of 59 |
 
 ## Known issues
 

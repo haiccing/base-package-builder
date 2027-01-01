@@ -1,8 +1,8 @@
 {
   "package": "haiccing/base-package-builder",
-  "content": "9c5d845666285c54c200e3c43fc66f092fe0a95d11b2909630b257d03c51e0a8",
-  "bare": "v1.40.2",
-  "date": "2026-12-25T20:49:47.849Z",
+  "content": "a1cc37df67931c891213c982d1c82b3181913cb905eadbcc76c605c8aeb9f799",
+  "bare": "v1.41.0",
+  "date": "2027-01-01T19:33:18.931Z",
   "set": "full",
   "ok": true,
   "units": [
@@ -23,12 +23,12 @@
       "unit": "package-builder/atomic/documentation-pages/pages",
       "ok": true,
       "tests": {
-        "passed": 203,
-        "total": 203
+        "passed": 206,
+        "total": 206
       },
       "asserts": {
-        "passed": 203,
-        "total": 203
+        "passed": 206,
+        "total": 206
       },
       "failures": []
     },
@@ -62,12 +62,12 @@
       "unit": "package-builder/atomic/modules-units/units/pear-full-square/base-package-builder",
       "ok": true,
       "tests": {
-        "passed": 140,
-        "total": 140
+        "passed": 143,
+        "total": 143
       },
       "asserts": {
-        "passed": 575,
-        "total": 575
+        "passed": 614,
+        "total": 614
       },
       "failures": []
     },
@@ -88,12 +88,12 @@
       "unit": "package-builder/atomic/modules-units/units/pear-full-square/base-package-builder-test",
       "ok": true,
       "tests": {
-        "passed": 83,
-        "total": 83
+        "passed": 94,
+        "total": 94
       },
       "asserts": {
-        "passed": 351,
-        "total": 351
+        "passed": 392,
+        "total": 392
       },
       "failures": []
     },
@@ -270,12 +270,12 @@
       "unit": "package-builder/atomic/documentation-rules/what-and-why",
       "ok": true,
       "tests": {
-        "passed": 58,
-        "total": 58
+        "passed": 59,
+        "total": 59
       },
       "asserts": {
-        "passed": 58,
-        "total": 58
+        "passed": 59,
+        "total": 59
       },
       "failures": []
     }
