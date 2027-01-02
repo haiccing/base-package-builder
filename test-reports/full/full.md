@@ -1,6 +1,6 @@
 # Test report: haiccing/base-package-builder
 
-The package passed its `full`: all 21 units, 862 of 862 tests and 3486 of 3486 asserts.
+The package passed its `full`: all 21 units, 864 of 864 tests and 3497 of 3497 asserts.
 
 | | |
 |---|---|
@@ -8,11 +8,11 @@ The package passed its `full`: all 21 units, 862 of 862 tests and 3486 of 3486 a
 | Name | `full` |
 | Result | passed |
 | Units | 21 of 21 passed |
-| Tests | 862 of 862 passed |
-| Asserts | 3486 of 3486 passed |
-| Run | 2027-01-01 19:33 UTC |
+| Tests | 864 of 864 passed |
+| Asserts | 3497 of 3497 passed |
+| Run | 2027-01-02 07:07 UTC |
 | Bare | v1.41.0 |
-| Content | `a1cc37df67931c891213c982d1c82b3181913cb905eadbcc76c605c8aeb9f799` |
+| Content | `172f450224285dbf9aab718727482137258cdb56abdd77b041926ceb3a2d2c47` |
 
 ## Units
 
@@ -22,9 +22,9 @@ The package passed its `full`: all 21 units, 862 of 862 tests and 3486 of 3486 a
 | `package-builder/atomic/documentation-pages/pages` | passed | 206 of 206 | 206 of 206 |
 | `package-builder/atomic/package-structure/ignored` | passed | 1 of 1 | 2 of 2 |
 | `package-builder/atomic/package-structure/structure` | passed | 1 of 1 | 1 of 1 |
-| `package-builder/atomic/modules-units/units/pear-full-square/base-package-builder` | passed | 143 of 143 | 614 of 614 |
+| `package-builder/atomic/modules-units/units/pear-full-square/base-package-builder` | passed | 145 of 145 | 609 of 609 |
 | `package-builder/atomic/modules-units/units/pear-full-square/base-package-builder-logging` | passed | 13 of 13 | 33 of 33 |
-| `package-builder/atomic/modules-units/units/pear-full-square/base-package-builder-test` | passed | 94 of 94 | 392 of 392 |
+| `package-builder/atomic/modules-units/units/pear-full-square/base-package-builder-test` | passed | 94 of 94 | 393 of 393 |
 | `package-builder/atomic/modules-units/units/pear-full-square/mrepo-base-info` | passed | 12 of 12 | 81 of 81 |
 | `package-builder/atomic/modules-units/units/pear-full-square/mrepo-base-request` | passed | 48 of 48 | 422 of 422 |
 | `package-builder/atomic/modules-units/units/pear-full-square/mycelium-avro` | passed | 12 of 12 | 91 of 91 |
@@ -35,9 +35,9 @@ The package passed its `full`: all 21 units, 862 of 862 tests and 3486 of 3486 a
 | `package-builder/atomic/modules-units/units/pear-full-square/mycelium-value` | passed | 3 of 3 | 16 of 16 |
 | `package-builder/atomic/modules-units/units/pear-full-square/mycelium-value-json` | passed | 1 of 1 | 3 of 3 |
 | `package-builder/atomic/modules-units/units/pear-full-square/pkgm-base-check` | passed | 39 of 39 | 165 of 165 |
-| `package-builder/atomic/dispatcher-units/dispatch` | passed | 21 of 21 | 178 of 178 |
+| `package-builder/atomic/dispatcher-units/dispatch` | passed | 22 of 22 | 194 of 194 |
 | `package-builder/atomic/handlers-actions/actions` | passed | 5 of 5 | 18 of 18 |
-| `package-builder/atomic/pre-release-program/program` | passed | 7 of 7 | 28 of 28 |
+| `package-builder/atomic/pre-release-program/program` | passed | 6 of 6 | 27 of 27 |
 | `package-builder/atomic/documentation-rules/what-and-why` | passed | 59 of 59 | 59 of 59 |
 
 ## Known issues
@@ -50,7 +50,6 @@ The package passed its `full`: all 21 units, 862 of 862 tests and 3486 of 3486 a
 | `howto/README.md` | dormant. |
 | `mrepo/README.md` | dormant. |
 | `protocols/package/create-module/README.md` | `package/assemble` takes the modules from the root, so the new module is carried only where the root holds the package's copy. |
-| `test/package-builder/README.md` | the `handlers-actions` and `pre-release-program` bags test the builder's own mapping and program, and fail in a derived package. |
 | `test/package-builder/README.md` | `pkgm-base-check`'s `README.md` and `validate/README.md` name the old URIs, and its `validate/package.test.js` expects the former layout, so it fails here and no bag runs it, the packages not yet brought to this layout still doing so; until its removal. |
 | `test/package-builder/atomic/documentation-info/README.md` | dormant. |
 | `test/package-builder/atomic/mrepo-folder/README.md` | dormant. |

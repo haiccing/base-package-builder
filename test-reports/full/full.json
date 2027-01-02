@@ -1,8 +1,8 @@
 {
   "package": "haiccing/base-package-builder",
-  "content": "a1cc37df67931c891213c982d1c82b3181913cb905eadbcc76c605c8aeb9f799",
+  "content": "172f450224285dbf9aab718727482137258cdb56abdd77b041926ceb3a2d2c47",
   "bare": "v1.41.0",
-  "date": "2027-01-01T19:33:18.931Z",
+  "date": "2027-01-02T07:07:10.021Z",
   "set": "full",
   "ok": true,
   "units": [
@@ -62,12 +62,12 @@
       "unit": "package-builder/atomic/modules-units/units/pear-full-square/base-package-builder",
       "ok": true,
       "tests": {
-        "passed": 143,
-        "total": 143
+        "passed": 145,
+        "total": 145
       },
       "asserts": {
-        "passed": 614,
-        "total": 614
+        "passed": 609,
+        "total": 609
       },
       "failures": []
     },
@@ -92,8 +92,8 @@
         "total": 94
       },
       "asserts": {
-        "passed": 392,
-        "total": 392
+        "passed": 393,
+        "total": 393
       },
       "failures": []
     },
@@ -231,12 +231,12 @@
       "unit": "package-builder/atomic/dispatcher-units/dispatch",
       "ok": true,
       "tests": {
-        "passed": 21,
-        "total": 21
+        "passed": 22,
+        "total": 22
       },
       "asserts": {
-        "passed": 178,
-        "total": 178
+        "passed": 194,
+        "total": 194
       },
       "failures": []
     },
@@ -257,12 +257,12 @@
       "unit": "package-builder/atomic/pre-release-program/program",
       "ok": true,
       "tests": {
-        "passed": 7,
-        "total": 7
+        "passed": 6,
+        "total": 6
       },
       "asserts": {
-        "passed": 28,
-        "total": 28
+        "passed": 27,
+        "total": 27
       },
       "failures": []
     },
@@ -304,10 +304,6 @@
     {
       "page": "protocols/package/create-module/README.md",
       "issue": "`package/assemble` takes the modules from the root, so the new module is carried only where the root holds the package's copy."
-    },
-    {
-      "page": "test/package-builder/README.md",
-      "issue": "the `handlers-actions` and `pre-release-program` bags test the builder's own mapping and program, and fail in a derived package."
     },
     {
       "page": "test/package-builder/README.md",
