@@ -1,4 +1,4 @@
-// The test reports' place (lib/report.js, package-bundle.js's isReport): a
+// The test reports' place (lib/report.js, external/bundle's isReport): a
 // folder a name run, test-reports/<name>/, its report as data and to read;
 // a stand-in package's report read from there, by name, in a stand-in root
 // (stand-in.js). render's tests the dispatcher test's, with render

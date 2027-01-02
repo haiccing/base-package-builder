@@ -1,4 +1,4 @@
-// A folder copied as a unit: what package-assemble.js copies a module and
+// A folder copied as a unit: what package/assemble copies a module and
 // third-party code by. Bare's own modules only.
 import { lstatSync, mkdirSync, copyFileSync, symlinkSync, chmodSync } from 'bare-fs'
 import { join, dirname } from 'bare-path'

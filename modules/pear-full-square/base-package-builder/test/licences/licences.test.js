@@ -1,5 +1,5 @@
-// package-bundle.js's licence files, on a stand-in package in a stand-in
-// root (stand-in.js): its modules assembled by package-assemble.js from that
+// package/bundle's licence files, on a stand-in package in a stand-in
+// root (stand-in.js): its modules assembled by package/assemble from that
 // root (an omitted module's stub among them, its package.json's assemble
 // options), then fixture third-party modules put into its
 // modules/node_modules: two reached by its run.js (one scoped, one with a
@@ -8,16 +8,12 @@
 // platform its host, and read back. Removed after.
 import test, { hook } from 'brittle'
 import { readFileSync, readdirSync, lstatSync, existsSync, rmSync } from 'bare-fs'
-import { join, dirname } from 'bare-path'
-import { fileURLToPath } from 'bare-url'
-import { spawnSync } from 'bare-subprocess'
-import os from 'bare-os'
+import { join } from 'bare-path'
 import Bundle from 'bare-bundle'
-import { bundlePackage } from '../../index.js'
-import { isLicence, thirdPartyOf } from '../../package-bundle.js'
-import { standIn, put, platform, withDispatcher } from '../stand-in.js'
+import { assemble, bundlePackage } from '../../index.js'
+import { isLicence, thirdPartyOf } from '../../external/bundle/index.js'
+import { standIn, put, platform, standInExec, withDispatcher } from '../stand-in.js'
 
-const mod = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const { root } = standIn('licences-')
 const pkg = join(root, 'stand-in')
 const nm = join(pkg, 'modules', 'node_modules')
@@ -30,7 +26,7 @@ put(pkg, 'run.js', [
   "console.log('run.js ran', a, typeof c)",
   ''
 ].join('\n'))
-const assembled = spawnSync(os.execPath(), [join(mod, 'package-assemble.js'), pkg, `--root=${root}`], { cwd: mod, stdio: ['ignore', 'pipe', 'pipe'] })
+await assemble(standInExec(), { args: [pkg], flags: { root } })
 
 // The fixture modules, after the assembly (which replaces modules/).
 const fixture = (at, index, files) => {
@@ -71,7 +67,6 @@ test('thirdPartyOf: a bundle\'s file, its third-party module; a nested node_modu
 })
 
 test('the licence files of what was reached, from the assembled copy; none of what was not', (t) => {
-  t.is(assembled.status, 0, 'package-assemble.js: exit 0')
   t.ok(existsSync(join(nm, 'omitted-c', 'index.js')), 'the omitted module: its stub')
   for (const k of ['reached-a/LICENSE-MIT', 'reached-a/NOTICE.md', 'reached-a/licence.txt', 'reached-a/node_modules/nested/LICENCE', '@scope/reached-b/LICENSE']) {
     t.ok(has(k), `${k}: in the bundle`)

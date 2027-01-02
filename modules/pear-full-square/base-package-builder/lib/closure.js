@@ -1,7 +1,7 @@
 // What a set of modules runs on, all the way down: the modules they use
 // (imported by name, or by a relative path into another module), and the
 // third-party code they and those use (haiccing/base-docs-package,
-// "Modules": the two layers a package carries): package-assemble.js
+// "Modules": the two layers a package carries): external/assemble
 // working a package's set out from the root its modules are developed in.
 // Bare's own modules only.
 //   closure({ modules, third, start, also, omit })
@@ -24,7 +24,7 @@ import { join, dirname, resolve, relative, sep } from 'bare-path'
 
 // (not a method called import or require: x.import('name'))
 const SPEC = /(?:\bfrom\s*|(?<!\.)\bimport\s*\(\s*|\bimport\s+|(?<!\.)\brequire\s*\(\s*)(['"])([^'"\n]+)\1/g
-// The kinds of dependency a module's package.json declares (package-assemble.js
+// The kinds of dependency a module's package.json declares (external/assemble
 // reads its record's where from by them too).
 export const KINDS = ['dependencies', 'optionalDependencies', 'peerDependencies', 'devDependencies']
 

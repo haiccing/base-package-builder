@@ -2,7 +2,7 @@
 // and their owners down a base chain, and the base folders a package
 // pushes and takes, on stand-ins in a stand-in root (stand-in.js): a
 // builder package, a base on it, a package on that base; a file's exec bit
-// compared and written. Removed after.
+// compared and written; a folder left empty removed. Removed after.
 import test, { hook } from 'brittle'
 import { rmSync, existsSync, mkdirSync, chmodSync, statSync } from 'bare-fs'
 import { join } from 'bare-path'
@@ -132,6 +132,21 @@ test('the exec bit: a file whose bit alone differs changed, and written with it,
   bundled['lib/set.sh'] = B('echo changed\n')
   writeChanges(to, bundled, changes(bundled, filesOf(to), []))
   t.ok(bit(to, 'lib/set.sh'), 'a bundle\'s file written: the bit as it was there')
+})
+
+test('an emptied folder: removed with its last file, each folder above it left empty too; one still holding a file kept', (t) => {
+  const dir = join(root, 'emptied')
+  for (const p of ['lib/a/b/one.js', 'lib/a/b/two.js', 'lib/kept/c/three.js', 'lib/kept/own.js', 'top/four.js', 'five.js']) put(dir, p, '')
+  const there = p => existsSync(join(dir, p))
+  const removing = (...removed) => writeChanges(dir, {}, { added: [], removed, changed: [] })
+  removing('lib/a/b/one.js')
+  t.ok(there('lib/a/b/two.js'), 'a folder still holding a file: kept')
+  removing('lib/a/b/two.js', 'lib/kept/c/three.js', 'top/four.js')
+  t.absent(there('lib/a') || there('lib/kept/c') || there('top'), 'its last file removed: the folder, and each above it left empty')
+  t.ok(there('lib/kept/own.js'), 'a folder above still holding a file: kept')
+  removing('lib/kept/own.js', 'five.js')
+  t.absent(there('lib'), 'its last folder and its last file removed: removed')
+  t.ok(existsSync(dir), 'the folder written into: kept, empty')
 })
 
 test('the builder: its top folders declared, no base', (t) => {

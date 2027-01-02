@@ -27,7 +27,7 @@ The builder's tests as data: the test protocol's handlers, a bag of records run 
 - **A test a unit**: each record run by the handler it names, with its input; `units` a unit a carried module, named `<record's path>/<org>/<module>`.
 - **What changed**: `full`'s `script` tests all, a changed module's unit tests and those of the modules importing it, the changed pages judged; what is left out said.
 - **A composite resolved**: its `members.json` names bags, each resolved by name, down to the atomic ones, each test once.
-- **Every failure reported**: a failing test, a unit where no test ran, a unit with no assert, a thrown error and a refused name.
+- **Every failure reported**: a failing test, a unit where no test ran, a unit with no assert, a thrown error and a name that does not exist.
 - **A dormant bag not run**: one whose page the dormant mark covers (`internal/pages/`), by name, by path or in a composite: said, in no count.
 - **Nothing left to run**: a composite, a bag or a path all dormant passes, its answer saying that nothing was run.
 - **A skipped test not a failure**: brittle's `# SKIP` on its line.
@@ -64,5 +64,5 @@ The builder's tests as data: the test protocol's handlers, a bag of records run 
 - **Known issue**: `units` is told by its handler's name, not by a general way for a handler to fan out into units.
 - **Known issue**: a package takes all its base's tests, not only those it needs.
 - **Known issue**: a run by a path, `test/run <URI>`, writes its report into nested folders a bundle does not count as a report.
-- **Known issue**: a refusal by a name that cannot name a folder, or in the `/test/<x>` form, gives only its answer.
+- **Known issue**: a name that does not exist and cannot name a folder, or in the `/test/<x>` form, gives only its answer.
 - **Known issue**: an apostrophe in a test's title or message breaks the reading of a script's output.

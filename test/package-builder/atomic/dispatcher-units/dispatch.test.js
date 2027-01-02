@@ -75,6 +75,8 @@ function bare (args, cwd = top, { build = false, told = {} } = {}) {
 // The stand-in's main.js as the program; its answer, the last line.
 const main = (args, opts) => bare([join(pkg, 'main.js'), ...args], top, opts)
 const answerOf = r => JSON.parse(r.out.at(-1))
+// The answer for an action that does not exist, none named (null) too.
+const noSuch = target => ({ target, ok: false, message: target ? `No such action: ${target} (a dry run of bundle/ lists them).` : 'No action named (a dry run of bundle/ lists them).', attachments: [] })
 
 // The stand-in's deploy.js (null: none), read by main.js at its next run.
 function deployJs (src) {
@@ -94,7 +96,8 @@ const ranRun = r => r.out.includes('run.js ran')
 const runGot = r => JSON.parse(r.out[r.out.indexOf('run.js ran') + 1])
 
 put(pkg, 'package.json', { type: 'module', modules: [TEST_MODULE] })
-put(pkg, 'run.js', "console.log('run.js ran')\nconsole.log(JSON.stringify(Bare.argv.slice(2)))\n")
+const RUN = "console.log('run.js ran')\nconsole.log(JSON.stringify(Bare.argv.slice(2)))\n"
+put(pkg, 'run.js', RUN)
 // The test protocol's action folders and bundle/test's, the package's, as
 // its base update gives them.
 for (const a of ['test', 'bundle/test']) copy(join(own, 'protocols', a), join(pkg, 'protocols', a))
@@ -255,7 +258,7 @@ test('bundle/test and the /test/<name> forms: mapped onto test/run-bag, a bag\'s
   r = await main(['bundle/test', 'own', '--dry-run'])
   t.alike(answerOf(r).attachments[0].value, ['stand-in/atomic/own/passes'], 'a dry run: its units, nothing run')
   r = await main(['bundle/test', 'nope'])
-  t.alike([r.code, answerOf(r).ok, answerOf(r).message.startsWith('Refused: test/run-bag nope, no such bag')], [1, false, true], 'no such bag: refused by test/run-bag, not ok')
+  t.alike([r.code, answerOf(r).ok, answerOf(r).refused, answerOf(r).message.startsWith('No such bag: nope (test/run-bag takes ')], [1, false, undefined, true], 'no such bag: said by test/run-bag, not ok')
 })
 
 test('HAICC_BUILD set: an entry whose build flag is false refused, named, exit 2; without it, run; a / form unchecked', async (t) => {
@@ -273,19 +276,17 @@ test('HAICC_BUILD set: an entry whose build flag is false refused, named, exit 2
   t.alike([r.code, runGot(r)], [0, ['x']], 'a / form, HAICC_BUILD set: run, unchecked')
 })
 
-test('no such entry: refused, exit 2, its protocol the mapping\'s; one line, nothing on standard error', async (t) => {
+test('no such action: answered so, not ok, not refused, exit 1, its protocol the mapping\'s; one line, nothing on standard error', async (t) => {
+  const { file } = await bundled('with-run')
   for (const target of ['bundle/nope', 'fix/deep/nope', 'bundle/test/own']) {
-    const r = await main([target])
-    t.is(r.code, 2, `${target}: exit 2`)
-    t.is(r.out.length, 1, `${target}: one line`)
-    t.alike(r.err, [], `${target}: nothing on standard error`)
-    const a = answerOf(r)
-    t.alike([a.target, a.ok, a.refused, a.attachments], [target, false, true, []], `${target}: the structure, refused`)
-    t.ok(a.message.startsWith('Refused: no such entry'), `${target}: why`)
+    for (const [from, where] of [[join(pkg, 'main.js'), 'its folder'], [file, 'its bundle']]) {
+      const r = await bare([from, target])
+      t.alike([r.code, r.out.map(l => JSON.parse(l)), r.err], [1, [noSuch(target)], []], `${target}, from ${where}: said, exit 1, one line, no refused, nothing on standard error`)
+    }
   }
 })
 
-test('the fallback, as before the handler mapping: anything else, none among it, /run, every argument run.js\'s; an entry\'s form with no entry refused; bundle/run and /run given no target', async (t) => {
+test('the fallback, as before the handler mapping: anything else, none among it, /run, every argument run.js\'s; an entry\'s form with no entry no such action; bundle/run and /run given no target', async (t) => {
   const cases = [
     [[join(top, 'a-dir')], 'a folder\'s absolute path'],
     [['/nope', 'x'], 'a / form it does not have'],
@@ -301,13 +302,27 @@ test('the fallback, as before the handler mapping: anything else, none among it,
     t.is(r.code, 0, `${what}: exit 0`)
     t.alike(runGot(r), args, `${what}: run.js ran, every argument its`)
   }
+  const { file } = await bundled('fallback')
+  for (const args of [['other/x'], ['/nope'], ['some'], []]) t.alike(runGot(await bare([file, ...args])), args, `from its bundle, ${args[0] ?? 'no argument'}: run.js ran`)
   let r = await main(['bundle/nope'])
-  t.alike([r.code, answerOf(r).refused], [2, true], 'an entry\'s form, no such entry: refused, exit 2')
+  t.alike([r.code, answerOf(r)], [1, noSuch('bundle/nope')], 'an entry\'s form, no entry: no such action, exit 1')
   t.absent(ranRun(r), 'run.js not run')
   r = await main(['bundle/run', 'a', '--dry-run', '--log=debug'], { build: true })
   t.alike(runGot(r), ['a', '--dry-run', '--log=debug'], 'bundle/run: no target, every other argument as given')
   r = await main(['/run', 'a'])
   t.alike(runGot(r), ['a'], '/run: no target')
+})
+
+test('no run.js: a name it has not, a bare word, an unknown / form, /run and bundle/run no such action, no name no action named; exit 1, from its folder and from its bundle', async (t) => {
+  rmSync(join(pkg, 'run.js'))
+  const { file } = await bundled('no-run')
+  for (const [from, where] of [[join(pkg, 'main.js'), 'its folder'], [file, 'its bundle']]) {
+    for (const target of ['bundle/nope', 'other/x', 'some', '/nope', '/run', 'bundle/run', null]) {
+      const r = await bare([from, ...(target ? [target] : [])])
+      t.alike([r.code, r.out.map(l => JSON.parse(l)), r.err], [1, [noSuch(target)], []], `${target ?? 'no name'}, from ${where}: said, exit 1, one line`)
+    }
+  }
+  put(pkg, 'run.js', RUN)
 })
 
 test('a handler: called with its form, flags and args; the command line\'s exec, its entries on standard error', async (t) => {
@@ -401,7 +416,7 @@ test('bundled: bare <bundle> /deploy <folder>, from the bundle', async (t) => {
   deployJs(null)
 })
 
-test('imported: run() returns the structure, never throws for an entry, a test that cannot run its units neither, a target neither an entry nor a / form refused, an unknown / form thrown as before; no handler loaded until called; the caller\'s exec, its log and step kept', async (t) => {
+test('imported: run() returns the structure, never throws for an entry, a test that cannot run its units neither, a target neither an entry nor a / form no such action, an unknown / form thrown as before; no handler loaded until called; the caller\'s exec, its log and step kept', async (t) => {
   const { run } = await import(pathToFileURL(join(pkg, 'main.js')).href)
   t.absent(globalThis.handlersLoaded, 'imported: no handler loaded')
   const exec = standInExec()
@@ -410,7 +425,7 @@ test('imported: run() returns the structure, never throws for an entry, a test t
   t.alike(JSON.parse(a.message), { protocol: 'bundle', action: 'echo', uri: ['.'], args: ['a'], flags: { k: 'v' } }, 'its form')
   t.alike(exec.entries, [{ level: 'info', event: 'echoed', line: 'the form said' }], 'the caller\'s exec: its log and step kept')
   a = await run('bundle/nope')
-  t.alike([a.ok, a.refused], [false, true], 'no such entry: returned, refused')
+  t.alike(a, noSuch('bundle/nope'), 'no such action: returned, not refused')
   a = await run('bundle/run')
   t.alike([a.ok, a.refused], [false, true], 'bundle/run imported: refused')
   a = await run('bundle/run', { dryRun: true })
@@ -426,7 +441,7 @@ test('imported: run() returns the structure, never throws for an entry, a test t
   t.ok((await run('/', { dryRun: true })).includes('/run'), '/, a dry run: as today')
   for (const [target, what] of [['some', 'an unknown first argument'], ['other/x', 'a protocol the mapping has not'], [null, 'none']]) {
     a = await run(target)
-    t.alike([a.target, a.ok, a.refused], [target, false, true], `${what}: refused, returned, never thrown, no fallback`)
+    t.alike(a, noSuch(target), `${what}: no such action, returned, never thrown, no fallback`)
   }
   await t.exception(() => run('/nope'), /no such entry: \/nope/, 'a / form it does not have: thrown, as before')
   const bags = readFileSync(join(pkg, 'test', 'bags.json'), 'utf8')
@@ -459,7 +474,7 @@ test('dry-run: --dry-run passed on to every handler with the flags', async (t) =
   t.alike(JSON.parse(a.message).flags, { k: 'v', 'dry-run': true }, 'imported, run()\'s dryRun: passed on with the flags')
 })
 
-test('a documentation package: the same main.js, its mapping its bases\' entries, the test protocol\'s among them; on the command line anything else nothing', async (t) => {
+test('a documentation package: the same main.js, its mapping its bases\' entries, the test protocol\'s among them; on the command line anything else no such action', async (t) => {
   const docs = join(top, 'docs-stand-in')
   put(docs, 'package.json', { type: 'module', docs: true })
   // its modules: the stand-in's third-party code, its own copy of the test module
@@ -476,15 +491,16 @@ test('a documentation package: the same main.js, its mapping its bases\' entries
   let a = await run('bundle/', { dryRun: true })
   t.alike(a.attachments[0].value.filter(v => typeof v === 'object').map(v => v.target).sort(), ['bundle/deploy', ...Object.keys(GENERATED)].sort(), 'bundle/, a dry run: its bases\' entries and the reserved bundle/deploy, no bundle/run')
   a = await run('bundle/run')
-  t.alike([a.ok, a.refused], [false, true], 'any other: refused')
+  t.alike(a, noSuch('bundle/run'), 'any other: no such action')
   let r = await bare([join(docs, 'main.js'), 'bundle/test', 'own'])
   t.alike([r.code, answerOf(r).message], [0, 'Passed: test/run-bag own, 1 unit.'], 'its tests by the test protocol')
-  for (const args of [['/run'], ['some'], ['other/x'], []]) {
-    r = await bare([join(docs, 'main.js'), ...args])
-    t.alike([r.code, r.out], [0, []], `the command line, ${args.join(' ') || 'no argument'}: nothing`)
+  for (const target of ['bundle/nope', '/run', '/nope', 'some', 'other/x', null]) {
+    r = await bare([join(docs, 'main.js'), ...(target ? [target] : [])])
+    t.alike([r.code, r.out.map(l => JSON.parse(l)), r.err], [1, [noSuch(target)], []], `the command line, ${target ?? 'no name'}: said, exit 1, one line`)
   }
-  a = await run('other/x')
-  t.alike([a.target, a.refused], ['other/x', true], 'imported, neither an entry nor a / form: refused')
+  for (const target of ['bundle/nope', 'other/x', 'some', null]) t.alike(await run(target), noSuch(target), `imported, ${target ?? 'no name'}: the same, returned`)
+  await t.exception(() => run('/nope'), /no such entry: \/nope/, 'imported, an unknown / form: thrown, as before')
+  await t.exception(() => run(), /no such entry: \/run/, 'imported, no target: /run, none here, thrown, as before')
 })
 
 hook('the scratch folder removed', () => { rmSync(top, { recursive: true, force: true }) })

@@ -4,7 +4,8 @@
 // one the tests resolve from (the root's, or a package's
 // modules/node_modules); and the running platform, the host its bundles are
 // made for. Removed by the test after. And a stand-in exec, a
-// handler's execution context: its log and step only; a stand-in
+// handler's execution context: its log and step only, and a step's result
+// read from it; a stand-in
 // bundle, a file of the files given; and the dispatcher a stand-in package
 // takes, as its base update gives it: the carrying package's dispatcher/;
 // and the test protocol it takes, the carrying package's protocols/test/,
@@ -76,8 +77,9 @@ export function standIn (name = 'builder-test-') {
 }
 
 // A stand-in exec, as the execution builds one (log, step): its entries
-// kept in order, { level, event, line }; a step's line said once its result
-// is there (a function of it), a step that throws logged, then thrown on.
+// kept in order, { level, event, line }, a step's with its result; a step's
+// line said once its result is there (a function of it), a step that throws
+// logged, then thrown on.
 export function standInExec () {
   const entries = []
   const log = (level, event, line) => { entries.push({ level, event, line }) }
@@ -87,11 +89,13 @@ export function standInExec () {
       log(level, event, `${typeof line === 'function' ? event : line}: failed, ${err.message}`)
       throw err
     }
-    log(level, event, typeof line === 'function' ? line(r) : line)
+    entries.push({ level, event, line: typeof line === 'function' ? line(r) : line, result: r })
     return r
   }
   return { entries, log, step }
 }
+// The result of a step, its first of the name, from a stand-in exec's entries.
+export const resultOf = (entries, event) => entries.find(e => e.event === event).result
 
 // A stand-in bundle written to a file: its files, { <path>: text }, each
 // path from the package's top. -> the file.

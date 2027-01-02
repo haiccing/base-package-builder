@@ -6,6 +6,13 @@ The dispatcher's code: a package's `main.js`, the same in every package.
 
 - **main.js**: the fixed dispatcher, copied to a package's root by `package/assemble`.
 
+## Unknown names
+
+- **Answered, not refused**: a request for an action that does not exist, or without a name, is answered so, not ok, and told how to list the actions: nothing was wrong with asking.
+- **Never silent**: a mistyped name is seen as one, by a person and by a script, in every package alike.
+- **A package's own program**: a package with a `run.js` has it take what belongs to none of its protocols, on the command line.
+- **Imported**: the answer is returned; only an unknown `/` form, and `/` itself, is thrown, as before, until those forms are gone.
+
 ## Deploy
 
 - **Asked for**: `bare <bundle> /deploy <folder>`; the minimal boot runs that in the folder deployed to.
@@ -14,6 +21,7 @@ The dispatcher's code: a package's `main.js`, the same in every package.
 - **from**: the bundle it runs from, or the package's folder, a path.
 - **bare**: the Bare running.
 - **print**, **printError**: a line of stdout, of stderr.
+- **Without a `deploy.js`**: refused, `/deploy` and `bundle/deploy` alike, exit 1 and exit 2, the action being there.
 - **What it says**: what it did, a line a step; on failure why, last on stderr, the boot's why.
 - **What it answers**: 0 deployed, anything else is 1; a throw its message last on stderr and 1.
 - **What it leaves running**: detached.

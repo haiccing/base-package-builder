@@ -21,8 +21,7 @@ concept, before the implementation, naming it (`Pattern: <name>`).
 Not in an install: where the packages are built, a place of the moment
 the packages do not name; ask whoever runs the install. How work is
 done there: `hdlc`. The how-tos run its tools (`base-package-builder`'s
-`package-test.js`, `tools/release.js`, run with
-`tools/bare`); its
+`package/test`, and `tools/release.js`, run with `tools/bare`); its
 build writes a sources folder, what an install links (`haicc sources
 link <folder>`).
 

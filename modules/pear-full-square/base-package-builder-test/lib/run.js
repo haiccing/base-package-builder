@@ -312,12 +312,13 @@ async function reported (name, fn) {
   return { ...result, written: await writeReport(name, result) }
 }
 
-// A name or a path refused, thrown: its report a failure with no units,
-// where the name can name a folder; a dry run's, nothing written. A report
-// that cannot be written said after why.
+// A name or a path that does not exist, or an input refused, thrown with
+// why: its report a failure with no units, where the name can name a
+// folder; a dry run's, nothing written. A report that cannot be written said
+// after why.
 export async function refused (name, why, dry = false) {
   const said = [why]
-  // catch: its report not written, said with the refusal, not in its place
+  // catch: its report not written, said after why, not in its place
   if (!dry && /^[\w-]+$/.test(name ?? '')) await reported(name, async () => ({ ok: false, units: [] })).catch(err => { said.push(err.message) })
   throw new Error(said.join(' '))
 }

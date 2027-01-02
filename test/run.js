@@ -8,9 +8,9 @@
 //       command line gives them (--dry-run: its units, nothing run): each
 //       unit's outcome on standard error, the answer last (one line, {
 //       target, ok, message, attachments }, the result its report), exit 0
-//       passed, 1 failed (a bag of no such name among them, its refusal
-//       thrown by test/run-bag), 2 refused by the dispatcher (no test/run-bag
-//       entry, an entry not run standalone)
+//       passed, 1 failed, or what does not exist answered so (a bag of no such
+//       name, by test/run-bag; test/run-bag itself, by the dispatcher), 2
+//       refused by the dispatcher (an entry not run standalone)
 import os from '../modules/node_modules/bare-os/index.js'
 import process from '../modules/node_modules/bare-process/index.js'
 import { run } from '../main.js'

@@ -21,17 +21,15 @@ The one-package tools: a package built and pre-released, its structure, its base
 - **Rebundled with its report**: the package is bundled again with its report, its content the same.
 - **Its answer**: ok only when every package passed; a line a package, its report `current` or `written`.
 - **Its failures**: the run's answer message printed as it is, its failure lines in it, the pre-release rendering none of its own.
-- **The scripts, wrappers**: `package-assemble.js`, `package-bundle.js` and `package-test.js` run the three handlers, each a program run with Bare from this folder, the root the current folder by default.
-- **Known issue**: a script started from a root's copy imports by name the root's modules, so a task changing both this module and `base-package-builder-test` runs `package/test` by the package's `main.js`.
 - **Their actions**: the protocols `package`'s and `bundle`'s handlers, in `external/`, `bundle/test` mapped onto `test/run-bag`, `base-package-builder-test`'s.
 
 ## Usage
 
-- **Assemble**: `bare package-assemble.js <package folder> [--root=<folder>]`, or `package/assemble`.
-- **Bundle**: `bare package-bundle.js <package folder> [--out=<folder>] [--org=<org>] [--root=<folder>] [--hosts=<platform>,...]`, or `package/bundle`.
-- **Pre-release**: `bare package-test.js <package folder>... [--out=<folder>] [--force] [--root=<folder>] [--hosts=<platform>,...] [--changed=<release folder>]`, or `package/test`.
-- **Answers**: one line of JSON each, exit 0 done, 1 a test failed, 2 refused.
-- **A pre-release's line**: a line a package, `{ package, set, report, ok, content }`, `set` the report's, `full` or `changed`, `report` `current` or `written`, `content` the bundle's.
+- **Assemble**: `package/assemble <package folder> [--root=<folder>]`.
+- **Bundle**: `package/bundle <package folder> [--out=<folder>] [--org=<org>] [--root=<folder>] [--hosts=<platform>,...]`.
+- **Pre-release**: `package/test <package folder>... [--out=<folder>] [--force] [--root=<folder>] [--hosts=<platform>,...] [--changed=<release folder>]`.
+- **Run by a package**: each through the `main.js` or the bundle of a package that carries this module, its answer the dispatcher's.
+- **A pre-release's line**: a line a package in its answer, its report `current` or `written`, passed or not.
 
 ## Protocols and handlers
 
@@ -93,10 +91,6 @@ The one-package tools: a package built and pre-released, its structure, its base
 - **Added as implemented**: AVRO, types and git layers become components as they are implemented.
 - **The builder's folder**: a component's folder is the builder's, holding its documentation.
 - **The package's subfolder**: a package's content sits in a subfolder it declares owned: `protocols/<protocol>/`, `test/<family>/`, `test-reports/<name>/`; its how-tos the same, `howto/<package>/`.
-- **Generated output**: the include file, `modules/`'s page and `third-party.json`, the mapping, `handlers/mapping/mapping.json`, the bags' index, `test/bags.json`, the test reports, and every page's `## Links`.
-- **Written on request**: every page's `## See also`, by `package/see-also`.
-- **Copied, not generated**: `main.js`, the builder's `dispatcher/main.js`, the same in every package.
-- **Overwritten by the build**: an edit to generated output is overwritten at the next build, which comes before test and release.
 - **Links generated**: a page's `## Links` is written by `package/assemble`, over the package's full structure, every page but those under `modules/`.
 - **A line a page below**: `- [<name>](<path>/): <one-liner>`, for each nearest page below, a folder without a page passed over: `<path>` from the page's folder, `<name>` its last segment, its one-liner its first paragraph; a page with none, `- [<name>](<path>/)`.
 - **Their order kept**: the lines in the order the page has them, a new page's added after them in path order, a gone page's dropped, so a second run writes the same.
@@ -107,10 +101,30 @@ The one-package tools: a package built and pre-released, its structure, its base
 - **See also the system's**: a page's `## See also` (README rule 11) is owned by the system, not by the page's package: `package/see-also` decides its links, whoever owns the page or the how-to.
 - **See also refreshed**: assembly writes each link's name and one-liner again from its how-to's page, and drops a link to a page that is gone, the section with its last link; it adds none, so a build is the same without an agent.
 - **See also apart from the bases**: `package/base-update`, `bundle/base-diff` and `bundle/base-push` read a base folder's pages without the section: each package keeps its own, a page new to it arriving with none.
-- **The rest by hand**: the rest of a page is written by hand.
-- **Pushed as it is**: generated output goes down with its folder as it is, the base's build writing it again.
-- **Its content the package's**: generated output holds the package's own content, written again by each package's build.
 - **Created and managed by the builder**: each component's structure is created and managed by the builder's actions.
+
+## Generated files
+
+What a build or a test run writes into a package, edited in what it is made from, never in the file.
+
+| generated | made from | written by | edited instead |
+|---|---|---|---|
+| `handlers/mapping/mapping.json` | every action's record in `protocols/`, the package's own and its bases' | `package/assemble` | `protocols/<protocol>/<action>/action.json` |
+| `test/bags.json` | the bags' folders under `test/` | `package/assemble` | the bags |
+| `include.js` | the package's own `.js` files | `package/assemble` | those files |
+| `modules/`: its copies, `README.md`, `third-party.json` and `node_modules/` | the modules `package.json` names, all the way down | `package/assemble` | `package.json`; a module carried, its copy |
+| `## Links` of each page but those under `modules/` | the pages below it, each one's name and one-liner | `package/assemble` | those pages |
+| `test-reports/<name>/` | the last run of the name | the test run | the code or the page it reports on |
+
+- **By hand**: everything else is written by hand, the rest of a page with a generated section among it.
+- **A carried module**: the one exception in `modules/`, a module a task changes edited in its copy there, kept by a build whose root holds that copy, and pushed to its repository ("Module pushes").
+- **Copied, not generated**: `main.js`, the builder's `dispatcher/main.js`, the same in every package, edited there.
+- **Written on request**: every page's `## See also`, its links chosen by `package/see-also`, their names and one-liners refreshed by `package/assemble`.
+- **Owned, then by hand**: a package that declares `handlers/mapping/` owned writes its mapping by hand, no build over it.
+- **Overwritten by the build**: an edit to a generated file is lost at the next build or test run, a build coming before test and release.
+- **Its content the package's**: a generated file holds what its own package has, written again by each package's build.
+- **Pushed as it is**: a generated file in a base folder goes down with its folder, as it is.
+- **After such a push**: the base's repository holds the pushing package's content in those files until the base's own next build, its release, built before, without it.
 
 ## Push and update
 

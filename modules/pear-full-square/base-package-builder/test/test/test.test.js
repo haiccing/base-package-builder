@@ -15,11 +15,11 @@
 import test, { hook } from 'brittle'
 import { readFileSync, rmSync, existsSync, mkdirSync, symlinkSync } from 'bare-fs'
 import Bundle from 'bare-bundle'
-import { join, dirname } from 'bare-path'
+import { join } from 'bare-path'
 import { fileURLToPath } from 'bare-url'
 import { spawnSync } from 'bare-subprocess'
 import os from 'bare-os'
-import { standIn, put, platform, withDispatcher, withTestProtocol, TEST_MODULE } from '../stand-in.js'
+import { standIn, put, platform, withDispatcher, withTestProtocol, resultOf, TEST_MODULE } from '../stand-in.js'
 
 const driver = fileURLToPath(new URL('handler.js', import.meta.url))
 const { root } = standIn('test-')
@@ -88,7 +88,7 @@ test('again: current, nothing run; --force: written again', (t) => {
   t.is(run(['ok'], { force: true }).answer.split('\n')[1], 'haiccing/ok: written, passed.', '--force: written')
 })
 
-test('a run not passed: not ok, exit 1, its answer message as it is, a line each named by the package, logged at error; written, not passed', (t) => {
+test('a run not passed: not ok, its answer message as it is, a line each named by the package, logged at error; written, not passed', (t) => {
   const { answer, entries } = run(['ok', 'fails'])
   t.is(answer.ok, false, 'not ok')
   const said = answer.message.split('\n')
@@ -99,8 +99,6 @@ test('a run not passed: not ok, exit 1, its answer message as it is, a line each
   t.ok(said[4].startsWith('haiccing/fails: fails/atomic/own/own: its own'), 'its failure line')
   t.alike(entries.filter(e => e.level === 'error').map(e => e.line), said.slice(3), 'logged at error, the same lines')
   t.absent(JSON.parse(readFileSync(join(folder('fails'), 'test-reports', 'full', 'full.json'), 'utf8')).ok, 'its report: not passed')
-  const r = spawnSync(os.execPath(), [join(dirname(driver), '..', '..', 'package-test.js'), folder('fails'), `--root=${root}`, `--out=${out}`, `--hosts=${platform}`], { stdio: ['ignore', 'pipe', 'pipe'] })
-  t.alike([r.status, JSON.parse(r.stdout.toString()).ok], [1, false], 'its script: exit 1')
 })
 
 test('broken off: not ok, said; forced, no passed report left, in the package nor in its bundle', (t) => {
@@ -123,10 +121,10 @@ test('a changed run: what the changes since the release call for run, its report
   run(['changes'], { out: release })
   const own = readFileSync(reportFile(folder('changes'), 'full'), 'utf8')
   const changedRun = (flags, env) => run(['changes'], { changed: release, ...flags }, env).answer
-  t.alike(changedRun().split('\n'), ['Pre-released: 1 package, passed.', 'haiccing/changes: current, passed.'], 'nothing changed, its full report current: nothing run')
-  const script = spawnSync(os.execPath(), [join(dirname(driver), '..', '..', 'package-test.js'), folder('changes'), `--root=${root}`, `--out=${out}`, `--hosts=${platform}`, `--changed=${release}`], { stdio: ['ignore', 'pipe', 'pipe'] })
-  const line = JSON.parse(script.stdout.toString())
-  t.alike([script.status, line.set, line.report], [0, 'full', 'current'], 'its line: full, current')
+  const unchanged = run(['changes'], { changed: release })
+  t.alike(unchanged.answer.split('\n'), ['Pre-released: 1 package, passed.', 'haiccing/changes: current, passed.'], 'nothing changed, its full report current: nothing run')
+  const line = resultOf(unchanged.entries, 'package')
+  t.alike([line.set, line.report], ['full', 'current'], 'its line: full, current')
   const LEFT = ['haiccing/changes: Left out: changes/atomic/modules-units/units/pear-full-square/fixture-two.']
   put(root, `${MODULES[0]}/index.js`, 'export const one = 2\n')
   t.alike(changedRun().split('\n'), ['Pre-released: 1 package, passed.', 'haiccing/changes: written, passed.', 'haiccing/changes: test/run-changed: Passed: test/run-changed, 2 units.', ...LEFT], 'passed, what was left out named')

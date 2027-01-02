@@ -20,7 +20,8 @@ The package's code: its modules and the third-party code they use.
 
 ## Modules
 
-- **Assembled**: from the modules `package.json` names, all the way down, never edited by hand.
+- **Assembled**: from the modules `package.json` names, all the way down, by `package/assemble`.
+- **Generated**: this page, `third-party.json` and `node_modules/`, never edited by hand.
 - **Their tests**: each module carries its own, run by the package's modules test.
 - **Third-party code**: `node_modules/`, 182 modules for linux-x64 and linux-arm64, each recorded in `third-party.json`.
 - **Found by name**: the modules find each other through links in `node_modules/`.

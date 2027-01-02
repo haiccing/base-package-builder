@@ -33,7 +33,7 @@
 //               root's by default (its package.json's assemble.platforms)
 // A line a package, { package, set, report, ok, content }, set full or
 // changed, report one of current (nothing run), written: the result of its
-// step package, one a package (package-test.js prints each). A run not
+// step package, one a package. A run not
 // passed: its answer message as it is, a line each named by the package,
 // logged at error and in the answer, the answer { ok: false, message }; a
 // run that gave none broke off, its report removed. A changed run's answer

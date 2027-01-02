@@ -17,7 +17,7 @@ The package's pre-release tested: a stand-in package pre-released through `packa
 - pre-release: built, its full composite run from its bundle, the report written and ok, its content the manifest entry's
 - pre-release again: current, nothing run; --force: run again
 - a failing unit: the report written, not ok, the unit said, exit 1
-- no full composite: refused, the report written, not ok, the refusal said, exit 1
+- no full composite: no such bag, the report written, not ok, the answer said, exit 1
 - a malformed record: refused by its assembly, named, no stack, nothing written, exit 1
 
 ## program not here

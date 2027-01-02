@@ -13,5 +13,5 @@ What the tools share: mapping, include file, links, bags, report, copy, walk, cl
 - **walk.js**: lists every file under a folder, its kind and size.
 - **closure.js**: finds what a set of modules runs on, all the way down.
 - **layers.js**: gives a root's modules, the copy filters and its platforms.
-- **generic.js**: gives each named folder's owner down the base chain, and the base folders a package pushes and takes, their pages compared and written without `## See also`, a file's exec bit with its content where both sides hold one, a bundle holding none.
+- **generic.js**: gives each named folder's owner down the base chain, and the base folders a package pushes and takes, their pages compared and written without `## See also`, a file's exec bit with its content where both sides hold one, a bundle holding none; a folder it empties removed with its last file, each folder above it left empty too.
 - **bundle-base.js**: checks a package's bundle and its base's repository, the boundary of the base diff and the base push.

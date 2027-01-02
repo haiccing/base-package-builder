@@ -1,6 +1,6 @@
 // lib/dispatcher.js, a package's dispatcher at assembly, on a stand-in
 // package in a stand-in root (stand-in.js): its dispatcher/ as its base
-// update gives it, its modules assembled by package-assemble.js from that
+// update gives it, its modules assembled by package/assemble from that
 // root, its mapping owned, kept as written; then a fixture module put among
 // its modules (its handlers) and its mapping (handlers/mapping/mapping.json).
 // Its main.js copied, nothing generated; its mapping checked, a malformed
@@ -11,35 +11,18 @@
 // Removed after.
 import test, { hook } from 'brittle'
 import { rmSync, readFileSync, existsSync } from 'bare-fs'
-import { join, dirname } from 'bare-path'
-import { fileURLToPath } from 'bare-url'
-import { spawn } from 'bare-subprocess'
-import os from 'bare-os'
+import { join } from 'bare-path'
+import { assemble, bundle } from '../../index.js'
 import { checkMapping, refusedLine, copyMain } from '../../lib/dispatcher.js'
-import { standIn, platform, put, withDispatcher } from '../stand-in.js'
+import { standIn, platform, put, standInExec, withDispatcher } from '../stand-in.js'
 
-const mod = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const { root: top } = standIn('dispatcher-')
 const pkg = join(top, 'stand-in')
-
-// A process run to its end: its exit code, its lines (standard output,
-// standard error).
-function bare (args, cwd = mod) {
-  return new Promise(resolve => {
-    const child = spawn(os.execPath(), args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] })
-    let out = ''
-    let err = ''
-    child.stdout.on('data', d => { out += d })
-    child.stderr.on('data', d => { err += d })
-    const lines = s => s.split('\n').filter(Boolean)
-    child.on('close', code => resolve({ code, out: lines(out), err: lines(err) }))
-  })
-}
 
 put(pkg, 'package.json', { type: 'module', modules: [], owns: ['handlers/mapping/'] })
 put(pkg, 'run.js', "console.log('run.js ran')\n")
 withDispatcher(pkg)
-const assembled = await bare([join(mod, 'package-assemble.js'), pkg, `--root=${top}`])
+await assemble(standInExec(), { args: [pkg], flags: { root: top } })
 
 // The fixture, after the assembly (which replaces modules/): a module the
 // stand-in carries, its handlers.
@@ -66,7 +49,6 @@ const fixed = () => readFileSync(join(pkg, 'dispatcher', 'main.js'), 'utf8')
 const main = () => readFileSync(join(pkg, 'main.js'), 'utf8')
 
 test('the stand-in assembled: its main.js its dispatcher/main.js, copied, nothing generated', (t) => {
-  t.is(assembled.code, 0, 'package-assemble.js: exit 0')
   t.is(main(), fixed(), 'main.js: dispatcher/main.js, byte for byte')
   t.absent(existsSync(join(pkg, 'test', 'run.js')), 'test/run.js not written: the builder\'s fixed runner')
   copyMain(pkg)
@@ -119,21 +101,14 @@ test('checked: a malformed entry refused, named', (t) => {
   mapping()
 })
 
-test('a malformed entry refused by bundling and assembly alike: a line on standard error naming it, exit 2, nothing written', async (t) => {
+test('a malformed entry refused by bundling and assembly alike: named, thrown, nothing written', async (t) => {
   const before = main()
   mapping({ 'bundle/bad': { protocol: 'bundle', action: 'bad' } })
   const out = join(top, 'refused-sources')
-  let r = await bare([join(mod, 'package-bundle.js'), pkg, `--out=${out}`, `--root=${top}`, `--hosts=${platform}`])
-  t.is(r.code, 2, 'package-bundle.js: exit 2')
-  t.alike(r.out, [], 'nothing printed')
-  t.is(r.err.length, 1, 'one line on standard error')
-  t.ok(r.err[0].startsWith('the handler mapping refused: handlers/mapping/mapping.json, bundle/bad: no input, output, handler, build, runtime'), 'the entry, what is wrong')
+  await t.exception(() => bundle(standInExec(), { args: [pkg], flags: { out, root: top, hosts: platform } }), /^Error: the handler mapping refused: handlers\/mapping\/mapping\.json, bundle\/bad: no input, output, handler, build, runtime/, 'bundling: the entry, what is wrong')
   t.absent(existsSync(out), 'no bundle written')
   mapping()
-  r = await bare([join(mod, 'package-assemble.js'), pkg, `--root=${top}`])
-  t.is(r.code, 2, 'package-assemble.js, its mapping naming a module the root does not have: exit 2')
-  t.is(r.err.length, 1, 'one line on standard error')
-  t.ok(r.err[0].includes('handlers/mapping/mapping.json, bundle/echo: its handler\'s module, fixture/handlers-mod, not carried'), 'checked against what it would carry, named')
+  await t.exception(() => assemble(standInExec(), { args: [pkg], flags: { root: top } }), /handlers\/mapping\/mapping\.json, bundle\/echo: its handler's module, fixture\/handlers-mod, not carried/, 'assembly, its mapping naming a module the root does not have: checked against what it would carry, named')
   t.ok(existsSync(join(pkg, 'modules', 'fixture', 'handlers-mod', 'index.js')) && existsSync(join(pkg, 'modules', 'node_modules', 'bare-os')), 'modules/ untouched')
   t.is(main(), before, 'main.js not written')
 })

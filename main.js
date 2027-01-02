@@ -12,7 +12,8 @@
 // run(target, { args, flags, exec, dryRun, print, env }), two forms.
 // <protocol>/<action>: an entry of its handler mapping (the package's and
 // the reserved bundle/run, bundle/deploy), answering one structure, {
-// target, ok, message, attachments }, a refusal with refused true;
+// target, ok, message, attachments }, a refusal with refused true, an
+// action that does not exist answered so, not ok, no refusal;
 // HAICC_BUILD in the environment, a standalone run: an entry run only if
 // its build flag holds. /...: today's entries by path, the aliases
 // meanwhile, unchecked; /test/<name> mapped onto test/run-bag. Started as
@@ -22,7 +23,8 @@
 // known path, /deploy <folder> its unpacking; /test/<record path>, a
 // record path holding /atomic/, a unit's own process, the test module's
 // unit called with it; anything else, none among it, /run, every argument
-// run.js's, as before the handler mapping: the fallback).
+// run.js's, as before the handler mapping: the fallback; without a run.js
+// no such action, answered so, exit 1).
 // A handler: fn(exec, form), exec the caller's as given (else the command
 // line's), --dry-run passed on to it with the flags (form.flags['dry-run']);
 // its answer a text, or { ok, message, attachments }, ok false a failed
@@ -124,9 +126,9 @@ const slashForms = p => Object.keys(p.entries)
 const isEntry = (p, target) => typeof target === 'string' && p.protocols.some(x => target.startsWith(`${x}/`))
 // The / form: a target by path.
 const isSlash = target => typeof target === 'string' && target.startsWith('/')
-// Imported, neither an entry nor a / form (another protocol, an unknown
-// first argument, none): refused, the one structure, never thrown.
-const unknown = target => refusal(target || null, target ? `Refused: no such target, ${target}: neither an entry nor a / form (a dry run of bundle/ lists them).` : 'Refused: no target, name an entry or a / form (a dry run of bundle/ lists them).')
+// An action that does not exist, or none named: answered so, the one
+// structure, not ok, no refusal.
+const noSuch = target => answer(target || null, false, target ? `No such action: ${target} (a dry run of bundle/ lists them).` : 'No action named (a dry run of bundle/ lists them).')
 
 // The environment given, added for a call: each key set, its value before
 // put back after. fn: the call.
@@ -139,7 +141,7 @@ async function withEnv (env, fn) {
 
 // imported: a target in the <protocol>/<action> form answers the one
 // structure (a refusal returned, never thrown), one neither an entry nor a
-// / form refused alike; /test/<name> test/run-bag's answer, its target the
+// / form no such action, answered alike; /test/<name> test/run-bag's answer, its target the
 // / form; another / form as before (an unknown one thrown); args and flags
 // a handler's, dryRun passed on to it with the flags, exec the caller's
 // (else the command line's), print a deploy's steps (else standard error),
@@ -147,7 +149,7 @@ async function withEnv (env, fn) {
 export async function run (target = '/run', { args = [], flags = {}, exec = null, dryRun = false, print = null, env = null } = {}) {
   const p = await packageOf()
   if (isEntry(p, target)) return withEnv(env, () => answerFor(p, target, { args, flags, exec, dryRun, print, imported: true }))
-  if (!isSlash(target)) return unknown(target)
+  if (!isSlash(target)) return noSuch(target)
   if (target === '/') {
     if (dryRun) return slashForms(p)
     throw new Error('/ is not run: name an entry (a dry run lists them)')
@@ -205,8 +207,8 @@ function execOf (protocol, action, level = 'info') {
   })
 }
 
-// A target in the <protocol>/<action> form answered: refused (an unknown
-// --log level, bundle/ not a dry run, no such entry, not build under
+// A target in the <protocol>/<action> form answered: no such action,
+// refused (an unknown --log level, bundle/ not a dry run, not build under
 // HAICC_BUILD, bundle/deploy without deploy.js or a folder, bundle/run
 // imported), a dry run (the targets attached: bundle/ every entry, its
 // flags, then the / forms; bundle/run and bundle/deploy the entry), or run:
@@ -224,7 +226,7 @@ async function answerFor (p, target, { args = [], flags = {}, exec = null, dryRu
     return answer(target, true, `Dry run: bundle/, ${listed.length} entries and the / forms, nothing run.`, [{ name: 'targets', type: 'targets', value: [...listed, ...slashForms(p)] }])
   }
   const e = p.mapping[target]
-  if (!e) return refusal(target, `Refused: no such entry, ${target} (a dry run of bundle/ lists them).`)
+  if (!e) return noSuch(target)
   if (!e.build && standalone()) return refusal(target, `Refused: ${target} is not run standalone, its build flag false (HAICC_BUILD set).`)
   if (target === 'bundle/deploy' && !p.entries['/deploy']) return refusal(target, 'Refused: bundle/deploy, no deploy.js: this package cannot unpack itself.')
   // a dry run of a reserved entry with no handler (bundle/run, bundle/deploy): the entry
@@ -336,5 +338,10 @@ if (started && (started === (bundle ?? import.meta.url))) {
     // /run itself taken off, as bundle/run (run.js sees no target)
     if (target === '/run') Bare.argv.splice(2, 1)
     await run('/run')
+  } else {
+    // no run.js: a name the package has not, or none
+    // console: the answer, one line on standard output
+    console.log(JSON.stringify(noSuch(target)))
+    Bare.exitCode = 1
   }
 }

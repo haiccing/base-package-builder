@@ -16,5 +16,5 @@ The context of a package: built from its copy, brought up to its base and module
 ## Concepts
 
 - **Package**: a repository copy, its build state: its own files, its base folders and its carried modules.
-- **Assembled**: its generated output written: `modules/`, `main.js`, `include.js`, `handlers/mapping/mapping.json`, `test/bags.json`, every page's `## Links`, its `## See also` refreshed.
+- **Assembled**: its generated files written, `modules/`, `include.js`, `handlers/mapping/mapping.json`, `test/bags.json` and every page's `## Links`; `main.js` copied; every `## See also` refreshed.
 - **Pre-release**: its tests run from its bundle, in full, its report its proof, or what changed since its release alone, its report no proof of the package.

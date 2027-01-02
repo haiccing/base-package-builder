@@ -35,10 +35,9 @@
 //              from, and the platforms (lib/layers.js, platformsOf); the
 //              current folder by default
 // A dry run: what it would write, said, nothing written. Its record, {
-// modules, thirdParty, unresolved }, the result of its step assemble
-// (package-assemble.js prints it). assemblyOf({ folder, root }), what it
-// would write, its mapping generated and checked, and writeAssembly(a), written ->
-// its record: shared with test.
+// modules, thirdParty, unresolved }, the result of its step assemble.
+// assemblyOf({ folder, root }), what it would write, its mapping generated
+// and checked, and writeAssembly(a), written -> its record: shared with test.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, symlinkSync, chmodSync, rmSync, readdirSync, statSync } from 'bare-fs'
 import { join, dirname, resolve, relative } from 'bare-path'
 import { closure, KINDS } from '../../lib/closure.js'
@@ -137,6 +136,8 @@ export function assemblyOf ({ folder, root }) {
 export function writeAssembly ({ pkg, dev, modules, byPath, platforms, omit, set, mapping }) {
   const out = join(pkg, 'modules')
   rmSync(out, { recursive: true, force: true })
+  // a package that carries nothing has its modules/ too, its page and record in it
+  mkdirSync(out, { recursive: true })
   // Each module its repository as is: its code, pages, LICENSE and
   // state; left out only what is not the repository's (skipModule: its git
   // store, an installed node_modules/, what a run leaves at its top).

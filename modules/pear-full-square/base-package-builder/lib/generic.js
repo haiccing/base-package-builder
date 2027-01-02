@@ -39,10 +39,12 @@
 //                          [<folder>] sorted
 //   writeChanges(dir, from, d)  those changes written into a folder: each
 //                          file added or changed as from holds it, each
-//                          removed deleted; a page with the ## See also it
-//                          has there, none where it is new; its exec bit
-//                          from's, or from a bundle's file, as it is there
-import { readFileSync, writeFileSync, readdirSync, lstatSync, existsSync, mkdirSync, rmSync, chmodSync } from 'bare-fs'
+//                          removed deleted, a folder it empties with it,
+//                          each above left empty too, dir itself kept; a
+//                          page with the ## See also it has there, none
+//                          where it is new; its exec bit from's, or from a
+//                          bundle's file, as it is there
+import { readFileSync, writeFileSync, readdirSync, lstatSync, existsSync, mkdirSync, rmSync, rmdirSync, chmodSync } from 'bare-fs'
 import { join, dirname } from 'bare-path'
 import { readSeeAlso, withSeeAlso, withoutSeeAlso } from '../internal/see-also/index.js'
 import { isPage } from '../internal/page/index.js'
@@ -155,6 +157,15 @@ function withOwn (file, text) {
   return withSeeAlso(text, existsSync(file) ? readSeeAlso(readFileSync(file, 'utf8')) : [])
 }
 
+// A file deleted from a folder, the named folders it leaves empty with it.
+function removeFile (dir, path) {
+  rmSync(join(dir, path))
+  for (const f of upward(path).slice(1)) {
+    if (readdirSync(join(dir, f)).length) return
+    rmdirSync(join(dir, f))
+  }
+}
+
 export function writeChanges (dir, from, d) {
   for (const p of [...d.added, ...d.changed]) {
     const file = join(dir, p)
@@ -162,5 +173,5 @@ export function writeChanges (dir, from, d) {
     writeFileSync(file, isPage(p) ? withOwn(file, from[p].toString()) : from[p])
     if (from[p].exec !== undefined) chmodSync(file, from[p].exec ? 0o755 : 0o644)
   }
-  for (const p of d.removed) rmSync(join(dir, p))
+  for (const p of d.removed) removeFile(dir, p)
 }

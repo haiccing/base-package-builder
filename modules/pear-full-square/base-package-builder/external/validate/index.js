@@ -43,7 +43,7 @@ function modules (b, root) {
 
 // The third-party files the bundle holds against the root's node_modules/,
 // an omitted module's stub left out (the package's assemble.omit over the
-// root's); each module's licence files there (package-bundle.js's rule).
+// root's); each module's licence files there (external/bundle's rule).
 // -> { files, modules, licences, problems }.
 function third (b, root) {
   const pj = b.exists('/package.json') ? JSON.parse(b.read('/package.json').toString()) : {}

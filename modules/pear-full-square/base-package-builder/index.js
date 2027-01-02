@@ -7,9 +7,6 @@
 //                         baseUpdate, moduleUpdate, createModule, seeAlso
 //                         bundle: compare, validate, baseDiff, basePush,
 //                         modulePush
-//   package-assemble.js   package/assemble as a program, a thin wrapper
-//   package-bundle.js     package/bundle as a program, a thin wrapper
-//   package-test.js       package/test as a program, a thin wrapper
 //   lib/dispatcher.js     a package's mapping generated and checked, its
 //                         main.js copied
 //   lib/include.js        a package's include file, every own .js file

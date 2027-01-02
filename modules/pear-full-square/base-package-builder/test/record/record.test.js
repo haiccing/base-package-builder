@@ -1,19 +1,17 @@
-// package-assemble.js's record, third-party.json, from a stand-in root of
+// package/assemble's record, third-party.json, from a stand-in root of
 // its own here: a module declaring a dependency at latest, one from GitHub
 // with a commit, an alias, and one at a version; third-party code below
 // them, an alias the root has that third-party code imports and no module
 // declares; a lockfile with versions, integrity and URLs, not read. Each
 // entry its name, its licence (the installed copy's) and where from;
-// nothing else. Removed after.
+// nothing else. And a package with no module and no third-party code.
+// Removed after.
 import test, { hook } from 'brittle'
 import { readFileSync, rmSync } from 'bare-fs'
-import { join, dirname } from 'bare-path'
-import { fileURLToPath } from 'bare-url'
-import { spawnSync } from 'bare-subprocess'
-import os from 'bare-os'
-import { standIn, put, platform, withDispatcher } from '../stand-in.js'
+import { join } from 'bare-path'
+import { assemble } from '../../index.js'
+import { standIn, put, platform, standInExec, withDispatcher } from '../stand-in.js'
 
-const mod = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const readJson = f => JSON.parse(readFileSync(f, 'utf8'))
 
 const { root } = standIn('record-')
@@ -32,10 +30,9 @@ put(root, 'node_modules/util/package.json', { name: 'real-util', version: '1.0.0
 const pkg = join(root, 'an-org', 'p')
 put(pkg, 'package.json', { type: 'module', modules: ['an-org/m'] })
 withDispatcher(pkg)
-const r = spawnSync(os.execPath(), [join(mod, 'package-assemble.js'), pkg, `--root=${root}`], { cwd: mod, stdio: ['ignore', 'pipe', 'pipe'] })
+await assemble(standInExec(), { args: [pkg], flags: { root } })
 
 test('third-party.json: each its name, licence and where from (npm, an alias\'s real package, github:<org>/<repo>); no version, commit or integrity, no lockfile read', (t) => {
-  t.is(r.status, 0, 'package-assemble.js: exit 0')
   const record = readJson(join(pkg, 'modules', 'third-party.json'))
   t.alike(Object.keys(record), ['platforms', 'omitted', 'modules'], 'its keys')
   t.alike(record.modules, [
@@ -47,6 +44,15 @@ test('third-party.json: each its name, licence and where from (npm, an alias\'s 
     { name: 'util', license: 'Apache-2.0', resolved: 'real-util' }
   ], 'declared at latest, at a version, below: npm; an alias, declared or the root\'s only: its real package; GitHub: its repository, the commit not recorded; the licence the installed copy\'s, the lockfile\'s not read')
   t.ok(readFileSync(join(pkg, 'modules', 'README.md'), 'utf8').includes('each recorded in `third-party.json`'), 'its README: the record named')
+})
+
+test('a package that carries nothing: its record empty, its modules/README.md written', async (t) => {
+  const none = join(root, 'an-org', 'none')
+  put(none, 'package.json', { type: 'module' })
+  put(none, 'dispatcher/main.js', 'export default 1\n')
+  await assemble(standInExec(), { args: [none], flags: { root } })
+  t.alike(readJson(join(none, 'modules', 'third-party.json')).modules, [], 'its record: no module')
+  t.ok(readFileSync(join(none, 'modules', 'README.md'), 'utf8').includes('- **Generated**'), 'its modules/README.md')
 })
 
 hook('removed', () => rmSync(root, { recursive: true, force: true }))

@@ -5,7 +5,6 @@ The handler of `package/bundle`: a package packed from its `include.js` into a B
 ## Function
 
 - **Form**: `bundle(exec, { args, flags })`.
-- **Its script**: `package-bundle.js`, a program running it.
 
 ## Boundary
 

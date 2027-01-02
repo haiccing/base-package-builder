@@ -41,7 +41,7 @@
 //               default (its package.json's assemble.platforms)
 // Its handler mapping checked first: refused, thrown, nothing written. A dry
 // run: what it would write, said, nothing written. Its manifest entry the
-// result of its step bundle (package-bundle.js prints it).
+// result of its step bundle.
 // bundlePackage({ folder, out, org, root, hosts }) -> its manifest entry;
 // optionsOf(folder, flags), the boundary, and mappingChecked(folder): shared
 // with test; packageFiles(folder): the package's own files a bundle holds, shared with

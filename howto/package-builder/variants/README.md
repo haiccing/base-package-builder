@@ -32,7 +32,7 @@ $EDITOR haiccing/<pkg>/mrepo/packages/.layer.json
 # each checked against the variant type, by compatibility, in a test of the package's own
 $EDITOR haiccing/<pkg>/test/types/types.test.js
 # the check: its pre-release (the structure check among it)
-tools/bare pear-full-square/base-package-builder/package-test.js haiccing/<pkg>
+bare base-package-builder.bundle package/test haiccing/<pkg>
 ```
 
 ## Notes

@@ -29,7 +29,7 @@ $EDITOR haiccing/<pkg>/test/types/types.test.js
 # in its sets: full, validate and validate-in-situ
 $EDITOR haiccing/<pkg>/test/full.json haiccing/<pkg>/test/validate.json haiccing/<pkg>/test/validate-in-situ.json
 # the check: its pre-release
-tools/bare pear-full-square/base-package-builder/package-test.js haiccing/<pkg>
+bare base-package-builder.bundle package/test haiccing/<pkg>
 ```
 
 ## Notes

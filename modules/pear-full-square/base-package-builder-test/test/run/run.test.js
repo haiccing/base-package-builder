@@ -93,13 +93,15 @@ test('every failure reported: a failing test, a thrown error, a unit where no te
   emptied()
 })
 
-test('a path that selects nothing refused, thrown, not ok; a dry run of it, no report written; a dry run its units, nothing run', async (t) => {
+test('a path that selects nothing: no such bag or test, thrown, not ok; none given, refused; a dry run of it, no report written; a dry run its units, nothing run', async (t) => {
   for (const uri of ['stand-in/atomic/nope', 'stand-in/composite/both', 'stand-in/atomic/own/nope', '../x/atomic/y']) {
     const r = await run(uri)
-    t.alike([r.code, answerOf(r).ok, answerOf(r).message.startsWith(`Refused: test/run ${uri}, no such bag or test`)], [1, false, true], `${uri}: refused`)
+    t.alike([r.code, answerOf(r).ok, answerOf(r).message], [1, false, `No such bag or test: ${uri} (usage: test/run <family>/atomic/<bag>[/<test>]).`], `${uri}: said, its form with it`)
   }
-  const refused = await main(pkg, ['test/run', 'nope', '--dry-run'])
-  t.alike([refused.code, answerOf(refused).ok, existsSync(join(pkg, 'test-reports'))], [1, false, false], 'a dry run of a refused path that can name a folder: refused, no report written')
+  const none = await main(pkg, ['test/run'])
+  t.alike([none.code, answerOf(none).ok, answerOf(none).message], [1, false, 'Refused: test/run needs a bag\'s or a test\'s path (usage: test/run <family>/atomic/<bag>[/<test>]).'], 'none given: refused')
+  const nope = await main(pkg, ['test/run', 'nope', '--dry-run'])
+  t.alike([nope.code, answerOf(nope).ok, existsSync(join(pkg, 'test-reports'))], [1, false, false], 'a dry run of one that can name a folder: the same, no report written')
   const r = await main(pkg, ['test/run', 'stand-in/atomic/broken', '--dry-run'])
   t.alike(answerOf(r).attachments[0].value, ['stand-in/atomic/broken/empty', 'stand-in/atomic/broken/fails', 'stand-in/atomic/broken/thrower', 'stand-in/atomic/broken/unasserted'], 'a dry run: its units, in name order')
   t.absent(existsSync(join(pkg, 'test-reports')), 'nothing run, nothing written')
@@ -123,7 +125,7 @@ test('a dry run, beneath each record\'s units what its handler answers to one, o
   t.alike(answerOf(b).message.split('\n').slice(1), ['Unit: stand-in/atomic/own/passes', '  Dry run: test/stand-in/atomic/own/passes.test.js to run, nothing run.'], 'from the bundle: the same')
 })
 
-test('a pending not a list of texts: a run refused, package.json named, the report there kept; a refused name\'s reason kept, the file said after it', async (t) => {
+test('a pending not a list of texts: a run refused, package.json named, the report there kept; the answer for a name that does not exist kept, the file said after it', async (t) => {
   emptied()
   const file = join(pkg, 'package.json')
   const before = readFileSync(file, 'utf8')
@@ -135,7 +137,7 @@ test('a pending not a list of texts: a run refused, package.json named, the repo
     t.alike([r.code, answerOf(r).ok, answerOf(r).message], [1, false, REFUSED], `${JSON.stringify(pending)}: refused, the file named`)
     t.ok(existsSync(join(pkg, 'test-reports/stand-in/atomic/own/older.md')), 'its report before kept')
     r = await main(pkg, ['test/run-bag', 'nope'])
-    t.ok(answerOf(r).message.startsWith('Refused: test/run-bag nope, no such bag') && answerOf(r).message.endsWith(REFUSED), 'a refused name: its reason, then the file')
+    t.ok(answerOf(r).message.startsWith('No such bag: nope (') && answerOf(r).message.endsWith(REFUSED), 'a name that does not exist: its answer, then the file')
   }
   put(pkg, 'package.json', before)
   emptied()

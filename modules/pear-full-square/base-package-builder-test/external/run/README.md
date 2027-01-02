@@ -11,6 +11,7 @@ The handler of `test/run`: the tests a path selects run, its report the answer.
 ## Boundary
 
 - **Checked once**: its input, as its form says; refused otherwise.
+- **What does not exist**: answered so, `No such bag or test: <path> (usage: test/run <family>/atomic/<bag>[/<test>]).`, thrown, not ok.
 
 ## Dry run
 

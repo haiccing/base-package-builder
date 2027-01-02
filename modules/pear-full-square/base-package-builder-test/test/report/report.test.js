@@ -33,9 +33,9 @@ test('render\'s known issues: a table by page, a | in one kept in its cell; none
   t.absent(render(reportFor('full')).includes('Known issues'), 'an older report: no section')
 })
 
-test('render with no unit: passed, nothing run said; not passed, a refused name\'s, not', (t) => {
+test('render with no unit: passed, nothing run said; not passed, a name\'s that does not exist, not', (t) => {
   t.ok(render({ ...reportFor('release', 'c'), units: [] }).includes('The package passed its `release`: nothing was run.'), 'passed')
-  t.ok(render({ ...reportFor('nope'), ok: false, units: [] }).includes('did not pass its `nope`: 0 of 0 units'), 'refused')
+  t.ok(render({ ...reportFor('nope'), ok: false, units: [] }).includes('did not pass its `nope`: 0 of 0 units'), 'a name that does not exist')
 })
 
 const run = (...lines) => `TAP version 13\n\n${lines.join('\n')}\n`

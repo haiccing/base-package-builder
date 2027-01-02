@@ -11,6 +11,7 @@ The handler of `test/run-bag`: every bag of a name run across the families, its 
 ## Boundary
 
 - **Checked once**: its input, as its form says; refused otherwise.
+- **What does not exist**: answered so, `No such bag: <name> (test/run-bag takes <the bags' names>).`, thrown, not ok.
 
 ## Dry run
 

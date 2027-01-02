@@ -24,17 +24,15 @@ The one-package tools: a package assembled, bundled and pre-released, its action
 - **The root**: `--root=<folder>`, the root the packages are built from, its workspaces, platforms, `node_modules` and lockfile, its `sources/` the default out; the current folder by default.
 - **The hosts**: `--hosts`, the platforms a bundle's addons are resolved for, the root's by default.
 - **The organisation**: `--org`, a bundle's organisation, the package's folder's by default.
-- **A tool's answer**: one line of JSON a package.
 - **An action's answer**: one answer.
-- **Refused**: a missing or unknown name, exit 2.
+- **An action that does not exist**: answered so, `No such action: <name>`, not ok, exit 1.
 - **A standalone run**: with `HAICC_BUILD` set, an action's `build` flag checked.
 
 ## Package
 
-- **run.js**: the program, taking the tool's name and handing the rest to the module's function of that name (`preRelease`, `assemble`, `bundle`).
 - **main.js**: the dispatcher, the bundle's main, the same in every package, copied from `dispatcher/main.js`.
 - **include.js**: every own `.js` file imported, written at assembly, the bundle packed from it.
-- **The program**: `bundle/run`, meanwhile `/run`.
+- **No program**: it has no `run.js`, its tools its actions.
 - **What it carries**: its module, `base-package-builder-test` (its module's own), and the test modules, `mrepo-base-info` and `pkgm-base-check`, as every package carrying its module carries them; and `base-package-builder-logging`, carried by another package where that names it.
 - **Principal**: of its module, of `base-package-builder-test`, of `base-package-builder-logging` and of `pkgm-base-check`.
 - **The base of all**: every package's base, down its chain; it names no base of its own.
@@ -104,7 +102,9 @@ is for.
   test.
 - What a person reads is what the repository will hold: expanded folders,
   carried in the package's bundle and read from it by path.
-- `modules/` is assembled, never edited by hand.
+- `modules/` is assembled, not edited by hand, but for a module a
+  task changes (`pear-full-square/base-package-builder`, "Generated
+  files").
 - **Deployable on its own, tested where it runs**: a package carries
   what it needs to come up as an mrepo, its list (the packages it runs
   with, itself last) and its runtime config; deployed, its resources are
@@ -220,7 +220,9 @@ a package" and "The registry".
 
 A unit's dependencies, two layers, the modules and the third-party code
 they use, with the `package.json` listing the modules it starts from.
-Assembled from those modules, all the way down; never edited by hand.
+Assembled from those modules, all the way down; edited by hand only
+where a task changes a module (`pear-full-square/base-package-builder`,
+"Generated files").
 
 ```
 modules/
@@ -362,7 +364,8 @@ information state, not its release state.
 
 - **Requested by `<protocol>/<action>`**: `bare <bundle> <protocol>/<action> [args] [--x=y]`, or imported, `run(target, { args, flags, exec, dryRun, env })`.
 - **One answer**: `{ target, ok, message, attachments }`, `refused: true` for a refusal; an attachment `{ name, type, value }`.
-- **Its streams**: one line on stdout, progress on stderr; exit 0 ok, 1 not, 2 refused; imported, returned, never thrown.
+- **What does not exist**: answered so, `ok` false, no refusal: `No such action: <name>`, `No action named` without one, `No such bag: <name>`, `No such bag or test: <path>`, each followed by where the names are, or the form they take.
+- **Its streams**: one line on stdout, progress on stderr; exit 0 ok, 1 not, 2 refused; imported, an action's answer returned, never thrown.
 - **The dispatcher's flags**: `--dry-run`; `--log=<level>`, an unknown level refused; `--x=y` a flag, `--x` true, the others arguments.
 - **A standalone run's context**: `exec.log` and `exec.step`, each event `<protocol>.<action>.<event>`, dotted and camelCase (`bundle.basePush.done`), a line on stderr, `<level> <event>: <line>`.
 - **`HAICC_BUILD` marks a standalone run**: an entry runs only if its `build` holds.
@@ -384,8 +387,9 @@ bare <package>.bundle [target] [arguments]
 The target first: an entry, `<protocol>/<action>` (`bare
 <package>.bundle bundle/test build`; `pear-full-square/base-package-builder`, "Protocols and handlers"), or meanwhile
 a `/` form (`/run`, `/deploy <folder>`, `/protocol` its module's
-exports, `/test/<name>`), anything else the program's, as before. From its
-folder, the same: `bare main.js [target] [arguments]`. Imported, a bundle runs nothing: a runtime takes
+exports, `/test/<name>`), anything else the program's, as before, or,
+in a package without a `run.js`, an action that does not exist, answered
+so. From its folder, the same: `bare main.js [target] [arguments]`. Imported, a bundle runs nothing: a runtime takes
 its protocols (`run('/protocol')`), a deploy its structure (`mrepo/`,
 read from the bundle). A package with a `deploy.js` reads its own: its
 unpacking lays its `mrepo/` from its own bundle, the boot reading none

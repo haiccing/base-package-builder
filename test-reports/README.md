@@ -2,15 +2,12 @@
 
 A structural component, the builder's: the proof of how the package's tests ran, its release's in full.
 
-## Links
-
-- [full](full/): The report of the package's `full` set, its last run, written by the pre-release, a folder the package declares owned.
-
 ## Reports
 
+- **Generated**: each report, its page and its data, by the test run, never edited by hand; this page is by hand, but its `## Links`.
 - **A folder per name run**: `test-reports/<name>/` holds the report of the last run of a bag, a folder the package declares owned; a run by path has its own, `test-reports/<URI>/`.
 - **Empty in development**: development keeps the folder empty; a run from the package writes its report only when it fails, and removes it when the run passes.
-- **Every failure in it**: a failing test, a unit where no test ran, a unit with no assert, a thrown error and a refused name; a skipped test not one, a dormant bag not among its units.
+- **Every failure in it**: a failing test, a unit where no test ran, a unit with no assert, a thrown error and a name that does not exist; a skipped test not one, a dormant bag not among its units.
 - **Without content in development**: a run from the package has no bundle, so its report carries no `content`, and `<name>.md` no Content row.
 - **To read**: `<name>.md`, a sentence, an overview and a table of the units, written from the data, never by hand; its last sentence says who wrote it; with every bag dormant it says that nothing was run.
 - **As data**: `<name>.json`, every unit with its tests, asserts and failures, `set` the name run, each `unit` a test by its record's path, a carried module's by `units` as `<record's path>/<org>/<module>`.

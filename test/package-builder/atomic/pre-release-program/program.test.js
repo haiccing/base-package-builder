@@ -33,7 +33,7 @@ for (const [name, assert] of [['ok', 't.pass()'], ['fails', "t.fail('it fails')"
   put(`haiccing/${name}/test/${name}/atomic/own/own.json`, { handler: `${TEST_MODULE}/script`, input: { file: `test/${name}/atomic/own/own.test.js` } })
   put(`haiccing/${name}/test/${name}/atomic/own/own.test.js`, `import test from '../../../../modules/node_modules/brittle/index.js'\ntest('its own', (t) => { ${assert} })\n`)
 }
-// haiccing/no-full: no full composite, its test/run-bag full refused.
+// haiccing/no-full: no full composite, its test/run-bag full no such bag.
 // haiccing/bad-record: an action's record with none of its fields.
 put('haiccing/bad-record/protocols/bundle/x/action.json', {})
 for (const name of ['ok', 'fails', 'no-full', 'bad-record']) {
@@ -97,13 +97,13 @@ test('a failing unit: the report written, not ok, the unit said, exit 1', async 
   t.ok(r.answer.message.includes(unit) && r.err.includes(unit), 'the failing unit and its test, in the answer and on stderr')
 })
 
-test('no full composite: refused, the report written, not ok, the refusal said, exit 1', async (t) => {
+test('no full composite: no such bag, the report written, not ok, the answer said, exit 1', async (t) => {
   const r = await preRelease('no-full')
   t.is(r.code, 1, 'exit 1')
   t.is(r.answer.ok, false, 'the answer: not ok')
   t.ok(says(r, 'haiccing/no-full: written, not passed.'), 'written, not passed')
   t.is(reportOf('no-full').ok, false, 'the report: not passed')
-  const why = 'haiccing/no-full: test/run-bag full: Refused: test/run-bag full, no such bag'
+  const why = 'haiccing/no-full: test/run-bag full: No such bag: full (test/run-bag takes '
   t.ok(r.answer.message.includes(why) && r.err.includes(why), 'why, in the answer and on stderr')
 })
 

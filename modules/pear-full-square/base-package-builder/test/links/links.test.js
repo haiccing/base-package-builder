@@ -8,8 +8,8 @@
 // with a layer with no page; example/;
 // a page with no folder below; two pages with CRLF line ends, one with its
 // menu, one without; a hidden folder; a carried module whose own
-// page has a menu. modules/README.md a line a module. A second run the
-// same, byte for byte. Its mapping owned: its protocols/ pages alone, no
+// page has a menu. modules/README.md a line a module, itself and
+// third-party.json said generated. A second run the same, byte for byte. Its mapping owned: its protocols/ pages alone, no
 // action's record. Removed after.
 import test, { hook } from 'brittle'
 import { readFileSync, rmSync } from 'bare-fs'
@@ -96,11 +96,12 @@ test('no page below, no menu: its menu gone; a page with no folder below as it w
   t.is(read('lib/a/README.md'), LEAF, 'byte for byte')
 })
 
-test('the exceptions: mrepo/\'s layer with no page in it nor below it, no line; pages under modules/ as they are; modules/README.md a line a module', (t) => {
+test('the exceptions: mrepo/\'s layer with no page in it nor below it, no line; pages under modules/ as they are; modules/README.md a line a module, itself and third-party.json said generated', (t) => {
   t.ok(read('mrepo/README.md').endsWith('## Links\n\n- [main](main/): The main layer.\n'), 'mrepo/: main only')
   t.is(read('modules/pear-full-square/m/README.md'), MODULE_PAGE, 'the module\'s own page: byte for byte')
   const page = read('modules/README.md')
   t.ok(page.includes('## Links\n\n- [m](pear-full-square/m/): The module m.\n\n## Modules\n'), 'a line a module, its one-liner')
+  t.ok(page.includes('\n- **Generated**: this page, `third-party.json` and `node_modules/`, never edited by hand.\n'), 'itself, third-party.json and node_modules/: said generated')
 })
 
 test('example/ alike', (t) => {

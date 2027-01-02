@@ -22,7 +22,7 @@ $EDITOR pear-full-square/<module>/external/<action>/index.js   # return { messag
 # its README: what it attaches, under Returns
 $EDITOR pear-full-square/<module>/external/<action>/README.md
 # the check: its module's tests, its package's pre-release
-tools/bare pear-full-square/base-package-builder/package-test.js haiccing/<pkg>
+bare base-package-builder.bundle package/test haiccing/<pkg>
 ```
 
 ## Notes

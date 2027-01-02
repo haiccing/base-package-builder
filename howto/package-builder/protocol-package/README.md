@@ -27,7 +27,7 @@ $EDITOR haiccing/<new>/README.md
 # its own test, mounted: the config value by value, each action run
 $EDITOR haiccing/<new>/test/mounted/mounted.test.js
 # the check: its pre-release
-tools/bare pear-full-square/base-package-builder/package-test.js haiccing/<new>
+bare base-package-builder.bundle package/test haiccing/<new>
 ```
 
 ## Notes

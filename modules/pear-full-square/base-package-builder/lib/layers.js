@@ -13,7 +13,7 @@
 //   platformsOf(root)     the platforms a package is built for: the root's
 //                         package.json's assemble.platforms, given by the
 //                         task layer
-// Read by package-assemble.js, package-bundle.js and external/validate.
+// Read by external/assemble, external/bundle and external/validate.
 import { readFileSync, readdirSync, existsSync, lstatSync } from 'bare-fs'
 import { join } from 'bare-path'
 

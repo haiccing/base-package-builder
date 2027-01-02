@@ -25,7 +25,7 @@ $EDITOR pear-full-square/<module>/external/<action>/index.js   # const rec = awa
 # its tests: a stand-in execution answering exec.xpath as an XPathRequest does (latest first, content() on access)
 $EDITOR pear-full-square/<module>/test/<module>.test.js
 # the check: its module's tests, its package's pre-release
-tools/bare pear-full-square/base-package-builder/package-test.js haiccing/<pkg>
+bare base-package-builder.bundle package/test haiccing/<pkg>
 ```
 
 ## Notes

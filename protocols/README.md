@@ -7,7 +7,11 @@ This package's protocols, a folder per context, an action's folder its page and 
 - [package](package/): The context of a package: built from its copy, brought up to its base and modules, compared with its release.
 - [test](test/): The context of a package's tests: bags of tests run by request, a report their answer.
 - [bundle](bundle/): The context of a bundle: compared, validated, tested, and what passes from it to its base and its modules.
-- [cpi](cpi/): The base context of continuous platform improvement: a task's work and the planning around it.
+
+## Files
+
+- **By hand**: every `action.json`, what the mapping is generated from, and every page but its `## Links` and `## See also`.
+- **Generated**: each page's `## Links`, by `package/assemble`.
 
 ## See also
 

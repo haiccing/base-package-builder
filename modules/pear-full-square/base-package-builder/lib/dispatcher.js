@@ -133,9 +133,8 @@ export function writeMapping (folder, mapping) {
   mkdirSync(join(folder, dirname(MAPPING)), { recursive: true })
   writeFileSync(join(folder, MAPPING), JSON.stringify(mapping, null, 2) + '\n')
 }
-// The refusal, a line naming each problem: what the tools say on standard
-// error, exit 2, before they write anything (package-assemble.js,
-// package-bundle.js).
+// The refusal, a line naming each problem: what package/assemble and
+// package/bundle throw before they write anything.
 export const refusedLine = problems => `the handler mapping refused: ${problems.join('; ')}`
 
 // The fixed dispatcher, its source in the package and its place: the

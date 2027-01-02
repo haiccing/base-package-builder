@@ -21,7 +21,7 @@ declares `types/` instead
 ls haiccing/<pkg>/schemas
 # brought over: its types declared instead (the how-to types), schemas/ removed
 $EDITOR haiccing/<pkg>/types/<name>.avsc
-tools/bare pear-full-square/base-package-builder/package-test.js haiccing/<pkg>
+bare base-package-builder.bundle package/test haiccing/<pkg>
 ```
 
 ## Notes

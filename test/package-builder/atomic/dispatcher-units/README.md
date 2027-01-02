@@ -24,16 +24,17 @@ The package's dispatcher tested: the fixed `main.js` run on a stand-in package.
 - the mapping: the entries of mapping.json and the reserved ones, each its build and runtime; bundle/ a dry run, the / forms after; not a dry run, refused
 - bundle/test and the /test/<name> forms: mapped onto test/run-bag, a bag's report their answer
 - HAICC_BUILD set: an entry whose build flag is false refused, named, exit 2; without it, run; a / form unchecked
-- no such entry: refused, exit 2, its protocol the mapping's; one line, nothing on standard error
-- the fallback, as before the handler mapping: anything else, none among it, /run, every argument run.js's; an entry's form with no entry refused; bundle/run and /run given no target
+- no such action: answered so, not ok, not refused, exit 1, its protocol the mapping's; one line, nothing on standard error
+- the fallback, as before the handler mapping: anything else, none among it, /run, every argument run.js's; an entry's form with no entry no such action; bundle/run and /run given no target
+- no run.js: a name it has not, a bare word, an unknown / form, /run and bundle/run no such action, no name no action named; exit 1, from its folder and from its bundle
 - a handler: called with its form, flags and args; the command line's exec, its entries on standard error
 - the command line's exec: kept to --log, info by default, a step its time, a step that throws logged, an unknown level refused, the levels named; another member refused, named
 - the one output structure: a message and its attachments; a throw not ok, exit 1, its message the error's; a dry run the entry
 - bundle/deploy: the structure last, its steps on standard error; refused without deploy.js or a folder
 - bundled: bare <bundle> /deploy <folder>, from the bundle
-- imported: run() returns the structure, never throws for an entry, a test that cannot run its units neither, a target neither an entry nor a / form refused, an unknown / form thrown as before; no handler loaded until called; the caller's exec, its log and step kept
+- imported: run() returns the structure, never throws for an entry, a test that cannot run its units neither, a target neither an entry nor a / form no such action, an unknown / form thrown as before; no handler loaded until called; the caller's exec, its log and step kept
 - dry-run: --dry-run passed on to every handler with the flags
-- a documentation package: the same main.js, its mapping its bases' entries, the test protocol's among them; on the command line anything else nothing
+- a documentation package: the same main.js, its mapping its bases' entries, the test protocol's among them; on the command line anything else no such action
 
 ## dispatch not here
 

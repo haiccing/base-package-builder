@@ -24,7 +24,7 @@ $EDITOR haiccing/<new>/mrepo/packages/.layer.json
 # its deployed test: an install of its own from SOURCES, the minimal boot run on it
 $EDITOR haiccing/<new>/test/deployed/deployed.test.js
 # the check: its pre-release, its deployed test among its full set
-tools/bare pear-full-square/base-package-builder/package-test.js haiccing/<new>
+bare base-package-builder.bundle package/test haiccing/<new>
 ```
 
 ## Notes
