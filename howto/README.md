@@ -28,6 +28,18 @@ link <folder>`).
 ## Known issues
 
 - **Known issue**: dormant.
+- **Known issue**: `app`, `commission`, `component`, `documentation-package`, `hooks`, `protocol-package`, `types`, `unpack` and `variants` name tests in the layout before `test/<family>/atomic/<bag>/`.
+- **Known issue**: `continuation-script` has `crud/create` making a node with a `kind`, which crud no longer does.
+- **Known issue**: `hooks` expects, in its `steps.haicc`, a refusal because a protocol is not active, which nothing gates on.
+- **Known issue**: `platform` is superseded, its steps the old build's.
+- **Known issue**: `protocol-package` makes the module by hand, where `package/create-module` now does, and still has jump links.
+- **Known issue**: `schemas` says packages still carry `schemas/`, which none beside it does.
+- **Known issue**: `unpack` holds a copied source that is out of date.
+- **Known issue**: `variants` does not list all of the runtime package's variants.
+- **Known issue**: `howto` does not say rightly where a new how-to goes.
+- **Known issue**: `handler-mapping` names a pattern that is not among those `internal/patterns/` knows.
+- **Known issue**: "Written where" names `tools/release.js` and `tools/bare`, which are gone.
+- **Known issue**: `mrepo/README.md` gives a how-to's key as `<org>/<package>/howto/<name>`, without the package's folder below `howto/`.
 
 ## See also
 

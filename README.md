@@ -403,6 +403,23 @@ scripts (`haiccing/base-linux-haicc`), which are plain sh.
 haicc boot/deploy
 ```
 
+## Known issues
+
+- **Known issue**: the page check does not check an included list's label, nor its target where that has no `../`.
+- **Known issue**: the page check says nowhere that a carried module has no page when `modules/README.md` is missing too.
+- **Known issue**: the page check passes a link whose target is written in angle brackets.
+- **Known issue**: the page check tells a page without a menu that links to its own notes as having links.
+- **Known issue**: the page check passes a section title that is empty or holds three dots, as `a...b`.
+- **Known issue**: the Bare-safe check refuses a method whose dot ends a line, which no page says.
+- **Known issue**: the Bare-safe check does not see `globalThis['process']`, nor a name starting with a non-ASCII letter.
+- **Known issue**: a unit's own entry, `main.js /test/<record path>`, ignores `--dry-run` and asks the agent.
+- **Known issue**: a dry run on a machine without `claude` lists pages the run itself would skip.
+- **Known issue**: a judged test takes `PASS.` as `PASS`, which its page does not say.
+- **Known issue**: `package/see-also` is slow on a page with Windows line ends and many blank lines.
+- **Known issue**: a `steps.haicc` in a folder without a page, below a how-to, is taken for the how-to's own.
+- **Known issue**: a newline in a `pending` text breaks its row in the report.
+- **Known issue**: `bare-subprocess`'s `spawnSync` hangs on Bare when given `input`, never closing the child's standard input, and no Bare-safe rule refuses it.
+
 ## See also
 
 - [package](howto/package-builder/package/): A new package, built on a base, with the folders it owns.
